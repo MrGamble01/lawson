@@ -241,9 +241,11 @@ async function memoryGame(page) {
   for (const [a, b] of pairs) {
     await page.evaluate((index) => document.querySelectorAll("#memoryBoard button")[index].click(), a);
     await page.evaluate((index) => document.querySelectorAll("#memoryBoard button")[index].click(), b);
-    await sleep(400);
+    // A match locks the board for 320ms. A short wait lets the next
+    // pair's tap land while the board is locked, and the round never scores.
+    await sleep(800);
   }
-  await sleep(800);
+  await sleep(1200);
   assert.equal(await score(page, "memory"), "1");
   await restart(page, "memory");
   assert.equal(await score(page, "memory"), "0");
