@@ -3612,7 +3612,10 @@ html.reduce-motion .train-cloud--3 { left: 34%; }
   left: 0;
   right: 0;
   height: 280px;
-  pointer-events: auto;
+  /* Drop target for a scoop. The box is taller than the ice cream, and it
+     used to cover the middle tubs, so strawberry and mint never got the tap.
+     Scoops still take a tap (that eats the sundae). */
+  pointer-events: none;
   cursor: pointer;
   z-index: 5;
 }
@@ -3629,6 +3632,7 @@ html.reduce-motion .train-cloud--3 { left: 34%; }
   left: 50%;
   transform: translateX(-50%);
   width: 92%;
+  pointer-events: auto;
   animation: icecreamScoopPlop 0.35s cubic-bezier(.34, 1.56, .64, 1) backwards;
   filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.3));
 }
@@ -3699,9 +3703,13 @@ html.reduce-motion .train-cloud--3 { left: 34%; }
   background: rgba(0, 0, 0, 0.22);
   display: flex;
   align-items: center;
-  justify-content: center;
   gap: 8px;
   padding: 6px 12px;
+  /* Center the row when it fits. safe falls back to the start when it
+     doesn't, or the first and last toppings sit past both edges and
+     cannot be scrolled into view. */
+  justify-content: center;
+  justify-content: safe center;
   overflow-x: auto;
   overscroll-behavior: contain;
   touch-action: pan-x;
@@ -4154,7 +4162,8 @@ html.reduce-motion .farm-cloud--2 { left: 60%; }
   100% { transform: scale(1); }
 }
 
-/* Chickens roaming around the coop. */
+/* Chickens roaming around the coop. In front of the animals that share
+   this patch of grass, or the tractor covers them and the tap misses. */
 .farm-chickens {
   position: absolute;
   right: 22%;
@@ -4162,7 +4171,7 @@ html.reduce-motion .farm-cloud--2 { left: 60%; }
   width: clamp(180px, 40vw, 300px);
   height: clamp(60px, 16vw, 100px);
   pointer-events: none;
-  z-index: 6;
+  z-index: 9;
 }
 .farm-chicken {
   position: absolute;
@@ -4187,14 +4196,15 @@ html.reduce-motion .farm-cloud--2 { left: 60%; }
   75%      { transform: translateX(-10%)  scaleX(-1); }
 }
 
-/* Ducks paddling around the pond. */
+/* Ducks paddling around the pond. Same reason as the chickens: the
+   tractor stands in the pond, and a duck underneath it cannot be tapped. */
 .farm-ducks {
   position: absolute;
   right: 8%;
   bottom: 14%;
   width: clamp(140px, 30vw, 220px);
   height: clamp(50px, 14vw, 90px);
-  z-index: 6;
+  z-index: 9;
   pointer-events: none;
 }
 .farm-duck {
@@ -4272,6 +4282,18 @@ html.reduce-motion .farm-cloud--2 { left: 60%; }
 }
 .farm-tool svg { width: 100%; height: 100%; display: block; }
 .farm-tool:active { transform: translateY(2px); }
+/* The rack covers the animals on the same bottom edge, so a tap on the
+   pig, sheep, dog, or tractor landed on a tool. Sit them just above it. */
+.farm-dog,
+.farm-sheep,
+.farm-pig,
+.farm-tractor {
+  bottom: calc(clamp(48px, 12vw, 78px) + 22px);
+}
+/* The front row now stands on the rack, so the cow and horse move up
+   with it. Otherwise the pig and sheep cover the tap on their bodies. */
+.farm-horse { bottom: calc(clamp(48px, 12vw, 78px) + 108px); }
+.farm-cow { bottom: calc(clamp(48px, 12vw, 78px) + 136px); }
 .farm-tool.grabbed {
   cursor: grabbing;
   z-index: 30;
