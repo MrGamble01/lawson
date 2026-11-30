@@ -10440,6 +10440,12 @@ html.dark #dollhouseGame .dh-title,
     min-width: 60px;
     min-height: 60px;
   }
+  /* Find It sizes each button to its emoji. A short glyph, the pig,
+     measured 70×59 on the iPad mini. */
+  .find-item {
+    min-width: 60px;
+    min-height: 60px;
+  }
   .farm-apple,
   .farm-egg,
   .garden-bee,
