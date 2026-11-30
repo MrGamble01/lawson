@@ -224,4 +224,37 @@ function harness(initial) {
   assert.equal(JSON.stringify(done).includes('<'), false);
 }
 
-console.log('PASS: play log — hidden time, modes, reset, prune, today/7-day, milestones');
+// A reload must keep the visit on the day it happened. Date.now() is past
+// 1e12 ms (9 Sep 2001); clamping a timestamp there dated the visit then
+// and the 90-day prune removed it, so Today showed the plays and 0 sessions.
+{
+  const h = harness();
+  h.play.enter('pop', 'free');
+  h.advance(1500);
+  h.play.leave();
+  h.play.enter('piano', 'Free play');
+  h.advance(1500);
+  h.play.leave();
+  h.play.onPageHide();
+  const stored = JSON.parse(h.map.get('lawson:playlog'));
+  assert.ok(stored.open && stored.open.start > 1e12, 'the open visit keeps a real timestamp');
+  const h2 = harness({ 'lawson:playlog': h.map.get('lawson:playlog') });
+  const snap = h2.play.snapshot();
+  const today = snap.ranges.today;
+  const pop = today.games.find((g) => g.id === 'pop');
+  const piano = today.games.find((g) => g.id === 'piano');
+  assert.equal(pop && pop.plays, 1, 'pop stays one play after reload');
+  assert.equal(piano && piano.plays, 1, 'piano stays one play after reload');
+  assert.equal(today.plays, 2);
+  assert.equal(today.sessions, 1, 'today keeps the visit after reload');
+  assert.equal(snap.ranges.week.sessions, 1);
+  assert.equal(snap.ranges.all.sessions, 1);
+  assert.equal(snap.ranges.all.plays, 2);
+  const recent = snap.recent[0];
+  assert.ok(recent && recent.start > 1e12, `the visit stays in 2026, got ${recent && recent.start}`);
+  assert.equal(new Date(recent.start).getFullYear(), 2026);
+  const saved = JSON.parse(h2.map.get('lawson:playlog'));
+  assert.ok(saved.sessions[0].start > 1e12, 'the stored visit is not rewritten to 2001');
+}
+
+console.log('PASS: play log — hidden time, modes, reset, prune, today/7-day, milestones, reload');
