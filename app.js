@@ -1577,10 +1577,27 @@ document.addEventListener("pointerup", (e) => {
   });
 })();
 
-// Prevent multi-touch pinch-zoom gestures on iOS (belt-and-braces with viewport meta)
+// Pinch-zoom is off (viewport meta plus this). A one-finger drag must not
+// scroll or rubber-band the page during a game. Menus, hubs, the sticker
+// book, the scene tray, the toppings tray, and the parent panel are the
+// lists that still scroll, and only when their own box overflows.
+const TOUCH_SCROLLERS = "#menu, .hub-screen, .sticker-grid, .settings-body, .scene-tray, .icecream-toppings-tray";
+function touchInScroller(node) {
+  let el = node && node.nodeType === 1 ? node : node && node.parentElement;
+  while (el && el !== document.documentElement) {
+    if (el.matches && el.matches(TOUCH_SCROLLERS)) {
+      const st = getComputedStyle(el);
+      const scrollsY = (st.overflowY === "auto" || st.overflowY === "scroll") && el.scrollHeight > el.clientHeight + 1;
+      const scrollsX = (st.overflowX === "auto" || st.overflowX === "scroll") && el.scrollWidth > el.clientWidth + 1;
+      if (scrollsY || scrollsX) return true;
+    }
+    el = el.parentElement;
+  }
+  return false;
+}
 document.addEventListener("gesturestart", (e) => e.preventDefault());
 document.addEventListener("touchmove", (e) => {
-  if (e.touches.length > 1) e.preventDefault();
+  if (e.touches.length > 1 || !touchInScroller(e.target)) e.preventDefault();
 }, { passive: false });
 
 // ---------- Settings panel ----------

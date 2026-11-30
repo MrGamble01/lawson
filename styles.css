@@ -271,8 +271,25 @@ html.dark .streak-badge {
   overscroll-behavior: none;
   touch-action: manipulation;
 }
-.screen:not(#menu):not(.hub-screen):not(#stickersGame) {
+/* Game screens fill the app and stay put. Menus, hubs, and the sticker
+   book are the lists that are allowed to scroll; everything else is a
+   fixed playfield (no pan, no rubber-band, no pinch). */
+.screen:not(#menu):not(.hub-screen) {
   overflow: hidden;
+  overscroll-behavior: none;
+  touch-action: none;
+}
+/* These three keep an inner scroller (sticker tray, toppings, sticker
+   book). The screen itself does not scroll; the child does. */
+#sceneGame,
+#icecreamGame,
+#stickersGame {
+  touch-action: manipulation;
+}
+#menu,
+.hub-screen {
+  touch-action: pan-y;
+  overscroll-behavior: contain;
 }
 .screen.active {
   display: flex;
@@ -2028,6 +2045,7 @@ button.dh-door.is-pop {
   overflow-y: auto;
   -webkit-overflow-scrolling: touch;
   overscroll-behavior: contain;
+  touch-action: pan-y;
   scrollbar-gutter: stable;
   scrollbar-width: thin;
   scrollbar-color: #c4a484 transparent;
@@ -2494,11 +2512,10 @@ button.dh-door.is-pop {
   pointer-events: none;
 }
 .doodle-brushes > * { pointer-events: auto; }
-/* Narrow screens: the tool row can't share the top strip with Home and
-   the brush row (it used to land on top of both), so the tools take the
-   strip, wrapping if they must, and the brushes drop to a row beneath,
-   with the size column beside them. */
-@media (max-width: 900px) {
+/* Up through iPad mini landscape (1024): the tool row can't share the
+   top strip with Home and a 60px brush row, so the tools take the strip
+   and the brushes drop to a row beneath, with the size column beside them. */
+@media (max-width: 1100px) {
   .doodle-tools {
     left: 84px;
     right: 16px;
@@ -2756,8 +2773,11 @@ button.dh-door.is-pop {
   padding: 4px 2px 16px;
   overflow-y: auto;
   -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
   flex: 1;
   min-width: 0;
+  min-height: 0;
 }
 .sticker-empty {
   grid-column: 1 / -1;
@@ -3374,9 +3394,18 @@ html.reduce-motion .train-cloud--3 { left: 34%; }
   gap: 12px;
   overflow: hidden;
 }
+/* Stretch the instrument column across the screen, then cap and center
+   it so iPad landscape doesn't leave the keys stuck on the left.
+   Without a width the stage shrink-wraps, and the bars stay ~54px. */
+#musicStage {
+  width: 100%;
+  max-width: 920px;
+  margin-inline: auto;
+  min-width: 0;
+}
 .music-row {
   width: 100%;
-  max-width: 720px;
+  max-width: 920px;
   background: rgba(255, 255, 255, 0.5);
   border: 3px solid rgba(255, 255, 255, 0.85);
   border-radius: 22px;
@@ -3674,6 +3703,8 @@ html.reduce-motion .train-cloud--3 { left: 34%; }
   gap: 8px;
   padding: 6px 12px;
   overflow-x: auto;
+  overscroll-behavior: contain;
+  touch-action: pan-x;
   z-index: 11;
   border-top: 4px solid #fff;
 }
@@ -4522,6 +4553,7 @@ html.reduce-motion .farm-cloud--2 { left: 60%; }
   z-index: 8;
   overflow-x: auto;
   overflow-y: hidden;
+  overscroll-behavior: contain;
   border-top: 4px solid rgba(255, 255, 255, 0.6);
   touch-action: pan-x;
 }
@@ -5520,6 +5552,8 @@ body[data-dino-phase="towel"] .dino-towel {
 .story-stage {
   flex: 1;
   width: 100%;
+  max-width: 100%;
+  min-width: 0;
   display: block;
   margin-top: 70px;
   position: relative;
@@ -5570,9 +5604,10 @@ body[data-dino-phase="towel"] .dino-towel {
   border: 5px solid #9775fa;
   border-radius: 26px;
   padding: 16px 22px 12px;
-  margin: 8px 4px 4px;
+  /* Horizontal margin sat outside width:100% and made the page 4px too wide. */
+  margin: 8px 0 4px;
   box-shadow: 0 6px 0 rgba(0,0,0,0.15);
-  max-width: 720px;
+  max-width: 100%;
   width: 100%;
   text-align: center;
   transition: background 0.6s ease;
@@ -7730,7 +7765,7 @@ button.story-hint {
   align-items: center;
   justify-content: flex-start;
   padding: 12px;
-  overflow-y: auto;
+  overflow: hidden;
   background:
     radial-gradient(520px 240px at 50% 0%, rgba(255, 212, 59, 0.28), transparent 62%),
     linear-gradient(180deg, #f8f1e8, #f3e6d4);
@@ -7738,13 +7773,15 @@ button.story-hint {
 .pokequiz-layout {
   width: 100%;
   max-width: 720px;
-  min-height: 100%;
+  height: 100%;
+  min-height: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: flex-start;
   gap: 10px;
   padding: 72px 12px 20px;
+  overflow: hidden;
 }
 .pokequiz-prompt {
   font-family: var(--font-display);
@@ -7860,6 +7897,18 @@ button.story-hint {
   border-radius: 22px;
   box-shadow: 0 6px 0 rgba(58, 42, 34, 0.18);
 }
+/* Short screens (iPad mini landscape, small phones): the shadow, four
+   choices, and the credit line used to run past the bottom. */
+@media (max-height: 820px) {
+  .pokequiz-layout { padding: 60px 8px 8px; gap: 6px; justify-content: center; }
+  .pokequiz-prompt { font-size: 26px; min-height: 0; }
+  .pokequiz-round { min-height: 32px; }
+  .pokequiz-stage { padding: 8px 10px; gap: 4px; }
+  .pokequiz-silhouette { height: clamp(72px, 14vh, 120px); min-height: 0; }
+  .pokequiz-btn { min-height: 60px; padding: 4px 10px; }
+  .pokequiz-mini { width: 48px; height: 48px; flex-basis: 48px; }
+  .poke-note { font-size: 12px; line-height: 1.2; }
+}
 .poke-note {
   font-size: 13px;
   color: #6b4a38;
@@ -7920,9 +7969,9 @@ button.story-hint {
   touch-action: manipulation;
 }
 .pokerace-pick {
-  flex: 1 1 150px;
-  max-width: 200px;
-  min-width: 132px;
+  flex: 1 1 200px;
+  max-width: min(240px, 100%);
+  min-width: min(190px, 100%);
   min-height: 92px;
   display: flex;
   align-items: center;
@@ -7942,8 +7991,8 @@ button.story-hint {
 .pokerace-mini .poke-art { width: 100%; height: 100%; }
 .pokerace-kart {
   flex: 1 1 180px;
-  max-width: 240px;
-  min-width: 140px;
+  max-width: min(240px, 100%);
+  min-width: 0;
   min-height: 168px;
   display: flex;
   flex-direction: column;
@@ -10316,4 +10365,110 @@ html.dark #dollhouseGame .dh-title,
   .of-face, .of-face svg { width: 40px; height: 40px; }
   .of-again { min-height: 64px; }
   .of-prompt { min-height: 40px; font-size: 18px; }
+}
+
+/* iPad mini is the play size: portrait 768x1024 and landscape 1024x768.
+   Shared chrome and the small critter buttons grow to a 60px finger.
+   Picture regions (coloring-page paths) stay the shape of the drawing. */
+@media (min-width: 700px) and (max-width: 1100px) {
+  :root { --tap-min: 60px; }
+  .world-pill {
+    height: 60px;
+    min-height: 60px;
+    min-width: 60px;
+  }
+  .badge,
+  .badge--best,
+  .streak-badge {
+    min-height: 60px;
+    min-width: 60px;
+  }
+  .mode-tab { min-height: 60px; min-width: 60px; }
+  .scene-switch,
+  .scene-clear,
+  button.story-hint,
+  .piano-song-btn,
+  .music-song-btn,
+  .doodle-tool,
+  .color-tool {
+    min-height: 60px;
+  }
+  button.story-hint { font-size: 18px; padding: 8px 16px; }
+  .doodle-brush,
+  .doodle-size,
+  .color-swatch {
+    width: 60px;
+    height: 60px;
+  }
+  .music-xylo-bar { min-width: 60px; flex-basis: 60px; }
+  #animalTrainGame .home-btn,
+  #oceanFriendsGame .home-btn {
+    height: 60px;
+    min-height: 60px;
+  }
+  .farm-apple,
+  .farm-egg,
+  .farm-fish,
+  .farm-duck,
+  .farm-chicken,
+  .garden-bee,
+  .garden-butterfly,
+  .garden-snail,
+  .icecream-tub {
+    min-width: 60px;
+    min-height: 60px;
+  }
+  .farm-apple,
+  .farm-egg,
+  .garden-bee,
+  .garden-butterfly,
+  .garden-snail {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+}
+
+/* iPad mini landscape is wide and short, so the dino's square face
+   (capped at 460px) plus the bath tools ran 12px past the screen. */
+@media (max-height: 820px) and (min-width: 700px) {
+  .dino-stage {
+    width: min(72vw, 46vh, 380px);
+    margin-top: 52px;
+    gap: 6px;
+  }
+  .dino-bath-tool {
+    width: 64px;
+    height: 64px;
+    font-size: 34px;
+  }
+  .dino-bath-prompt { font-size: 18px; padding: 4px 14px; }
+}
+
+.pokerace-layout,
+.pokerace-picks {
+  max-width: 100%;
+  min-width: 0;
+}
+/* On a phone the icon sat beside the name and the longest names spilled
+   out of the card. Stack them so the whole word stays on one line. */
+@media (max-width: 520px) {
+  .pokerace-layout { padding: 56px 8px 8px; gap: 8px; }
+  .pokerace-pick {
+    flex-direction: column;
+    flex: 1 1 calc(50% - 8px);
+    max-width: calc(50% - 8px);
+    min-width: 0;
+    min-height: 104px;
+    padding: 8px 6px;
+    justify-content: center;
+    text-align: center;
+  }
+  .pokerace-mini { width: 48px; height: 48px; flex-basis: 48px; }
+  .pokerace-pick > span:not(.pokerace-mini) {
+    font-size: 16px;
+    line-height: 1.15;
+    text-align: center;
+  }
+  .poke-note { font-size: 12px; line-height: 1.2; }
 }
