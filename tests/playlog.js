@@ -257,4 +257,25 @@ function harness(initial) {
   assert.ok(saved.sessions[0].start > 1e12, 'the stored visit is not rewritten to 2001');
 }
 
+// A log from before the version field, plus a high score stored as a
+// string. Both have to come back. Neighbouring keys stay put.
+{
+  const h = harness({
+    'lawson:playlog': JSON.stringify({
+      totals: { ms: 4000, sessions: 1, plays: 2, games: { pop: { ms: 4000, plays: 2, modes: { free: { ms: 4000, plays: 2 } } } } },
+      sessions: [{ id: 's-old', start: 1735689600000, end: 1735689604000, ms: 4000, plays: [{ game: 'pop', mode: 'free', ms: 4000 }] }],
+    }),
+    'lawson:popBest': '9',
+    'lawson:kidName': 'Lawson',
+  });
+  const all = h.play.snapshot().ranges.all;
+  assert.equal(all.plays, 2, 'an unversioned log still counts its plays');
+  assert.equal(all.ms, 4000);
+  const pop = all.games.find((g) => g.id === 'pop');
+  assert.equal(pop && pop.plays, 2);
+  assert.equal(pop.modes.find((m) => m.id === 'free').plays, 2);
+  assert.equal(h.map.get('lawson:popBest'), '9', 'an older high score string is left readable');
+  assert.equal(h.map.get('lawson:kidName'), 'Lawson');
+}
+
 console.log('PASS: play log — hidden time, modes, reset, prune, today/7-day, milestones, reload');

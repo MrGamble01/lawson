@@ -812,7 +812,7 @@ assert.equal(said.at(-1), 'Pop the N!');
   clockNow = 500000;
   run('setSpokenName("Siobhan", "Shi-vawn")');
   speak('say("Great job, Siobhan! You found the cow!")');
-  assert.equal(spoken.at(-1).text, 'Great job, Shi-vawn! You found the cow!', 'the engine gets the spoken form');
+  assert.equal(spoken.at(-1).text, 'Great job, Shi-vawn! … You found the cow!', 'the engine gets the spoken form, with a pause between phrases');
   assert.equal(heard.at(-1).text, 'Great job, Siobhan! You found the cow!', 'captions keep the written name');
   assert.equal(heard.at(-1).spoken, 'Great job, Shi-vawn! You found the cow!');
   assert.equal(stored.get('lawson:nameSpoken'), 'Shi-vawn', 'saved on the device');
@@ -821,7 +821,7 @@ assert.equal(said.at(-1), 'Pop the N!');
   // Whole words only: a short name must not rewrite words that contain it.
   run('setSpokenName("Al", "Owl")');
   speak('say("Always fun, Al! Al\'s turn.")');
-  assert.equal(spoken.at(-1).text, 'Always fun, Owl! Owl\'s turn.');
+  assert.equal(spoken.at(-1).text, 'Always fun, Owl! … Owl\'s turn.');
   // Punctuation in a name is taken literally.
   run('setSpokenName("D.J.", "Dee Jay")');
   speak('say("Go, D.J.!")');
@@ -997,8 +997,8 @@ assert.equal(said.at(-1), 'Pop the N!');
   events.dispatchEvent(new Event('voiceschanged'));
   assert.equal(run('preferredVoice.voiceURI'), 'sam', 'compact Samantha still beats robotic Alex');
   speak('say("Compact line", 1)');
-  assert.equal(spoken.at(-1).pitch, 1.05, 'compact voices get a warmer pitch');
-  assert.ok(Math.abs(spoken.at(-1).rate - 0.94) < 1e-9, 'compact voices are eased a little slower');
+  assert.equal(spoken.at(-1).pitch, 0.96, 'compact voices sit lower so they stay warm');
+  assert.ok(Math.abs(spoken.at(-1).rate - 0.88) < 1e-9, 'compact voices are slowed for a young child');
   // Safari clips the last syllable and withholds the voice list. Both are
   // iPad-only; the desktop path (no navigator) stays unchanged above.
   context.navigator = {
@@ -1026,6 +1026,50 @@ assert.equal(said.at(-1), 'Pop the N!');
   await flush();
   delete context.navigator;
   run('setSpeechVoice("sam-en"); setSoundMuted(false)');
+
+  // Chrome / Edge / Android order, with no saved choice.
+  voices = [
+    { name: 'Alex', lang: 'en-US', voiceURI: 'alex', localService: true },
+    { name: 'Samantha', lang: 'en-US', voiceURI: 'sam', localService: true },
+    { name: 'Google US English', lang: 'en-US', voiceURI: 'goog', localService: true },
+    { name: 'Microsoft Aria Online (Natural) - English (United States)', lang: 'en-US', voiceURI: 'aria', localService: false },
+    { name: 'Samantha (Enhanced)', lang: 'en-US', voiceURI: 'sam-en', localService: true },
+    { name: 'Ava (Premium)', lang: 'en-US', voiceURI: 'ava', localService: true },
+  ];
+  run('setSpeechVoice("")');
+  events.dispatchEvent(new Event('voiceschanged'));
+  assert.equal(run('preferredVoice.voiceURI'), 'ava', 'premium still leads the full list');
+  voices = voices.filter(v => v.voiceURI !== 'ava');
+  events.dispatchEvent(new Event('voiceschanged'));
+  assert.equal(run('preferredVoice.voiceURI'), 'sam-en', 'enhanced Samantha before Google and Microsoft');
+  voices = voices.filter(v => v.voiceURI !== 'sam-en');
+  events.dispatchEvent(new Event('voiceschanged'));
+  assert.equal(run('preferredVoice.voiceURI'), 'aria', 'Microsoft natural online before Google US English');
+  voices = voices.filter(v => v.voiceURI !== 'aria');
+  events.dispatchEvent(new Event('voiceschanged'));
+  assert.equal(run('preferredVoice.voiceURI'), 'goog', 'Google US English before compact Samantha and Alex');
+  voices = voices.filter(v => v.voiceURI !== 'goog');
+  events.dispatchEvent(new Event('voiceschanged'));
+  assert.equal(run('preferredVoice.voiceURI'), 'sam', 'a compact voice still beats robotic Alex');
+
+  // iOS with userActivation: hold the line until a gesture, then speak it.
+  context.navigator = {
+    userAgent: 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.5 Mobile/15E148 Safari/604.1',
+    platform: 'iPhone',
+    maxTouchPoints: 5,
+    userActivation: { hasBeenActive: false },
+  };
+  voices = [{ name: 'Samantha (Enhanced)', lang: 'en-US', voiceURI: 'sam-en', localService: true }];
+  events.dispatchEvent(new Event('voiceschanged'));
+  run('setSpeechVoice("sam-en")');
+  const beforeGesture = spoken.length;
+  run('say("Hold for a tap")');
+  assert.equal(spoken.length, beforeGesture, 'iOS does not speak before a user gesture');
+  context.navigator.userActivation.hasBeenActive = true;
+  document.dispatchEvent(new Event('pointerdown'));
+  fireDeferred();
+  assert.equal(spoken.at(-1).text, 'Hold for a tap\u200b ', 'the held line plays on the gesture');
+  delete context.navigator;
 
   run('audioCtx.state = "suspended"');
   const resumesBefore = resumedCtx;

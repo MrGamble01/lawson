@@ -59,10 +59,15 @@
   </div>
 
   <header>
-    <button id="soundToggle" class="world-pill world-pill--side" type="button" aria-pressed="true" aria-label="Sound on">Sound</button>
+    <div class="header-cluster header-cluster--start">
+      <button id="navBack" class="world-pill" type="button" hidden aria-label="Back">Back</button>
+      <button id="soundToggle" class="world-pill" type="button" aria-pressed="true" aria-label="Sound on">Sound</button>
+    </div>
     <h1><span class="world-title">Lawson's World</span></h1>
-    <div id="streakBadge" class="streak-badge" role="button" tabindex="0" hidden aria-label="Daily streak">🔥<span id="streakBadgeVal">0</span></div>
-    <button id="settingsBtn" class="settings-btn world-pill world-pill--side" type="button" aria-label="Parent stats">Parent</button>
+    <div class="header-cluster header-cluster--end">
+      <div id="streakBadge" class="streak-badge" role="button" tabindex="0" hidden aria-label="Daily streak">🔥<span id="streakBadgeVal">0</span></div>
+      <button id="settingsBtn" class="settings-btn world-pill" type="button" aria-label="Parent stats">Parent</button>
+    </div>
   </header>
 
   <!-- A drifting cloud across the menu — environmental life. Hidden
@@ -1072,7 +1077,7 @@
                 <option value="lily">Lily — warm and bright</option>
               </select>
             </label>
-            <p id="settingsVoiceHint" class="settings-hint">Sarah and Lily are natural storyteller voices. Known lines play right away; lines with your child's name play online. Offline, the iPad's own voice fills in — download Ava (Premium) or Samantha (Enhanced) in Settings, Accessibility, Spoken Content, Voices.</p>
+            <p id="settingsVoiceHint" class="settings-hint">Sarah and Lily are natural storyteller voices. Known lines play right away; lines with your child's name play online. Offline, the device picks a warm voice: Ava or Samantha (Enhanced or Premium), then Google US English or a Microsoft natural voice. Compact voices are slowed so they don't sound squeaky.</p>
             <button id="settingsVoicePreview" class="settings-tips" type="button" aria-label="Listen to this voice">Listen to this voice</button>
             <p id="settingsVoiceReport" class="settings-hint" role="status" aria-live="polite"></p>
             <label class="settings-field">

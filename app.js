@@ -254,7 +254,18 @@ function focusScreen(target) {
   }
   try { target.focus({ preventScroll: true }); } catch (_) {}
 }
+function releaseScrollLock() {
+  // Games must not leave an inline lock on the page. The shell's
+  // position and overflow live in CSS; inline leftovers used to freeze
+  // the menu after a game closed.
+  ["overflow", "position", "touchAction", "top", "left", "right", "bottom", "width", "height"].forEach((prop) => {
+    document.documentElement.style[prop] = "";
+    document.body.style[prop] = "";
+  });
+}
 function show(id) {
+  const changed = id !== _shownScreen;
+  if (changed) cancelSpeech();
   cancelPromptRepeat(); // a prompt reminder belongs to the screen that asked
   screens.forEach((s) => s.classList.toggle("active", s.id === id));
   // Track lobby-mode (menu + hubs) so the mascot and other ambient
@@ -265,6 +276,12 @@ function show(id) {
   document.body.classList.toggle("on-menu", isMenu);
   document.body.classList.toggle("on-hub", isHub);
   document.body.classList.toggle("on-lobby", isMenu || isHub);
+  // Touch is captured only while a game is on screen. Menus, hubs, and
+  // the parent sheet scroll as soon as the game closes.
+  document.body.classList.toggle("is-playing", !isMenu && !isHub);
+  releaseScrollLock();
+  const back = document.getElementById("navBack");
+  if (back) back.hidden = isMenu;
   // Brief title card on screens that opt in via data-title. Makes
   // each game feel like its own destination instead of a hard cut.
   const target = document.getElementById(id);
@@ -412,6 +429,15 @@ function onTap(el, fn) {
     const origin = start;
     start = null;
     if (!origin || !t || (origin.id != null && t.identifier != null && t.identifier !== origin.id)) return;
+    const dx = t.clientX - origin.x;
+    const dy = t.clientY - origin.y;
+    // A finger that travels is scrolling the page, even when it lifts
+    // still inside a big card. Cancelling that touchend would throw the
+    // scroll away. A short lift stays a tap.
+    if (dx * dx + dy * dy > 24 * 24) {
+      _dropPointerClickUntil = Date.now() + 400;
+      return;
+    }
     const r = typeof el.getBoundingClientRect === "function" ? el.getBoundingClientRect() : null;
     const inside = !r || (t.clientX >= r.left && t.clientX <= r.right && t.clientY >= r.top && t.clientY <= r.bottom);
     if (!inside) {
@@ -1136,6 +1162,14 @@ function goHome() {
     try { history.go(-d); } catch (_) {}
   }
 }
+// One step back: game to hub, hub to home. Home unwinds the stack.
+function goBack() {
+  cancelHubIntro();
+  if (_navDepth > 0) {
+    try { history.back(); return; } catch (_) {}
+  }
+  if (_shownScreen !== "menu") goHome();
+}
 // Escape: put a tool down (handled above), close Settings (handled in the
 // panel), otherwise go Home.
 document.addEventListener("keydown", (e) => {
@@ -1334,7 +1368,15 @@ document.addEventListener("click", (e) => {
 
 document.querySelectorAll("[data-home]").forEach((btn) => {
   onTap(btn, goHome);
+  if (!btn.querySelector(".nav-word")) {
+    const word = document.createElement("span");
+    word.className = "nav-word";
+    word.textContent = "Home";
+    btn.appendChild(word);
+  }
 });
+const navBack = document.getElementById("navBack");
+if (navBack) onTap(navBack, () => { unlockAudio(); goBack(); });
 
 // Tap Bobo for a greeting + sparkle. Random short phrases so it stays
 // fresh across taps. Toddlers love poking the mascot — it's also the
@@ -1577,10 +1619,11 @@ document.addEventListener("pointerup", (e) => {
   });
 })();
 
-// Pinch-zoom is off (viewport meta plus this). A one-finger drag must not
-// scroll or rubber-band the page during a game. Menus, hubs, the sticker
-// book, the scene tray, the toppings tray, and the parent panel are the
-// lists that still scroll, and only when their own box overflows.
+// Pinch-zoom is off (viewport meta plus this). A one-finger drag is cancelled
+// only while a game is open, and only when it is not inside a tray the game
+// itself scrolls (stickers, scene pieces, ice-cream toppings, and the parent
+// sheet if it is open on top). Menus and hubs are never cancelled, including
+// after a game has closed.
 const TOUCH_SCROLLERS = "#menu, .hub-screen, .sticker-grid, .settings-body, .scene-tray, .icecream-toppings-tray";
 function touchInScroller(node) {
   let el = node && node.nodeType === 1 ? node : node && node.parentElement;
@@ -1597,7 +1640,12 @@ function touchInScroller(node) {
 }
 document.addEventListener("gesturestart", (e) => e.preventDefault());
 document.addEventListener("touchmove", (e) => {
-  if (e.touches.length > 1 || !touchInScroller(e.target)) e.preventDefault();
+  if (e.touches && e.touches.length > 1) {
+    if (e.cancelable) e.preventDefault();
+    return;
+  }
+  if (!document.body.classList.contains("is-playing")) return;
+  if (!touchInScroller(e.target) && e.cancelable) e.preventDefault();
 }, { passive: false });
 
 // ---------- Settings panel ----------
@@ -1622,7 +1670,7 @@ document.addEventListener("touchmove", (e) => {
   const voiceChoice = document.getElementById("settingsVoiceChoice");
   const voicePreview = document.getElementById("settingsVoicePreview");
   const voiceHint = document.getElementById("settingsVoiceHint");
-  const VOICE_HINT = "Sarah and Lily are natural storyteller voices. Known lines play right away; lines with your child's name play online. Offline, the iPad's own voice fills in — download Ava (Premium) or Samantha (Enhanced) in Settings, Accessibility, Spoken Content, Voices.";
+  const VOICE_HINT = "Sarah and Lily are natural storyteller voices. Known lines play right away; lines with your child's name play online. Offline, the device picks a warm voice: Ava or Samantha (Enhanced or Premium), then Google US English or a Microsoft natural voice. Compact voices are slowed so they don't sound squeaky.";
   function refreshVoices() {
     if (typeof TTS_VOICES !== "undefined" && TTS_VOICES.length) {
       voiceChoice.replaceChildren(...TTS_VOICES.map((v) =>
