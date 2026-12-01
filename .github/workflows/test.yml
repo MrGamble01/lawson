@@ -48,6 +48,7 @@ jobs:
       - run: node tests/oceanfriends-play.js
       - run: node tests/touch-audit.js
       - run: node tests/viewport-fit.js
+      - run: node tests/scroll-pan.js
       - run: npm run test:nav
       - run: npm run test:sw
       - run: npm run test:a11y

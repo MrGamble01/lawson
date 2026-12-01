@@ -29,7 +29,7 @@
   --radius-tile: 28px;
   --radius-card: 28px;
   --radius-pill: 999px;
-  --tap-min: 48px;
+  --tap-min: 56px;
 
   --ease-spring: cubic-bezier(.34,1.56,.64,1);
   --ease-snap: cubic-bezier(.4,1.3,.5,1);
@@ -260,6 +260,7 @@ html.dark .streak-badge {
 #app {
   height: calc(100% - var(--header-h, 64px));
   position: relative;
+  overflow: hidden;
 }
 
 .screen {
@@ -1015,11 +1016,20 @@ button.dh-door.is-pop {
 .home-btn {
   position: absolute;
   top: 10px; left: 10px;
-  width: 64px; height: 64px;
-  border-radius: 50%;
+  width: auto;
+  min-width: 64px;
+  height: 64px;
+  min-height: 56px;
+  padding: 0 14px 0 12px;
+  gap: 6px;
+  border-radius: 999px;
   border: 4px solid #fff8ee;
   background: linear-gradient(180deg, #f0d2ba 0%, #c47a55 100%);
-  font-size: 32px;
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1;
+  color: #3a2418;
   cursor: pointer;
   box-shadow: 0 0 0 3px #6b4a38, 0 5px 0 rgba(90, 55, 35, 0.22), 0 8px 16px rgba(80, 50, 30, 0.14);
   z-index: 10;
@@ -1027,6 +1037,12 @@ button.dh-door.is-pop {
   align-items: center;
   justify-content: center;
   transition: transform var(--dur-fast) var(--ease-snap), box-shadow var(--dur-fast) ease;
+}
+.home-btn .nav-word {
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0;
+  line-height: 1;
 }
 .home-btn:active {
   transform: translateY(3px);
@@ -1384,7 +1400,8 @@ button.dh-door.is-pop {
 .badge--best {
   top: 14px;
   right: auto;
-  left: 90px;
+  /* Clears the Home pill (house icon plus the word). */
+  left: 138px;
   border-color: #fab005;
   color: #fab005;
   font-size: clamp(18px, 2.8vw, 28px);
@@ -2113,8 +2130,10 @@ button.dh-door.is-pop {
 }
 .settings-hint {
   color: #666;
-  font-size: 13px;
+  font-size: 15px;
+  line-height: 1.35;
   margin: 6px 2px 14px;
+  overflow-wrap: anywhere;
 }
 .settings-reset,
 .settings-tips,
@@ -2243,7 +2262,7 @@ button.dh-door.is-pop {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 800;
   line-height: 1.2;
   color: #3a2a22;
@@ -2290,7 +2309,7 @@ button.dh-door.is-pop {
 .play-stats-card span {
   display: block;
   margin-top: 4px;
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 700;
   line-height: 1.25;
   color: #5c4636;
@@ -2507,7 +2526,7 @@ button.dh-door.is-pop {
   flex-wrap: wrap;
   max-width: calc(100% - 220px);
   /* Sit just below the home button (64+10+gap) */
-  padding-left: 84px;
+  padding-left: 132px;
   /* The padded box overlaps the Home button; only the swatches take taps. */
   pointer-events: none;
 }
@@ -2517,7 +2536,7 @@ button.dh-door.is-pop {
    and the brushes drop to a row beneath, with the size column beside them. */
 @media (max-width: 1100px) {
   .doodle-tools {
-    left: 84px;
+    left: 138px;
     right: 16px;
     flex-wrap: wrap;
     justify-content: flex-end;
@@ -3187,7 +3206,7 @@ button.dh-door.is-pop {
 /* Phone: the top-right corner is the score badge. A sun underneath it
    fails the 24px target-size rule, so park it in the open middle. */
 @media (max-width: 520px) {
-  .train-sun { top: 8px; right: auto; left: calc(50% - 18px); }
+  .train-sun { top: 8px; right: auto; left: calc(50% - 30px); }
 }
 @keyframes trainSunBob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
 @keyframes trainSunSpin { from { transform: rotate(0); } to { transform: rotate(360deg); } }
@@ -3852,6 +3871,9 @@ html.reduce-motion .train-cloud--3 { left: 34%; }
 }
 .farm-sun svg { width: 100%; height: 100%; }
 .farm-sun.spinning { animation: farmSunSpin 0.9s ease; }
+@media (max-width: 520px) {
+  .farm-sun { top: 8px; left: calc(50% - 30px); }
+}
 @keyframes farmSunBob {
   0%, 100% { transform: translateY(0); }
   50%      { transform: translateY(-6px); }
@@ -4292,7 +4314,7 @@ html.reduce-motion .farm-cloud--2 { left: 60%; }
 }
 /* The front row now stands on the rack, so the cow and horse move up
    with it. Otherwise the pig and sheep cover the tap on their bodies. */
-.farm-horse { bottom: calc(clamp(48px, 12vw, 78px) + 108px); }
+.farm-horse { bottom: calc(clamp(48px, 12vw, 78px) + 124px); }
 .farm-cow { bottom: calc(clamp(48px, 12vw, 78px) + 136px); }
 .farm-tool.grabbed {
   cursor: grabbing;
@@ -4560,7 +4582,7 @@ html.reduce-motion .farm-cloud--2 { left: 60%; }
   font-size: clamp(14px, 2.4vw, 18px);
 }
 .scene-switch { right: 14px; }
-.scene-clear  { left: 90px; border-color: #d7b89a; color: var(--c-brand-deep); }
+.scene-clear  { left: 138px; border-color: #d7b89a; color: var(--c-brand-deep); }
 .scene-switch:active,
 .scene-clear:active { transform: translateY(2px); box-shadow: 0 2px 0 rgba(0, 0, 0, 0.18); }
 .scene-tray {
@@ -4692,7 +4714,14 @@ html.reduce-motion .farm-cloud--2 { left: 60%; }
 /* Phone: the top-right corner is the score badge. Keep the sun in the
    open middle so the badge does not cover its tap target. */
 @media (max-width: 520px) {
-  .garden-sun { top: 8px; right: auto; left: calc(50% - 18px); }
+  .garden-sun { top: 8px; right: auto; left: calc(50% - 30px); }
+  /* The wider Home pill owns the old Best spot. Best sits under Home
+     so the sun can stay in the open middle of the sky. */
+  .badge--best {
+    top: 168px;
+    left: 12px;
+    right: auto;
+  }
 }
 @keyframes gardenSunBob {
   0%, 100% { transform: translateY(0); }
@@ -9115,14 +9144,75 @@ html.dark header h1 .world-title { color: #3a2418; }
   border-bottom-width: 3px;
 }
 .streak-badge { right: 112px; }
+
+/* One header row: Back and sound on the left, the title in the middle,
+   streak and Parent on the right. Pills are at least 56px. The iPad
+   mini rule later grows them to 60. */
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 72px;
+  padding: 8px 10px;
+}
+.header-cluster {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 0 0 auto;
+  min-width: 0;
+  position: relative;
+  z-index: 2;
+}
+header h1 {
+  position: static;
+  flex: 1 1 auto;
+  width: auto;
+  min-width: 0;
+  padding: 0 4px;
+  overflow: hidden;
+}
+#soundToggle,
+#navBack,
+#settingsBtn.world-pill,
+.world-pill--side {
+  position: static;
+  top: auto;
+  right: auto;
+  left: auto;
+  transform: none;
+  height: 56px;
+  min-height: 56px;
+  min-width: 56px;
+}
+#soundToggle:active,
+#navBack:active,
+#settingsBtn.world-pill:active {
+  transform: translateY(2px);
+  border-bottom-width: 3px;
+}
+.streak-badge {
+  position: static;
+  top: auto;
+  right: auto;
+  transform: none;
+  min-height: 56px;
+  animation: none;
+}
 body.captions-on .captions.show {
-  left: 118px;
-  right: 118px;
+  /* Clears Back + Sound on the left and Parent on the right. */
+  left: 176px;
+  right: 108px;
 }
 #menu.screen {
   background: transparent;
-  position: relative;
+  position: absolute;
   overflow-x: hidden;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
+  overscroll-behavior: contain;
   box-sizing: border-box;
   inset: 0;
   border-radius: 0;
@@ -9151,16 +9241,28 @@ html.dark body.on-menu {
 .menu-home3 {
   position: relative;
   z-index: 1;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  grid-template-rows: auto;
-  grid-auto-rows: auto;
-  align-content: start;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  align-content: flex-start;
   width: 100%;
   max-width: 860px;
   min-width: 0;
   box-sizing: border-box;
-  gap: 12px;
-  padding: 8px 10px 20px;
+  gap: 14px;
+  padding: 12px 12px 36px;
+}
+/* Flex, not grid: a grid row was ignoring the card's aspect-ratio and the
+   next card painted on top of this one. */
+.menu-home3 > .place--spotlight {
+  flex: 1 1 100%;
+  width: 100%;
+  max-width: 100%;
+}
+.menu-home3 > .place--card {
+  flex: 1 1 calc(50% - 14px);
+  width: calc(50% - 14px);
+  max-width: calc(50% - 14px);
 }
 .menu-home3 .place::before { display: none; }
 .menu-home3 .place--game {
@@ -9197,12 +9299,17 @@ html.dark body.on-menu {
   flex-direction: column;
   align-items: stretch;
   justify-content: flex-start;
-  aspect-ratio: 5 / 6;
+  align-self: start;
+  /* min-height:0 on .place would throw away this ratio, and the next
+     row would paint over the card. auto keeps the row as tall as the card. */
+  min-height: auto;
+  aspect-ratio: 4 / 5;
+  height: auto;
   width: 100%;
   max-width: 100%;
   min-width: 0;
 }
-.menu-home3 .place--card .place-artwin { flex: 1 1 auto; }
+.menu-home3 .place--card .place-artwin { flex: 1 1 auto; min-height: 72px; }
 .menu-home3 .place--dollhouse .place-artwin--hero {
   position: absolute;
   inset: 0;
@@ -9245,7 +9352,7 @@ html.dark .menu-home3 .place-count {
 }
 .menu-home3 .place--card .place-count {
   color: #5c4032;
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 700;
 }
 .place-hero-pill {
@@ -9296,16 +9403,38 @@ html.dark .place-hero-pill .place-label {
 }
 @media (min-width: 980px), (min-width: 900px) and (max-height: 860px) {
   .menu-home3 {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
     max-width: 1180px;
     padding: 10px 16px 16px;
+  }
+  .menu-home3 > .place--card {
+    flex-basis: calc(25% - 14px);
+    width: calc(25% - 14px);
+    max-width: calc(25% - 14px);
+  }
+  .menu-home3 > .place--more {
+    flex-basis: calc(50% - 14px);
+    width: calc(50% - 14px);
+    max-width: calc(50% - 14px);
   }
   .menu-home3 .place--dollhouse { min-height: 200px; }
 }
 @media (max-width: 520px) {
-  header h1 { padding: 0 100px; }
-  header h1 .world-title { font-size: 15px; padding: 0 10px; }
-  body.captions-on .captions.show { left: 108px; right: 108px; }
+  header { padding: 6px 8px; gap: 6px; }
+  .header-cluster { gap: 6px; }
+  header h1 { padding: 0; }
+  header h1 .world-title {
+    font-size: 15px;
+    padding: 0 10px;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  #soundToggle,
+  #navBack,
+  #settingsBtn.world-pill {
+    padding: 0 10px;
+  }
+  body.captions-on .captions.show { left: 176px; right: 96px; }
   .menu-home3 { gap: 10px; padding: 6px 8px 16px; }
   .menu-home3 .place--dollhouse { min-height: 168px; }
 }
@@ -9815,8 +9944,8 @@ html.dark #dollhouseGame .dh-title,
   position: static;
   width: auto;
   min-width: 88px;
-  height: 48px;
-  min-height: 48px;
+  height: 56px;
+  min-height: 56px;
   padding: 0 16px;
   border-radius: 999px;
   border: 3px solid #5c3a28;
@@ -10198,8 +10327,8 @@ html.dark #dollhouseGame .dh-title,
   position: static;
   width: auto;
   min-width: 88px;
-  height: 48px;
-  min-height: 48px;
+  height: 56px;
+  min-height: 56px;
   padding: 0 16px;
   border-radius: 999px;
   border: 3px solid #5c3a28;
@@ -10424,9 +10553,13 @@ html.dark #dollhouseGame .dh-title,
   }
   .music-xylo-bar { min-width: 60px; flex-basis: 60px; }
   #animalTrainGame .home-btn,
-  #oceanFriendsGame .home-btn {
+  #oceanFriendsGame .home-btn,
+  #soundToggle,
+  #navBack,
+  #settingsBtn.world-pill {
     height: 60px;
     min-height: 60px;
+    min-width: 60px;
   }
   .farm-apple,
   .farm-egg,
@@ -10481,13 +10614,19 @@ html.dark #dollhouseGame .dh-title,
 /* On a phone the icon sat beside the name and the longest names spilled
    out of the card. Stack them so the whole word stays on one line. */
 @media (max-width: 520px) {
-  .pokerace-layout { padding: 56px 8px 8px; gap: 8px; }
+  .pokerace-layout { padding: 72px 8px 8px; gap: 8px; }
+  .pokerace-picks {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
   .pokerace-pick {
     flex-direction: column;
-    flex: 1 1 calc(50% - 8px);
-    max-width: calc(50% - 8px);
+    flex: none;
+    max-width: none;
     min-width: 0;
-    min-height: 104px;
+    width: auto;
+    min-height: 96px;
     padding: 8px 6px;
     justify-content: center;
     text-align: center;
@@ -10498,5 +10637,53 @@ html.dark #dollhouseGame .dh-title,
     line-height: 1.15;
     text-align: center;
   }
-  .poke-note { font-size: 12px; line-height: 1.2; }
+  .poke-note { font-size: 14px; line-height: 1.3; }
 }
+
+/* Shared cards and the parent sheet. Home, hubs, and Settings use one
+   cream card, one ink color, and type that stays readable on a phone. */
+.hub-screen .hub-title { margin-top: 86px; }
+@media (max-width: 520px) {
+  .hub-screen .hub-title { margin-top: 64px; }
+}
+.hub-screen .tile {
+  background: linear-gradient(180deg, #fffdf8 0%, #ffe7c2 100%);
+  color: #3a2418;
+  border: 3px solid #6b3a28;
+  border-bottom-width: 7px;
+  border-radius: 22px;
+  box-shadow: inset 0 2px 0 #fff, 0 6px 0 rgba(90, 45, 20, 0.14);
+  min-width: 112px;
+  min-height: 112px;
+}
+.hub-screen .tile .label {
+  color: #3a2418;
+  background: transparent;
+  text-shadow: none;
+}
+.hub-screen .tile .emoji {
+  background: #fff;
+  box-shadow: 0 0 0 3px #fff, 0 3px 0 rgba(107, 58, 40, 0.12);
+}
+html.dark .hub-screen .tile {
+  background: linear-gradient(180deg, #3a2c22, #24180e);
+  color: #f6efe4;
+  border-color: #c4a46a;
+}
+html.dark .hub-screen .tile .label { color: #f6efe4; }
+.settings-panel {
+  width: min(640px, 100%);
+  max-width: 100%;
+  box-sizing: border-box;
+}
+.settings-columns,
+.settings-col,
+.settings-field,
+.settings-body,
+.play-stats,
+.play-stats-card {
+  min-width: 0;
+  max-width: 100%;
+}
+.settings-field select { max-width: 100%; }
+.play-stats-card strong { font-size: clamp(18px, 4.4vw, 24px); }

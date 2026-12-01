@@ -136,6 +136,17 @@ now += 500;
 fire(b, 'click', { detail: 1 });
 assert.equal(hits.b, 3, 'a later mouse click counts again');
 
+fire(a, 'touchstart', { changedTouches: [touch(4, 40, 40)] });
+fire(a, 'touchend', {
+  cancelable: true,
+  preventDefault() { throw new Error('a drag inside a big control must not cancel scrolling'); },
+  changedTouches: [touch(4, 40, 90)],
+});
+assert.equal(hits.a, 1, 'a drag that stays inside a big control is a scroll, not a tap');
+fire(a, 'click', { detail: 1 });
+assert.equal(hits.a, 1, 'the click after that drag does not activate the control');
+now += 500;
+
 fire(a, 'touchstart', { changedTouches: [touch(3, 40, 40)] });
 fire(a, 'touchcancel', {});
 fire(a, 'click', { detail: 1 });
