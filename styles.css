@@ -3128,6 +3128,18 @@ button.dh-door.is-pop {
   }
   .find-stage { margin-top: 210px; }
 }
+/* A landscape phone is too short for the prompt, then four rows of
+   pictures. Lift the prompt and give the pictures the room below it. */
+@media (max-height: 520px) {
+  #findGame .find-prompt {
+    top: 122px;
+    padding: 4px 14px;
+  }
+  #findGame .find-stage {
+    margin-top: 170px;
+    margin-bottom: 4px;
+  }
+}
 .find-item {
   position: absolute;
   background: none;
