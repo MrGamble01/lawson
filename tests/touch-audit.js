@@ -221,6 +221,20 @@ async function main() {
     });
     if (!sunHit) failures.push(viewport.name + " garden: the sun does not receive a tap");
 
+    if (viewport.name === "iphone") {
+      const land = await boot(browser, { name: "phone-land", width: 896, height: 414 });
+      await openGame(land.page, "farm");
+      const duckBlocked = await land.page.evaluate(() => {
+        return [...document.querySelectorAll(".farm-duck")].filter((el) => {
+          const rect = el.getBoundingClientRect();
+          const hit = document.elementFromPoint(rect.left + rect.width / 2, rect.top + rect.height / 2);
+          return !(hit && (el.contains(hit) || hit.closest(".farm-duck") === el));
+        }).length;
+      });
+      if (duckBlocked) failures.push("phone-land farm: " + duckBlocked + " ducks sit under the tool tray");
+      await land.page.close();
+    }
+
     const games = await page.evaluate(() => Object.keys(window.Lawson.games).filter((id) => id !== "dollhouse"));
     for (const id of games) {
       await openGame(page, id);
