@@ -10182,6 +10182,10 @@ html.dark #dollhouseGame .dh-title,
   justify-content: center;
   touch-action: manipulation;
 }
+.at-animal.next {
+  outline: 6px solid rgba(255, 212, 59, 0.95);
+  outline-offset: 3px;
+}
 .at-animal svg { width: 58px; height: 58px; display: block; }
 .at-animal:active { transform: translateY(3px); border-bottom-width: 3px; }
 .at-animal.is-aboard { opacity: 0.55; }

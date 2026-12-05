@@ -67,7 +67,7 @@ const INDEX = "file://" + path.join(path.resolve(__dirname, ".."), "index.html")
   await tap("[data-go='animaltrain']");
   await page.waitForTimeout(400);
   lines = await said();
-  check(lines.includes("All aboard!"), `animal train welcome (heard: ${JSON.stringify(lines)})`);
+  check(lines.includes("Tap the bear!"), `animal train welcome (heard: ${JSON.stringify(lines)})`);
   await tap("#animalTrainDock button[aria-label='Bear']");
   await tap("#animalTrainDock button[aria-label='Puppy']");
   await tap("#animalTrainDock button[aria-label='Bunny']");
