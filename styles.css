@@ -4302,6 +4302,10 @@ html.reduce-motion .farm-cloud--2 { left: 60%; }
   align-items: center;
   justify-content: center;
 }
+.farm-tool.next {
+  outline: 6px solid rgba(255, 212, 59, 0.95);
+  outline-offset: 3px;
+}
 .farm-tool svg { width: 100%; height: 100%; display: block; }
 .farm-tool:active { transform: translateY(2px); }
 /* The rack covers the animals on the same bottom edge, so a tap on the
