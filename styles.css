@@ -4627,6 +4627,10 @@ html.reduce-motion .farm-cloud--2 { left: 60%; }
   touch-action: none;
   transition: transform 0.15s ease;
 }
+.scene-sticker-source.next {
+  outline: 6px solid rgba(255, 212, 59, 0.95);
+  outline-offset: 3px;
+}
 .scene-sticker-source.grabbed { opacity: 0.35; transform: scale(0.92); cursor: grabbing; }
 .scene-sticker-source:active { transform: translateY(2px); }
 .scene-sticker-ghost {

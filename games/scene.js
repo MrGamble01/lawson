@@ -211,10 +211,17 @@
     saveScene();
   }
 
+  let hintBtn = null;
+  function clearHint() {
+    if (hintBtn) hintBtn.classList.remove("next");
+    hintBtn = null;
+  }
+
   function buildTray() {
     const tray = $("sceneTray");
     if (!tray) return;
     tray.innerHTML = "";
+    hintBtn = null;
     const inner = document.createElement("div");
     inner.className = "scene-tray-inner";
     tray.appendChild(inner);
@@ -224,6 +231,10 @@
       btn.textContent = s.e;
       btn.setAttribute("aria-label", s.n);
       btn.dataset.idx = String(i);
+      if (i === 0) {
+        btn.classList.add("next");
+        hintBtn = btn;
+      }
       inner.appendChild(btn);
       setupStickerDrag(btn, s);
     });
@@ -275,6 +286,7 @@
     }
 
     btn.addEventListener("pointerdown", (e) => {
+      clearHint();
       dragging = true;
       downX = e.clientX;
       downY = e.clientY;
@@ -323,7 +335,11 @@
     });
     // Keyboard: Enter / Space fire a click with detail 0 and no pointer
     // events, so without this the tray was dead to Tab users.
-    btn.addEventListener("click", (e) => { if (e.detail === 0) placeAtCentre(); });
+    btn.addEventListener("click", (e) => {
+      if (e.detail !== 0) return;
+      clearHint();
+      placeAtCentre();
+    });
     btn.addEventListener("pointercancel", () => {
       if (ghostFrame) cancelAnimationFrame(ghostFrame);
       ghostFrame = 0;
@@ -478,7 +494,7 @@
     } else {
       L.say(SCENES[sceneIdx % SCENES.length].say);
       clearWelcome();
-      cancelWelcome = L.afterSpeech(() => L.say("Drag stickers onto the picture!"), {
+      cancelWelcome = L.afterSpeech(() => L.say("Tap the dog!"), {
         beatMs: 150, minMs: 400, maxMs: 3000,
       });
     }
