@@ -154,14 +154,20 @@
     const order = L.shuffled(cells);
     const cellW = 100 / cols;
     const cellH = 100 / rows;
-    const jitter = tight ? 0.08 : 0.3;
+    const cell = rect ? Math.min(rect.width / cols, rect.height / rows) : 80;
+    const jitter = tight ? (cell < 70 ? 0 : 0.08) : 0.3;
     if (tight && rect) {
-      const cell = Math.min(rect.width / cols, rect.height / rows);
       const glyph = els[0].classList.contains("find-item--glyph");
       const font = glyph
         ? Math.max(22, Math.min(48, Math.floor(cell / 1.9)))
-        : Math.max(30, Math.min(64, Math.floor(cell * 0.52)));
-      els.forEach((el) => { el.style.fontSize = font + "px"; });
+        : Math.max(28, Math.min(64, Math.floor(cell * 0.52)));
+      const box = Math.max(36, Math.min(56, Math.floor(cell * 0.78)));
+      els.forEach((el) => {
+        el.style.fontSize = Math.min(font, box) + "px";
+        el.style.width = box + "px";
+        el.style.height = box + "px";
+        el.style.padding = "0";
+      });
     }
     els.forEach((el, i) => {
       const cell = order[i];

@@ -3140,6 +3140,22 @@ button.dh-door.is-pop {
     margin-bottom: 4px;
   }
 }
+/* 320px tall: the prompt's 170px margin left the pictures a 42px
+   strip, so every picture sat on another picture. Pull the prompt
+   up under the mode tabs and give the pictures the rest. */
+@media (max-height: 360px) {
+  #findGame { padding: 2px 8px 0; }
+  #findGame .mode-tab { min-height: 40px; padding: 2px 6px; font-size: 14px; }
+  #findGame .find-prompt {
+    top: 108px;
+    padding: 1px 10px;
+    font-size: 15px;
+  }
+  #findGame .find-stage {
+    margin-top: 146px;
+    margin-bottom: 0;
+  }
+}
 .find-item {
   position: absolute;
   background: none;
