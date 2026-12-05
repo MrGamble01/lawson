@@ -471,6 +471,7 @@
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "pokerace-pick";
+      if (index === 0) btn.classList.add("next");
       btn.dataset.id = mon.id;
       btn.setAttribute("aria-label", mon.name);
       const art = document.createElement("span");
@@ -481,7 +482,10 @@
       label.textContent = (index + 1) + " " + mon.name;
       btn.appendChild(art);
       btn.appendChild(label);
-      L.onTap(btn, () => chooseDriver(mon.id));
+      L.onTap(btn, () => {
+        box.querySelectorAll(".pokerace-pick").forEach((pick) => pick.classList.remove("next"));
+        chooseDriver(mon.id);
+      });
       box.appendChild(btn);
     });
   }
@@ -617,6 +621,7 @@
     }());
     document.getElementById("pokeracePrompt").textContent = "Who drives?";
     fillDrivers();
+    L.say("Tap Pikachu!");
     showOnly("driver");
     document.addEventListener("keydown", onKeyDown);
     document.addEventListener("keyup", onKeyUp);

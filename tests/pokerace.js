@@ -178,6 +178,15 @@ assert.equal(
   "a marker that reaches the kart shares the kart's lane center",
 );
 
+L.games.pokerace.start();
+const pikachu = ids.pokeraceDrivers.children.find((btn) => btn.dataset.id === "pikachu");
+assert.equal(ids.pokeracePrompt.textContent, "Who drives?");
+assert.ok(pikachu.classList.contains("next"), "Pikachu starts with the ring");
+assert.equal(ids.pokeraceDrivers.children.filter((btn) => btn.classList.contains("next")).length, 1);
+pikachu.tap();
+assert.equal(pikachu.classList.contains("next"), false, "choosing a driver clears the ring");
+L.games.pokerace.stop();
+
 function pick(driver, kart) {
   L.games.pokerace.start();
   const driverBtn = ids.pokeraceDrivers.children.find((btn) => btn.dataset.id === driver);
