@@ -172,9 +172,30 @@
     setIndex = (setIndex + 1) % SETS.length;
     const cards = L.shuffled([...SETS[setIndex], ...SETS[setIndex]]);
     cards.forEach((it, i) => board.appendChild(makeCard(it, i)));
+    // A short look at the pictures, then they turn over. `peek` is not
+    // `flipped`, so a tap during the look still starts the round.
+    [...board.children].forEach((card) => {
+      card.classList.add("peek");
+      card.setAttribute("aria-label", card.dataset.name);
+    });
+    L.say("Look at the pictures!");
+    clearNext();
+    cancelNext = L.afterSpeech(() => {
+      if (!board) return;
+      [...board.children].forEach((card) => {
+        card.classList.remove("peek");
+        if (card.classList.contains("flipped") || card.classList.contains("matched")) return;
+        card.setAttribute("aria-label", "Hidden card");
+      });
+      // A tap already started the round; don't talk over that card's name.
+      if (firstPick || matchedCount) return;
+      L.sayPrompt("Find the matching pairs!");
+    }, { minMs: 1400, beatMs: 200, maxMs: 4500 });
   }
 
   function start() {
+    clearTimers();
+    clearNext();
     rounds = 0;
     bestAtStart = L.getHighScore("memoryBest");
     celebrated = false;
@@ -183,8 +204,6 @@
     const bestEl = document.getElementById("memoryBestVal");
     if (bestEl) bestEl.textContent = bestAtStart;
     setupRound();
-    // A prompt: repeated once after a quiet spell; the first card's name drops it.
-    L.sayPrompt("Find the matching pairs!");
   }
 
   function stop() {

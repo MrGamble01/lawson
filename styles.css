@@ -1846,7 +1846,8 @@ button.dh-door.is-pop {
   transition: transform 0.45s cubic-bezier(.4,.7,.5,1.2);
   transform-style: preserve-3d;
 }
-.memory-card.flipped .memory-card-inner { transform: rotateY(180deg); }
+.memory-card.flipped .memory-card-inner,
+.memory-card.peek .memory-card-inner { transform: rotateY(180deg); }
 .memory-card.matched .memory-card-inner {
   transform: rotateY(180deg) scale(1.04);
   filter: drop-shadow(0 0 14px gold);
@@ -1888,7 +1889,8 @@ button.dh-door.is-pop {
   border-color: #ff922b;
 }
 .memory-card:active .memory-card-inner { transform: scale(0.97); }
-.memory-card.flipped:active .memory-card-inner { transform: rotateY(180deg) scale(0.97); }
+.memory-card.flipped:active .memory-card-inner,
+.memory-card.peek:active .memory-card-inner { transform: rotateY(180deg) scale(0.97); }
 
 /* ---------- Bobo in-game cheer ---------- */
 /* Small Bobo who peeks up from the bottom-left on milestone correct

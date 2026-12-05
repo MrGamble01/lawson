@@ -1,10 +1,12 @@
 // Deterministic Memory win-cheer pacing; no browser required.
 // Run: node tests/memory.js
 //
-// The last pair says the card's name ("bee"). The win cheer must wait
-// for that line — never fire on the old 320 + 350 ms timers while the
-// name is still held (a late-starting iPad voice). Uses a virtual clock
-// and a tiny DOM stub so the timings are exact.
+// Each board starts face up ("Look at the pictures!") for 1.4 s, then
+// turns over and asks "Find the matching pairs!". The look uses `peek`,
+// not `flipped`, so a tap during it still counts. The last pair says
+// the card's name ("bee"). The win cheer must wait for that line — never
+// fire on the old 320 + 350 ms timers while the name is still held.
+// Uses a virtual clock and a tiny DOM stub so the timings are exact.
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const vm = require('node:vm');
@@ -114,12 +116,29 @@ const finishLine = async (entry) => { entry.resolve(); await flush(); };
 const texts = () => spoken.map(s => s.text);
 const tap = (i) => board.children[i].handlers[0]();
 
-(async () => {
+async function begin() {
+  const started = clock.now;
   memory.start();
-  assert.match(lastLine().text, /matching pairs/);
-  assert.equal(lastLine().prompt, true, 'the opening goal is a prompt (repeated once after a quiet spell)');
-  await finishLine(lastLine());
+  const look = lastLine();
+  assert.match(look.text, /Look at the pictures/);
+  assert.ok(!look.prompt, 'the look is a one-time line, not the repeating prompt');
   assert.equal(board.children.length, 8, 'eight cards on the board');
+  assert.ok(board.children.every((c) => c.classList.contains('peek') && !c.classList.contains('flipped')),
+    'the look shows the pictures without marking them flipped');
+  assert.ok(board.children.every((c) => c.ariaLabel === c.dataset.name), 'a shown picture says its name');
+  await finishLine(look);
+  await runUntil(started + 1399);
+  assert.equal(lastLine(), look, 'the goal waits while the pictures stay up');
+  await runUntil(started + 1400);
+  assert.ok(board.children.every((c) => !c.classList.contains('peek')), 'the pictures turn over after the look');
+  assert.ok(board.children.every((c) => c.ariaLabel === 'Hidden card'));
+  assert.match(lastLine().text, /matching pairs/);
+  assert.equal(lastLine().prompt, true, 'the goal is a prompt (repeated once after a quiet spell)');
+  await finishLine(lastLine());
+}
+
+(async () => {
+  await begin();
 
   // Identity shuffle: [dog, cat, cow, bee, dog, cat, cow, bee] — pairs 0-4, 1-5, 2-6, 3-7.
   tap(0);
@@ -170,8 +189,7 @@ const tap = (i) => board.children[i].handlers[0]();
   const cheersAfterWin = texts().filter(t => /matched them all/.test(t)).length;
 
   // stop() cancels a pending waiter so a leftover cheer cannot fire later.
-  memory.start();
-  await finishLine(lastLine());
+  await begin();
   for (const [a, b] of pairs) {
     tap(a); tap(b);
     await runUntil(clock.now + 320);
@@ -189,13 +207,19 @@ const tap = (i) => board.children[i].handlers[0]();
   const buzzes = { n: 0 };
   const realBuzz = L.buzzSound;
   L.buzzSound = () => { buzzes.n += 1; realBuzz(); };
-  memory.start();
-  await finishLine(lastLine());
+  await begin();
   tap(0);
   tap(1);
   memory.stop();
   await runUntil(clock.now + 1100);
   assert.equal(buzzes.n, 0, 'leaving during a mismatch does not buzz on the next screen');
 
-  console.log('PASS: memory — last card name heard before the win cheer, stop cancels the waiter');
+  const linesBeforeLeave = texts().length;
+  memory.start();
+  memory.stop();
+  await finishLine(lastLine());
+  await runUntil(clock.now + 2000);
+  assert.equal(texts().length, linesBeforeLeave + 1, 'stop() during the look cancels the goal');
+
+  console.log('PASS: memory — look, then the goal; last card name heard before the win cheer; stop cancels the waiter');
 })().catch((e) => { console.error(e); process.exit(1); });
