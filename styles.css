@@ -3881,6 +3881,20 @@ html.reduce-motion .train-cloud--3 { left: 34%; }
 @media (max-width: 520px) {
   .farm-sun { top: 8px; left: calc(50% - 30px); }
 }
+/* A landscape phone stands the horse in front of the centred sun, and
+   the sun lives in the sky, so the horse wins the tap. Park the sun in
+   the open sky just to the right of the horse. */
+@media (max-height: 520px) and (min-width: 521px) {
+  .farm-sun {
+    top: 44px;
+    left: calc(32% + clamp(110px, 24vw, 180px) + 8px);
+    width: 48px;
+    height: 48px;
+  }
+}
+@media (max-height: 520px) and (min-width: 730px) {
+  .farm-sun { width: 64px; height: 64px; }
+}
 @keyframes farmSunBob {
   0%, 100% { transform: translateY(0); }
   50%      { transform: translateY(-6px); }
