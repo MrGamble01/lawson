@@ -6710,6 +6710,23 @@ button.story-hint {
   .farm-egg:nth-child(3) { left: 96px !important; }
   .farm-egg:nth-child(4) { left: 144px !important; }
 }
+/* A phone already gives each egg a 44px box, and an iPad mini gives it
+   60. In between, and on a laptop, the nest was using the painted egg
+   as the whole control, about 36px wide. The box grows to a finger and
+   the drawing stays the size it already was. */
+@media (min-width: 521px) and (max-width: 699px),
+       (min-width: 1101px) {
+  .farm-egg {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    min-height: 44px;
+  }
+  .farm-egg svg { width: 36px; height: auto; }
+}
 .farm-duck svg { width: clamp(40px, 9vw, 70px); height: auto; }
 .farm-chicken {
   display: flex;
