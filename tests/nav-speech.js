@@ -67,7 +67,7 @@ const INDEX = "file://" + path.join(path.resolve(__dirname, ".."), "index.html")
   await tap("[data-go='animaltrain']");
   await page.waitForTimeout(400);
   lines = await said();
-  check(lines.includes("All aboard!"), `animal train welcome (heard: ${JSON.stringify(lines)})`);
+  check(lines.includes("Tap the bear!"), `animal train welcome (heard: ${JSON.stringify(lines)})`);
   await tap("#animalTrainDock button[aria-label='Bear']");
   await tap("#animalTrainDock button[aria-label='Puppy']");
   await tap("#animalTrainDock button[aria-label='Bunny']");
@@ -86,7 +86,7 @@ const INDEX = "file://" + path.join(path.resolve(__dirname, ".."), "index.html")
   await tap("[data-go='oceanfriends']");
   await page.waitForTimeout(400);
   lines = await said();
-  check(lines.includes("Let's swim!"), `ocean friends welcome (heard: ${JSON.stringify(lines)})`);
+  check(lines.includes("Tap the whale!"), `ocean friends welcome (heard: ${JSON.stringify(lines)})`);
   for (const name of ["Whale", "Sea Turtle", "Octopus", "Starfish", "Clownfish", "Dolphin"]) {
     await tap("#oceanFriendsDock button[aria-label='" + name + "']");
   }

@@ -167,6 +167,7 @@ function loadDoodle(src, opts) {
     doodleUndo: undo,
     doodleSave: save,
     doodleClear: clear,
+    doodleHint: el('p'),
   };
   const L = {
     games: {},
@@ -271,13 +272,16 @@ async function playthrough() {
 
   const canvas = ids.doodleCanvas;
   L.games.doodle.start();
+  assert.equal(ids.doodleHint.hidden, false, 'the drawing hint shows when the page opens');
   L.games.doodle.start();
   assert.equal(canvas.listeners.pointerdown.length, 1, 'a second start does not stack strokes');
+  assert.equal(ids.doodleHint.hidden, false, 'starting again shows the hint');
   const down = canvas.listeners.pointerdown[0];
   const move = canvas.listeners.pointermove[0];
   const cancel = canvas.listeners.pointercancel[0];
   const ptr = (x) => ({ button: 0, pointerId: 1, clientX: x, clientY: 20, preventDefault() {} });
   down(ptr(10));
+  assert.equal(ids.doodleHint.hidden, true, 'the first stroke hides the hint');
   move(ptr(40));
   assert.equal(frames.length, 1, 'a drag draws once per frame');
   frames.pop()();

@@ -71,7 +71,7 @@ async function play(page, label) {
   const stars = await page.locator("#oceanFriendsStage").getAttribute("data-stars");
   if (stars !== "2") throw new Error(label + " should have 2 stars, got " + stars);
   const said = await page.evaluate(() => window.__said.slice());
-  if (!said.includes("Let's swim!") || !said.includes("Yay! Whale!") || !said.includes("Yay! Sea Turtle!") || !said.includes("Hi, Whale!")) {
+  if (!said.includes("Tap the whale!") || !said.includes("Yay! Whale!") || !said.includes("Yay! Sea Turtle!") || !said.includes("Hi, Whale!")) {
     throw new Error(label + " missing friend lines: " + said.join(" | "));
   }
 

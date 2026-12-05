@@ -171,6 +171,8 @@
 
   function onDown(e) {
     if (e && e.button != null && e.button !== 0) return;
+    const hint = document.getElementById("doodleHint");
+    if (hint) hint.hidden = true;
     if (e && e.preventDefault) e.preventDefault();
     if (canvas.setPointerCapture && e && e.pointerId != null) {
       try { canvas.setPointerCapture(e.pointerId); } catch (_) {}
@@ -414,6 +416,8 @@
     updateUndoBtn();
     renderBrushes();
     renderSizes();
+    const hint = document.getElementById("doodleHint");
+    if (hint) hint.hidden = false;
     L.say("Draw with your finger!");
   }
 

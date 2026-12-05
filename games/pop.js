@@ -111,15 +111,23 @@
     return `Balloon ${glyph}${glyph === target ? ", next" : ""}`;
   }
 
+  // The first three finds are A, B, C or 1, 2, 3. The rest of the
+  // alphabet and the higher numbers wait until those are familiar.
+  function learningPool() {
+    if (mode === "numbers") return score < 3 ? NUMBERS.slice(0, 3) : NUMBERS;
+    return score < 3 ? LETTERS.slice(0, 3) : LETTERS;
+  }
+
   function pickTarget() {
+    const pool = learningPool();
     do {
-      const pool = mode === "numbers" ? NUMBERS : LETTERS;
       target = pool[Math.floor(Math.random() * pool.length)];
-    } while (target === lastTarget);
+    } while (target === lastTarget && pool.length > 1);
     lastTarget = target;
     const area = document.getElementById("popArea");
     if (area) area.querySelectorAll(".balloon").forEach((b) => {
       if (b.dataset.glyph) b.setAttribute("aria-label", glyphLabel(b.dataset.glyph));
+      b.classList.toggle("balloon--goal", !!b.dataset.glyph && b.dataset.glyph === target);
     });
     const prompt = document.getElementById("popPrompt");
     if (prompt) prompt.textContent = `Pop the ${target}!`;
@@ -151,7 +159,7 @@
       } else if (countTargets(area) === 0 || Math.random() < 0.4) {
         glyph = target;
       } else {
-        const pool = mode === "numbers" ? NUMBERS : LETTERS;
+        const pool = learningPool();
         do { glyph = pool[Math.floor(Math.random() * pool.length)]; }
         while (glyph === target);
       }
@@ -160,6 +168,7 @@
     const b = document.createElement("div");
     b.className = "balloon" + (rainbow ? " balloon--rainbow" : "");
     if (glyph) b.dataset.glyph = glyph;
+    if (glyph && glyph === target) b.classList.add("balloon--goal");
     b.setAttribute("aria-label", glyph ? glyphLabel(glyph) : rainbow ? "Rainbow balloon" : "Balloon");
     b.innerHTML = balloonSvg(hex, glyph, rainbow);
     const still = L.prefersReducedMotion();

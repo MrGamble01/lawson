@@ -142,15 +142,26 @@
     setupEatBtn();
   }
 
+  let hintTub = null;
+  function clearHint() {
+    if (hintTub) hintTub.classList.remove("next");
+    hintTub = null;
+  }
+
   function buildTubs() {
     const cont = $("icecreamTubs");
     cont.innerHTML = "";
-    FLAVORS.forEach((f) => {
+    hintTub = null;
+    FLAVORS.forEach((f, i) => {
       const tub = document.createElement("button");
       tub.className = "icecream-tub";
       tub.setAttribute("aria-label", f.name + " ice cream");
       tub.dataset.flavor = f.id;
       tub.innerHTML = tubSvg(f);
+      if (i === 0) {
+        tub.classList.add("next");
+        hintTub = tub;
+      }
       cont.appendChild(tub);
       setupScoopDrag(tub, f);
     });
@@ -244,6 +255,7 @@
   }
 
   function addScoop(flavor) {
+    clearHint();
     if (scoops.length >= 6) {
       L.say("That's a tall sundae!");
       return;
@@ -518,7 +530,7 @@
     L.bumpBadge("icecreamScoreVal", 0);
     const bestEl = $("icecreamBestVal");
     if (bestEl) bestEl.textContent = L.getHighScore("icecreamBest");
-    L.say("Make a yummy sundae!");
+    L.say("Tap the vanilla ice cream!");
   }
 
   function stop() {

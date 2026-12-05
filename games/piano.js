@@ -217,6 +217,10 @@
     } catch (_) {}
   }
 
+  function clearHint() {
+    whiteEls.forEach((key) => key.classList.remove("next"));
+  }
+
   function flash(el) {
     if (!el) return;
     el.classList.remove("pressed");
@@ -247,6 +251,7 @@
       key.style.setProperty("--c", k.color);
       key.innerHTML = `<span class="piano-label">${k.note}</span>`;
       L.onTap(key, () => {
+        clearHint();
         playNote(k.freq, 0.55);
         sayNote(label);
         flash(key);
@@ -254,6 +259,8 @@
       whiteRow.appendChild(key);
       whiteEls.push(key);
     });
+    // The first key is the one to try. The ring stays until a key is tapped.
+    whiteEls[0].classList.add("next");
     board.appendChild(whiteRow);
 
     // Black keys layered on top of the white row.
@@ -268,6 +275,7 @@
       key.style.left = `calc(${pct}% - 4.5%)`;
       L.onTap(key, (e) => {
         if (e.stopPropagation) e.stopPropagation();
+        clearHint();
         playNote(k.freq, 0.5);
         sayNote(k.note);
         flash(key);
@@ -304,6 +312,7 @@
 
   function playSong() {
     stopSong();
+    clearHint();
     L.earnSticker && L.earnSticker("pianoSong");
     const song = SONGS[songIndex % SONGS.length];
     songIndex += 1;
@@ -328,7 +337,7 @@
       if (songBtn.classList.contains("playing")) stopSong();
       else playSong();
     });
-    L.say("Piano time!");
+    L.say("Tap the red C!");
   }
 
   function stop() {

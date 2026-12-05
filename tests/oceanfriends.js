@@ -35,7 +35,7 @@ assert.match(app, /1 star/);
 for (const name of ["Whale", "Sea Turtle", "Octopus", "Starfish", "Clownfish", "Dolphin"]) {
   assert.ok(game.includes('label: "' + name + '"'), "names " + name);
 }
-for (const line of ["Yay! Sea Turtle!", "Find the Sea Turtle!", "Hi, Whale!", "Let's swim!", "Yay! Ocean friends!"]) {
+for (const line of ["Tap the whale!", "Yay! Sea Turtle!", "Find the Sea Turtle!", "Hi, Whale!", "Let's swim!", "Yay! Ocean friends!"]) {
   assert.ok(game.includes('"' + line + '"'), "says " + line);
 }
 assert.equal(game.includes("setTimeout"), false, "swims wait with afterSpeech, not a bare timer");
@@ -81,4 +81,72 @@ assert.equal(today.rounds, 2, "today keeps the stars");
 assert.equal(play.milestones().oceanStar, true);
 assert.equal(JSON.stringify(play.snapshot()).includes("Lawson"), false);
 
-console.log("PASS: ocean friends — home entry, precache, and play-stats stars");
+function domNode(tag) {
+  const classes = new Set();
+  const attrs = {};
+  const children = [];
+  return {
+    tagName: String(tag).toUpperCase(),
+    children, attrs, dataset: {}, style: {},
+    type: "", disabled: false, hidden: false, textContent: "",
+    classList: {
+      add(...names) { names.join(" ").split(/\s+/).forEach((name) => name && classes.add(name)); },
+      remove(name) { classes.delete(name); },
+      toggle(name, on) { (on === undefined ? !classes.has(name) : on) ? classes.add(name) : classes.delete(name); },
+      contains(name) { return classes.has(name); },
+    },
+    set className(value) {
+      classes.clear();
+      String(value).split(/\s+/).forEach((name) => name && classes.add(name));
+    },
+    get className() { return [...classes].join(" "); },
+    setAttribute(key, value) { attrs[key] = String(value); },
+    getAttribute(key) { return attrs[key]; },
+    append(...nodes) { children.push(...nodes); },
+    appendChild(child) { children.push(child); return child; },
+    replaceChildren(...nodes) { children.length = 0; children.push(...nodes); },
+    addEventListener() {},
+  };
+}
+const ids = {
+  oceanFriendsStage: domNode("div"),
+  oceanFriendsScene: domNode("div"),
+  oceanFriendsDock: domNode("div"),
+};
+const said = [];
+const walk = (node, out = []) => {
+  out.push(node);
+  (node.children || []).forEach((child) => walk(child, out));
+  return out;
+};
+const lawson = {
+  games: {},
+  onTap(node, fn) { node.tap = fn; },
+  say(text) { said.push(text); },
+  sayPrompt(text) { said.push(text); },
+  noteMode() {}, noteRound() {}, happySound() {}, beep() {},
+  afterSpeech: () => () => {},
+};
+vm.runInNewContext(game, {
+  window: { Lawson: lawson },
+  document: {
+    getElementById: (id) => ids[id] || null,
+    createElement: domNode,
+    createElementNS: () => domNode("svg"),
+    querySelectorAll: () => [],
+    querySelector: () => null,
+  },
+});
+const friends = () => walk(ids.oceanFriendsDock).filter((node) => node.classList && node.classList.contains("of-friend"));
+lawson.games.oceanfriends.start();
+assert.equal(said[0], "Tap the whale!");
+const whale = friends().find((node) => node.dataset.friend === "whale");
+assert.ok(whale.classList.contains("next"), "the whale starts with the ring");
+assert.equal(friends().filter((node) => node.classList.contains("next")).length, 1);
+const prompt = walk(ids.oceanFriendsDock).find((node) => node.classList.contains("of-prompt"));
+assert.equal(prompt.textContent, "Let's swim!");
+whale.tap();
+assert.equal(friends().some((node) => node.classList.contains("next")), false, "meeting a friend clears the ring");
+lawson.games.oceanfriends.stop();
+
+console.log("PASS: ocean friends — home entry, precache, the whale ring, and play-stats stars");
