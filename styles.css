@@ -5040,6 +5040,14 @@ html.reduce-motion .garden-cloud--3 { left: 46%; }
   80%  { transform: translate(-40vw, -2vh) rotate(-6deg); }
   100% { transform: translate(0,    0)   rotate(-8deg); }
 }
+/* Reduced motion parks every bee on the same spot, and every butterfly
+   on the same spot, so the second one cannot be tapped. Spread them. */
+@media (prefers-reduced-motion: reduce) {
+  .garden-bee:nth-child(2) { left: 18%; top: 42%; }
+  .garden-butterfly:nth-child(4) { right: 22%; top: 40%; }
+}
+html.reduce-motion .garden-bee:nth-child(2) { left: 18%; top: 42%; }
+html.reduce-motion .garden-butterfly:nth-child(4) { right: 22%; top: 40%; }
 .garden-snail {
   width: clamp(44px, 11vw, 78px);
   bottom: 6%;

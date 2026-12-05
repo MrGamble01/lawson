@@ -220,6 +220,19 @@ async function main() {
       return !!(hit && (hit === sun || sun.contains(hit)));
     });
     if (!sunHit) failures.push(viewport.name + " garden: the sun does not receive a tap");
+    const insects = await page.evaluate(() => {
+      const blocked = [];
+      document.querySelectorAll(".garden-bee, .garden-butterfly").forEach((el) => {
+        const rect = el.getBoundingClientRect();
+        if (rect.width < 8 || rect.bottom < 8 || rect.top > window.innerHeight - 8) return;
+        const hit = document.elementFromPoint(rect.left + rect.width / 2, rect.top + rect.height / 2);
+        if (!(hit && (el.contains(hit) || hit.closest("button") === el))) {
+          blocked.push(el.getAttribute("aria-label") || "insect");
+        }
+      });
+      return blocked;
+    });
+    insects.forEach((name) => failures.push(viewport.name + " garden: " + name + " does not receive a tap"));
 
     const games = await page.evaluate(() => Object.keys(window.Lawson.games).filter((id) => id !== "dollhouse"));
     for (const id of games) {
