@@ -25,7 +25,8 @@
   ];
   // 3-year-olds reliably subitize to ~3-4. Capping at 5 keeps the
   // game in the comfortable-but-stretching zone — high enough to
-  // feel like counting, low enough not to frustrate.
+  // feel like counting, low enough not to frustrate. The first
+  // round is a single picture. Two more stay at one or two.
   const MAX_N = 5;
 
   let score = 0;
@@ -50,8 +51,12 @@
   function pickRound() {
     const pool = ITEMS.filter((x) => x !== lastItem);
     const item = pool[Math.floor(Math.random() * pool.length)];
-    let n;
-    do { n = 1 + Math.floor(Math.random() * MAX_N); } while (n === lastN);
+    const cap = score < 1 ? 1 : score < 3 ? 2 : score < 5 ? 3 : MAX_N;
+    let n = 1;
+    if (cap > 1) {
+      let guard = 0;
+      do { n = 1 + Math.floor(Math.random() * cap); guard++; } while (n === lastN && guard < 8);
+    }
     lastItem = item; lastN = n;
     return { item, n };
   }
@@ -72,7 +77,8 @@
     answered = false;
     const { item, n } = pickRound();
     const prompt = document.getElementById("howmanyPrompt");
-    const question = `How many ${n === 1 ? item.name : item.plural}?`;
+    // "How many cookies?" stays plural even when one cookie is showing.
+    const question = `How many ${item.plural}?`;
     if (prompt) prompt.textContent = question;
     answer = n;
 

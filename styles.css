@@ -5769,6 +5769,9 @@ button.story-hint:active { background: rgba(103, 65, 217, 0.12); }
   filter: drop-shadow(0 4px 4px rgba(0,0,0,0.2));
   animation: countPop 0.35s ease-out backwards;
 }
+.howmany-stage:has(.howmany-item:only-child) .howmany-item {
+  font-size: clamp(96px, 20vw, 168px);
+}
 .howmany-prompt {
   font-size: clamp(24px, 4vw, 38px);
   font-weight: bold;

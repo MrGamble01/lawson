@@ -169,13 +169,14 @@ function assertPromptNamesItems() {
     '🍰': ['cake', 'cakes'], '⚽': ['ball', 'balls'],
   };
   const items = ids.howmanyStage.children;
-  const name = names[items[0].textContent][items.length === 1 ? 0 : 1];
+  const name = names[items[0].textContent][1];
   assert.match(ids.howmanyPrompt.textContent, /^How many /);
   assert.equal(ids.howmanyPrompt.textContent, `How many ${name}?`, 'prompt names the displayed items');
 }
 
 (async () => {
   howmany.start();
+  assert.equal(ids.howmanyStage.children.length, 1, 'the first round is one picture');
   assertChoiceNames();
   assertPromptNamesItems();
   assert.equal(spoken.length, 0, 'opening prompt is on a timer, not the same tick as start');
