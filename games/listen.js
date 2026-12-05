@@ -96,14 +96,11 @@
           answered = true;
           cancelNext = L.afterSpeech(newRound, { minMs: 1500 });
         } else {
-          // Wrong answer: keep score (don't reset — that punishes guessing,
-          // which is part of how toddlers learn), but break the streak
-          // by zeroing it after the wrong tap so high score is meaningful.
+          // A miss keeps the points. Zeroing the badge made one wrong
+          // guess feel like the whole game was lost.
           L.buzzSound();
           btn.classList.add("wrong");
           setTimeout(() => btn.classList.remove("wrong"), 500);
-          score = 0;
-          L.bumpBadge("listenScoreVal", score);
           // Cancel a leftover opening clue (it would land on this tap)
           // and wait for one already in flight before asking again.
           // Same 350 ms floor when the voice is muted, plus a beat

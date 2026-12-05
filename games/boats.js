@@ -92,8 +92,7 @@
             () => L.sayPrompt(target.line),
             { minMs: 450, beatMs: 150, maxMs: 3000 },
           );
-          score = 0;
-          L.bumpBadge("boatsScoreVal", 0);
+
         }
       });
       choices.appendChild(btn);

@@ -206,8 +206,7 @@
             () => L.sayPrompt(question),
             { minMs: 450, beatMs: 150, maxMs: 3000 },
           );
-          score = 0;
-          L.bumpBadge("skyScoreVal", 0);
+
         }
       });
       choices.appendChild(btn);

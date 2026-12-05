@@ -125,6 +125,11 @@ assert.equal(ids.cupcakesScoreVal.textContent, "1", "the right frosting scores a
 const score = ids.cupcakesScoreVal.textContent;
 tap(right);
 assert.equal(ids.cupcakesScoreVal.textContent, score, "a second tap on a scored cupcake does not score again");
+runUntil(clock.now + 1);
+const sample = ids.cupcakesSample.getAttribute("aria-label");
+const miss = ids.cupcakesChoices.children.find((b) => b.getAttribute("aria-label") !== sample);
+tap(miss);
+assert.equal(ids.cupcakesScoreVal.textContent, "1", "a later miss keeps the point");
 
 const prompts = spoken.filter((s) => s.startsWith("prompt:")).length;
 game.start();

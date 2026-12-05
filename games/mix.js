@@ -157,8 +157,7 @@
       bowl.setAttribute("aria-label", "Bowl, wrong");
       L.buzzSound();
       L.say(`Oops, that's not ${target.result}. Try again!`);
-      score = 0;
-      L.bumpBadge("mixScoreVal", 0);
+
       // Let "try again" finish before the next "Make ...!" prompt.
       clearNext();
       cancelNext = L.afterSpeech(newRound, { minMs: 1800 });
