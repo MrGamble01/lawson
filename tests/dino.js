@@ -160,6 +160,7 @@ function checkDragName(tool, name) {
 
 (async () => {
   dino.start();
+  assert.equal(ids.dinoScoreVal.textContent, '0', 'a new wash starts at 0');
   assert.equal(lastLine().text, 'Wash him with soap!');
   await finishLine(lastLine());
   const disabled = () => ['dinoSoap', 'dinoShower', 'dinoTowel'].map(id => ids[id].getAttribute('aria-disabled'));
@@ -167,6 +168,7 @@ function checkDragName(tool, name) {
   assert.deepEqual(disabled(), ['false', 'true', 'true'], 'soap phase: only the soap is live; the shower and towel say they are dimmed');
   assert.deepEqual(labels(), ['Soap', 'Pull the shower, dimmed', 'Towel, dimmed'], 'soap phase: names include the dimmed state');
   checkDragName(ids.dinoSoap, 'Soap');
+  assert.equal(ids.dinoScoreVal.textContent, '0', 'a soap drag that misses the bath does not score');
 
   // Keyboard-style tap: soap auto-scrubs, shower rinses, towel dries.
   ids.dinoSoap.click(0);
@@ -200,6 +202,7 @@ function checkDragName(tool, name) {
   assert.ok(cheer, `heal should cheer, heard ${JSON.stringify(texts())}`);
   assert.equal(cheer.done, false, 'cheer still in flight');
   assert.equal(body.dataset.dinoPhase, 'happy');
+  assert.equal(ids.dinoScoreVal.textContent, '1', 'a finished bath scores one');
 
   // Old timer would have spoken the next wash 2400 ms after the cheer.
   const cheerAt = clock.now;
@@ -221,6 +224,7 @@ function checkDragName(tool, name) {
 
   // stop() cancels a pending waiter so a leftover wash cannot fire later.
   dino.start();
+  assert.equal(ids.dinoScoreVal.textContent, '0', 'starting again clears the score');
   await finishLine(lastLine());
   ids.dinoSoap.click(0);
   await runUntil(clock.now + 4000);
@@ -238,6 +242,7 @@ function checkDragName(tool, name) {
     if (line && /All clean!/.test(line.text)) held = line;
   }
   assert.ok(held, 'second bath should cheer');
+  assert.equal(ids.dinoScoreVal.textContent, '1', 'the next finished bath scores one again');
   await runUntil(clock.now + 400);
   const washesWhenStopped = texts().filter(t => t === 'Wash him with soap!').length;
   const hearts = () => body.children.filter(c => c.className === 'dino-heart');
@@ -249,5 +254,5 @@ function checkDragName(tool, name) {
   assert.equal(texts().filter(t => t === 'Wash him with soap!').length, washesWhenStopped,
     'stop() cancels the next wash');
 
-  console.log('PASS: dino — All clean! heard before the next wash, stop cancels the waiter');
+  console.log('PASS: dino — All clean! heard before the next wash, a finished bath scores, stop cancels the waiter');
 })().catch((e) => { console.error(e); process.exit(1); });
