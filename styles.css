@@ -1771,6 +1771,10 @@ button.dh-door.is-pop {
   align-items: center;
   justify-content: center;
 }
+.color-stage.next svg {
+  outline: 6px solid rgba(255, 212, 59, 0.95);
+  outline-offset: 8px;
+}
 .color-stage svg {
   width: 100%;
   height: 100%;
