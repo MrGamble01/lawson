@@ -4733,6 +4733,11 @@ html.reduce-motion .farm-cloud--2 { left: 60%; }
     right: auto;
   }
 }
+/* iPad mini landscape is short enough that the score badge sits on the
+   top-right sun. Drop the sun below the badge, still in the open sky. */
+@media (max-height: 780px) and (min-height: 700px) and (min-width: 521px) {
+  .garden-sun { top: 168px; }
+}
 @keyframes gardenSunBob {
   0%, 100% { transform: translateY(0); }
   50%      { transform: translateY(-6px); }

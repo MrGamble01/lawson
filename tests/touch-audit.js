@@ -230,6 +230,20 @@ async function main() {
     errors.forEach((err) => failures.push(viewport.name + " error: " + err));
     await page.close();
   }
+
+  // iPad mini landscape: the score badge used to sit on the sun.
+  const land = await boot(browser, { name: "ipad-landscape", width: 1024, height: 768 });
+  await openGame(land.page, "garden");
+  const landSun = await land.page.evaluate(() => {
+    const sun = document.getElementById("gardenSun");
+    const rect = sun.getBoundingClientRect();
+    const hit = document.elementFromPoint(rect.left + rect.width / 2, rect.top + rect.height / 2);
+    return !!(hit && (hit === sun || sun.contains(hit)));
+  });
+  if (!landSun) failures.push("ipad-landscape garden: the sun does not receive a tap");
+  land.errors.forEach((err) => failures.push("ipad-landscape error: " + err));
+  await land.page.close();
+
   await browser.close();
   if (failures.length) {
     console.error(failures.join("\n"));
