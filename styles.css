@@ -4026,6 +4026,13 @@ html.reduce-motion .farm-cloud--2 { left: 60%; }
 @media (max-height: 400px) and (min-width: 521px) and (max-width: 700px) {
   .farm-tree { right: 16%; }
 }
+/* Around 812px wide and 375px tall the top apples grow to 60px and
+   their centers sit in the header. Ease the tree down. Wider landscape
+   phones already clear the header, and the shorter ones use the rule
+   above. */
+@media (max-height: 420px) and (min-width: 760px) and (max-width: 860px) {
+  .farm-tree { bottom: 22%; }
+}
 .farm-apples {
   position: absolute;
   inset: 0 6% 40% 6%;
@@ -6842,6 +6849,65 @@ button.story-hint {
   .farm-egg:nth-child(2) { left: 48px !important; }
   .farm-egg:nth-child(3) { left: 96px !important; }
   .farm-egg:nth-child(4) { left: 144px !important; }
+}
+/* A short screen uses the rows above, and those rows run through the
+   pig, the tractor, or a chicken. Sit one row across the top of the
+   coop, where those animals do not reach. */
+@media (max-height: 520px) and (min-width: 521px) {
+  .farm-coop { z-index: 11; }
+  .farm-eggs {
+    inset: auto 0 0 auto;
+    left: 50%;
+    width: 92px;
+    height: 92px;
+    transform: translateX(-50%);
+  }
+  .farm-egg {
+    width: 44px !important;
+    height: 44px !important;
+    min-width: 44px !important;
+    min-height: 44px !important;
+  }
+  .farm-egg:nth-child(1) { left: 0 !important; top: 0 !important; }
+  .farm-egg:nth-child(2) { left: 46px !important; top: 0 !important; }
+  .farm-egg:nth-child(3) { left: 0 !important; top: 46px !important; }
+  .farm-egg:nth-child(4) { left: 46px !important; top: 46px !important; }
+}
+/* The coop itself is only about 88px tall here, so the square above
+   sticks into the sun. One row along the bottom of the coop stays
+   under the sun and off the tractor's middle. */
+@media (max-height: 360px) and (min-width: 521px) {
+  .farm-eggs {
+    left: -80px;
+    width: 186px;
+    height: 44px;
+    transform: none;
+  }
+  .farm-egg:nth-child(3) { left: 92px !important; top: 0 !important; }
+  .farm-egg:nth-child(4) { left: 138px !important; top: 0 !important; }
+}
+/* A 900-wide tablet is tall enough to miss the short-screen rule, and
+   the wide egg row still runs into the horse. Keep the square in the
+   coop. */
+@media (max-height: 740px) and (min-height: 560px) and (min-width: 860px) and (max-width: 980px) {
+  .farm-coop { z-index: 11; }
+  .farm-eggs {
+    inset: auto 0 0 auto;
+    left: 50%;
+    width: 92px;
+    height: 92px;
+    transform: translateX(-50%);
+  }
+  .farm-egg {
+    width: 44px !important;
+    height: 44px !important;
+    min-width: 44px !important;
+    min-height: 44px !important;
+  }
+  .farm-egg:nth-child(1) { left: 0 !important; top: 0 !important; }
+  .farm-egg:nth-child(2) { left: 46px !important; top: 0 !important; }
+  .farm-egg:nth-child(3) { left: 0 !important; top: 46px !important; }
+  .farm-egg:nth-child(4) { left: 46px !important; top: 46px !important; }
 }
 .farm-duck svg { width: clamp(40px, 9vw, 70px); height: auto; }
 .farm-chicken {

@@ -268,6 +268,8 @@ async function main() {
         }).length;
         const apples = count(".farm-apple", (el, hit) => hit && (el.contains(hit) || hit.closest(".farm-apple") === el));
         if (apples) misses.push(apples + " apples sit under the score");
+        const eggs = count(".farm-egg", (el, hit) => hit && (el.contains(hit) || hit.closest(".farm-egg") === el));
+        if (eggs) misses.push(eggs + " eggs sit on an animal");
         const ducks = count(".farm-duck", (el, hit) => hit && (el.contains(hit) || hit.closest(".farm-duck") === el));
         if (ducks) misses.push(ducks + " ducks sit under the tool tray");
         const sun = document.getElementById("farmSunMoon");
@@ -278,6 +280,24 @@ async function main() {
       });
       landMisses.forEach((miss) => failures.push("phone-land farm: " + miss));
       await land.page.close();
+
+      const narrow = await boot(browser, { name: "phone-812", width: 812, height: 375 });
+      await openGame(narrow.page, "farm");
+      const narrowMisses = await narrow.page.evaluate(() => {
+        const misses = [];
+        const count = (sel) => [...document.querySelectorAll(sel)].filter((el) => {
+          const rect = el.getBoundingClientRect();
+          const hit = document.elementFromPoint(rect.left + rect.width / 2, rect.top + rect.height / 2);
+          return !(hit && (el.contains(hit) || hit.closest("button") === el));
+        }).length;
+        const apples = count(".farm-apple");
+        if (apples) misses.push(apples + " apples sit under the header");
+        const eggs = count(".farm-egg");
+        if (eggs) misses.push(eggs + " eggs sit on an animal");
+        return misses;
+      });
+      narrowMisses.forEach((miss) => failures.push("phone-812 farm: " + miss));
+      await narrow.page.close();
     }
 
     const games = await page.evaluate(() => Object.keys(window.Lawson.games).filter((id) => id !== "dollhouse"));
