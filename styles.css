@@ -4057,9 +4057,15 @@ html.reduce-motion .farm-cloud--2 { left: 60%; }
   pointer-events: none;
   z-index: 6;
 }
-/* Phones: the pond used to sit under the tool tray; lift it clear. */
+/* Phones: the pond used to sit under the tool tray, and then under the
+   tractor, so a tap on a fish hit the tractor. Lift the water onto the
+   grass above the tractor. The ducks follow on a phone so they stay on
+   the water; at the wide end of this range they already clear it. */
 @media (max-width: 600px) {
-  .farm-pond, .farm-pond-fish { bottom: 13%; }
+  .farm-pond, .farm-pond-fish { bottom: 18%; }
+}
+@media (max-width: 500px) {
+  .farm-ducks { bottom: 18%; }
 }
 .farm-fish {
   position: absolute;
