@@ -4321,14 +4321,14 @@ html.reduce-motion .farm-cloud--2 { left: 60%; }
 }
 /* A tablet parks the tractor in the pond, and the tool tray covers the
    water, so a tap on a fish hits the tractor or a tool. Lift the pond
-   onto the grass above them, and park the ducks on the open water so
-   neither duck sits on a fish. */
+   onto the grass above them, and park the ducks side by side on the
+   open water so neither duck sits on a fish or on the other duck. */
 @media (min-width: 601px) and (max-width: 900px) {
   .farm-pond,
   .farm-pond-fish,
   .farm-ducks { bottom: 22%; }
-  .farm-duck:nth-child(1) { left: auto; right: 2%; top: 6%; }
-  .farm-duck:nth-child(2) { left: 58%; top: auto; bottom: 2%; }
+  .farm-duck:nth-child(1) { left: 0; right: auto; top: 4px; bottom: auto; }
+  .farm-duck:nth-child(2) { left: auto; right: 0; top: 4px; bottom: auto; }
 }
 /* The front row now stands on the rack, so the cow and horse move up
    with it. Otherwise the pig and sheep cover the tap on their bodies. */
