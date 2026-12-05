@@ -89,21 +89,32 @@
     setupSongBtn();
   }
 
+  let hintPad = null;
+  function clearHint() {
+    if (hintPad) hintPad.classList.remove("next");
+  }
+
   function buildDrums() {
     const cont = $("musicDrums");
     cont.innerHTML = "";
+    hintPad = null;
     DRUMS.forEach((d) => {
       const pad = document.createElement("button");
       pad.className = `music-drum music-drum--${d.id}`;
       pad.dataset.drum = d.id;
       pad.setAttribute("aria-label", d.name);
       pad.innerHTML = `<span class="music-drum-emoji">${d.emoji}</span>`;
+      if (d.id === "kick") {
+        pad.classList.add("next");
+        hintPad = pad;
+      }
       cont.appendChild(pad);
       L.onTap(pad, () => playDrum(d, pad));
     });
   }
 
   function playDrum(d, pad) {
+    clearHint();
     L.beep(d.freq, d.dur, d.type);
     if (d.id === "snare" || d.id === "cymb") {
       L.beep(d.freq * 1.7, d.dur * 0.6, "sawtooth", 0.01);
@@ -133,6 +144,7 @@
   }
 
   function playXylo(i) {
+    clearHint();
     const k = XYLO[i];
     if (!k) return;
     L.beep(k.freq, 0.32, "sine");
@@ -162,6 +174,7 @@
   }
 
   function playBell(b, btn) {
+    clearHint();
     L.beep(b.freq, 0.32, "sine");
     L.beep(b.freq * 1.5, 0.22, "triangle", 0.05);
     L.haptic(7);
@@ -219,6 +232,7 @@
 
   function playSong() {
     stopSong();
+    clearHint();
     const song = SONGS[songIdx % SONGS.length];
     songIdx += 1;
     // The name follows the toggle too: pressed tracks playback; the label names the next action.
@@ -253,7 +267,7 @@
     build();
     L.bumpBadge("musicScoreVal", 0);
     refreshBestBadge();
-    L.say("Music studio! Tap to play!");
+    L.say("Tap the orange drum!");
   }
 
   function stop() {

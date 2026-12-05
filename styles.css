@@ -3457,6 +3457,9 @@ html.reduce-motion .train-cloud--3 { left: 34%; }
 }
 .music-drum-emoji { font-size: clamp(24px, 6vw, 36px); }
 .music-drum:active { transform: translateY(2px); }
+.music-drum.next {
+  box-shadow: 0 0 0 6px rgba(255, 212, 59, 0.95), inset 0 -6px 8px rgba(0, 0, 0, 0.25), 0 4px 0 rgba(0, 0, 0, 0.2);
+}
 .music-drum--kick  { background: linear-gradient(160deg, #f76707 0%, #a8501c 100%); border-color: #6a3010; }
 .music-drum--snare { background: linear-gradient(160deg, #fab005 0%, #c98a00 100%); border-color: #6a4900; }
 .music-drum--hat   { background: linear-gradient(160deg, #ffd43b 0%, #f59f00 100%); border-color: #7a5000; }

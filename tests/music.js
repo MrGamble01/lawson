@@ -187,7 +187,7 @@ const tapSong = () => ids.musicSong.handlers.at(-1)();
 
 (async () => {
   music.start();
-  assert.equal(lastLine().text, 'Music studio! Tap to play!');
+  assert.equal(lastLine().text, 'Tap the orange drum!');
   await finishLine(lastLine());
   assert.ok(ids.musicSong, 'Song button built');
 
@@ -199,6 +199,10 @@ const tapSong = () => ids.musicSong.handlers.at(-1)();
   const drumNames = { kick: 'Kick', snare: 'Snare', hat: 'Hi-hat', tom: 'Tom', cymb: 'Cymbal' };
   const pads = queryAll(ids.musicDrums, '.music-drum');
   assert.deepEqual(pads.map(pad => pad.dataset.drum), Object.keys(drumNames), 'all five drum ids are preserved');
+  assert.ok(pads[0].classList.contains('next'), 'the orange kick starts with the ring');
+  pads[0].handlers.at(-1)();
+  assert.equal(pads[0].classList.contains('next'), false, 'a tap clears the ring');
+  beepsAt.length = 0;
   for (const pad of pads) {
     const id = pad.dataset.drum;
     assert.equal(pad.attrs['aria-label'], drumNames[id], `${id} pad has a clear English name`);
