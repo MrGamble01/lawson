@@ -3324,6 +3324,10 @@ html.reduce-motion .train-cloud--3 { left: 34%; }
      sits over left%. */
   transform: translateX(calc(-100% + clamp(55px, 12vw, 90px)));
 }
+.train-engine.next {
+  outline: 6px solid rgba(255, 212, 59, 0.95);
+  outline-offset: 4px;
+}
 .train-engine {
   width: clamp(110px, 24vw, 180px);
   background: transparent;

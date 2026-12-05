@@ -242,6 +242,7 @@ const boarded = () => {
 (async () => {
   train.start();
   assert.equal(lastLine().text, 'Tap the engine to go!');
+  assert.equal(ids.trainEngine.classList.contains('next'), true, 'the engine starts with the ring');
   await finishLine(lastLine());
   assert.ok(ids.trainGoStop, 'Go / Stop control is built');
   assert.equal(goBtn().getAttribute('aria-label'), 'Go');
@@ -252,6 +253,7 @@ const boarded = () => {
 
   tap(goBtn());
   assert.equal(lastLine().text, 'All aboard!');
+  assert.equal(ids.trainEngine.classList.contains('next'), false, 'starting the train clears the ring');
   assert.equal(goBtn().getAttribute('aria-label'), 'Stop');
   assert.deepEqual(stationNames(), ['Station 1', 'Station 2', 'Station 3'], 'on the way, no station has the train');
   await finishLine(lastLine());
