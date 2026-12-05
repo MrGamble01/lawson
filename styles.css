@@ -4733,6 +4733,16 @@ html.reduce-motion .farm-cloud--2 { left: 60%; }
     right: auto;
   }
 }
+/* Landscape phone: the score badge sits on the top-right sun. The open
+   strip is under the badge, to the right of the pots. */
+@media (max-height: 520px) and (min-width: 840px) {
+  .garden-sun {
+    top: 156px;
+    right: 8px;
+    width: 72px;
+    height: 72px;
+  }
+}
 @keyframes gardenSunBob {
   0%, 100% { transform: translateY(0); }
   50%      { transform: translateY(-6px); }
