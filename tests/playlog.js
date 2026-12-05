@@ -8,10 +8,10 @@ const vm = require('node:vm');
 
 const source = fs.readFileSync(path.join(__dirname, '../lib/playlog.js'), 'utf8');
 
-function harness(initial) {
+function harness(initial, start) {
   const map = new Map(Object.entries(initial || {}));
   const context = vm.createContext({
-    clock: Date.parse('2026-11-26T15:00:00'),
+    clock: start || Date.parse('2026-11-26T15:00:00'),
     localStorage: {
       getItem: (k) => (map.has(k) ? map.get(k) : null),
       setItem: (k, v) => map.set(k, String(v)),
@@ -278,4 +278,47 @@ function harness(initial) {
   assert.equal(h.map.get('lawson:kidName'), 'Lawson');
 }
 
-console.log('PASS: play log — hidden time, modes, reset, prune, today/7-day, milestones, reload');
+// A visit that runs past midnight stays on the day it started.
+// Today must not inherit the plays or the minutes, and the chart
+// bar for the start day must still match the 7-day total.
+{
+  const start = new Date(2026, 10, 26, 23, 50, 0).getTime();
+  const h = harness(null, start);
+  h.play.enter('pop', 'free');
+  h.advance(20 * 60 * 1000);
+  const snap = h.play.snapshot();
+  assert.equal(snap.ranges.today.plays, 0, 'after midnight, today does not take the visit\'s play');
+  assert.equal(snap.ranges.today.sessions, 0, 'after midnight, today does not take the visit');
+  assert.equal(snap.ranges.today.ms, 0, 'after midnight, today does not take the visit\'s minutes');
+  assert.equal(snap.ranges.today.games.length, 0);
+  assert.equal(snap.ranges.week.plays, 1);
+  assert.equal(snap.ranges.week.sessions, 1);
+  assert.ok(snap.ranges.week.ms >= 20 * 60 * 1000, 'the week keeps the whole visit');
+  const pop = snap.ranges.week.games.find((g) => g.id === 'pop');
+  assert.equal(pop && pop.plays, 1);
+  assert.equal(snap.ranges.all.plays, 1);
+  assert.equal(snap.ranges.all.sessions, 1);
+  const sum = snap.days.reduce((n, d) => n + d.ms, 0);
+  assert.ok(Math.abs(sum - snap.ranges.week.ms) < 5, `bars ${sum} should match the week ${snap.ranges.week.ms}`);
+  assert.ok(snap.days[5].ms >= 20 * 60 * 1000, 'the start day\'s bar keeps the visit');
+  assert.equal(snap.days[6].ms, 0, 'today\'s bar stays empty');
+  h.play.noteRound();
+  const withRound = h.play.snapshot();
+  assert.equal(withRound.ranges.today.games.length, 0, 'a round after midnight stays on the visit');
+  assert.equal(withRound.ranges.week.games.find((g) => g.id === 'pop').rounds, 1);
+
+  h.play.onPageHide();
+  const saved = h.map.get('lawson:playlog');
+  const morning = new Date(2026, 10, 27, 8, 0, 0).getTime();
+  const h2 = harness({ 'lawson:playlog': saved }, morning);
+  const reloaded = h2.play.snapshot();
+  assert.equal(reloaded.ranges.today.plays, 0, 'a reload in the morning does not move the play to today');
+  assert.equal(reloaded.ranges.today.sessions, 0);
+  assert.equal(reloaded.ranges.all.plays, 1);
+  assert.equal(reloaded.ranges.all.sessions, 1);
+  assert.equal(reloaded.ranges.all.games.find((g) => g.id === 'pop').rounds, 1, 'the round survives the reload');
+  assert.equal(reloaded.ranges.week.sessions, 1);
+  assert.ok(reloaded.ranges.week.ms >= 20 * 60 * 1000);
+}
+
+console.log('PASS: play log — hidden time, modes, reset, prune, today/7-day, milestones, reload, midnight');
