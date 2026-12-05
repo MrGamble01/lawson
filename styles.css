@@ -3342,6 +3342,22 @@ html.reduce-motion .train-cloud--3 { left: 34%; }
   filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.3));
 }
 .train-engine svg { width: 100%; height: auto; display: block; }
+/* A short screen stacks the tall engine on the first station, so a
+   tap on that station hits the engine. Shrink the train and lift the
+   stations onto the grass above the track. */
+@media (max-height: 740px) {
+  .train-engine { width: 120px; }
+  .train-car { width: 90px; }
+  .train-station { width: 72px; }
+  .train-stations { bottom: 32%; }
+}
+@media (max-height: 520px) {
+  .train-engine { width: 96px; }
+  .train-car { width: 72px; }
+  .train-station { width: 64px; }
+  .train-stations { bottom: 36%; height: 22%; }
+  .train-convoy { bottom: 16%; }
+}
 .train-engine.train-react { animation: trainEngineBump 0.4s ease; }
 @keyframes trainEngineBump {
   0%   { transform: scale(1); }
