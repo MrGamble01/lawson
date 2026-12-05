@@ -2643,9 +2643,16 @@ button.dh-door.is-pop {
 .dots-svg .dot.hint circle {
   animation: dotHint 0.7s ease;
 }
+.dots-svg--easy .dot.hint circle {
+  animation-name: dotHintEasy;
+}
 @keyframes dotHint {
   0%, 100% { r: 22; }
   50%      { r: 32; }
+}
+@keyframes dotHintEasy {
+  0%, 100% { r: 36; }
+  50%      { r: 48; }
 }
 .dots-svg .dots-reveal {
   opacity: 0;
