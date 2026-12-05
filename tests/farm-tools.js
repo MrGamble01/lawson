@@ -87,8 +87,9 @@ function el(tag, id, cls) {
 
 ids.farmStage = el('div', 'farmStage');
 ids.farmBestVal = el('span', 'farmBestVal');
+const body = el('body');
 const document = {
-  body: el('body'),
+  body,
   getElementById: (id) => ids[id] || null,
   createElement: (tag) => el(tag),
   querySelectorAll: (sel) => queryAll(ids.farmStage, sel),
@@ -99,6 +100,9 @@ const L = {
   onTap(node, fn) { node.handlers.push(fn); },
   getHighScore: () => 0,
   bumpBadge() {},
+  bumpHighScore() {},
+  beep() {},
+  haptic() {},
   say() {},
 };
 // Background timers stay idle; these checks drive only the pointer listeners.
@@ -138,5 +142,11 @@ for (const end of ['pointerup', 'pointercancel']) {
   assert.equal(shears.classList.contains('held'), true);
   assert.equal(shears.getAttribute('aria-pressed'), 'true');
 }
+const pour = { pointerId: 1, clientX: 40, clientY: 40, preventDefault() {} };
+shears.listeners.pointerdown(pour);
+shears.listeners.pointermove(pour);
+const wool = () => body.children.filter((c) => c._classes.has('farm-wool'));
+assert.ok(wool().length > 0, 'shearing leaves wool on the page');
 L.games.farm.stop();
+assert.equal(wool().length, 0, 'stop() takes the wool off the page');
 console.log('PASS: farm-tools — drag names reflect held tools and preserve tap-to-use state');

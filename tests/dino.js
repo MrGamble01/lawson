@@ -46,8 +46,12 @@ function el(id) {
     attrs: {},
     setAttribute(n, v) { node.attrs[n] = String(v); },
     getAttribute(n) { return n in node.attrs ? node.attrs[n] : null; },
-    appendChild(c) { node.children.push(c); return c; },
-    remove() {},
+    appendChild(c) { node.children.push(c); c.parent = node; return c; },
+    remove() {
+      if (!node.parent) return;
+      node.parent.children = node.parent.children.filter(c => c !== node);
+      node.parent = null;
+    },
     addEventListener(type, fn) { (node.listeners[type] || (node.listeners[type] = [])).push(fn); },
     click(detail = 0) { (node.listeners.click || []).forEach(fn => fn({ detail })); },
     getBoundingClientRect: () => ({ left: 0, top: 0, width: 200, height: 200, right: 200, bottom: 200 }),
@@ -62,7 +66,7 @@ const ids = {
   dinoScoreVal: el('dinoScoreVal'),
   dinoBestVal: el('dinoBestVal'),
 };
-const body = { dataset: {}, appendChild() {} };
+const body = el('body');
 const document = {
   body,
   getElementById: id => ids[id] || null,
@@ -236,7 +240,10 @@ function checkDragName(tool, name) {
   assert.ok(held, 'second bath should cheer');
   await runUntil(clock.now + 400);
   const washesWhenStopped = texts().filter(t => t === 'Wash him with soap!').length;
+  const hearts = () => body.children.filter(c => c.className === 'dino-heart');
+  assert.ok(hearts().length > 0, 'hearts float on the page during the cheer');
   dino.stop();
+  assert.equal(hearts().length, 0, 'stop() takes the hearts off the page');
   await finishLine(held);
   await runUntil(clock.now + 3000);
   assert.equal(texts().filter(t => t === 'Wash him with soap!').length, washesWhenStopped,

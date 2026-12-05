@@ -51,6 +51,20 @@
 
   function setT(ms, fn) { const t = setTimeout(fn, ms); timers.push(t); return t; }
   function clearAll() { timers.forEach(clearTimeout); timers = []; clearNext(); }
+  // Scoop and topping ghosts live on the page. Leaving mid-drag never
+  // gets a pointerup, so stop() has to take the ghost with it.
+  let pageBits = [];
+  function keepOnPage(node) {
+    pageBits.push(node);
+    const drop = node.remove.bind(node);
+    node.remove = function removeTracked() {
+      pageBits = pageBits.filter((n) => n !== node);
+      drop();
+    };
+  }
+  function clearPageBits() {
+    while (pageBits.length) pageBits[0].remove();
+  }
   function $(id) { return document.getElementById(id); }
 
   // ====================================================================
@@ -171,6 +185,7 @@
       ghost.style.left = (x - 50) + "px";
       ghost.style.top  = (y - 30) + "px";
       document.body.appendChild(ghost);
+      keepOnPage(ghost);
     }
     function moveGhost(x, y) {
       if (!ghost) return;
@@ -278,6 +293,7 @@
       ghost.style.left = (x - 28) + "px";
       ghost.style.top  = (y - 28) + "px";
       document.body.appendChild(ghost);
+      keepOnPage(ghost);
     }
     function moveGhost(x, y) {
       if (!ghost) return;
@@ -497,6 +513,7 @@
     celebrated = false;
     bestAtStart = L.getHighScore("icecreamBest");
     clearAll();
+    clearPageBits();
     build();
     L.bumpBadge("icecreamScoreVal", 0);
     const bestEl = $("icecreamBestVal");
@@ -506,6 +523,7 @@
 
   function stop() {
     clearAll();
+    clearPageBits();
     scoops = [];
     placedToppings = [];
   }

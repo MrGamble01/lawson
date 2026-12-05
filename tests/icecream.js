@@ -28,17 +28,22 @@ function el() {
         node.disabled = /\bdisabled\b/.test(match[1]);
       }
     },
-    appendChild(child) { this.children.push(child); },
+    appendChild(child) { this.children.push(child); child.parent = this; },
     setAttribute(key, value) { attrs[key] = String(value); },
     getAttribute(key) { return attrs[key]; },
     addEventListener(type, fn) { (listeners[type] ||= []).push(fn); },
     fire(type, ev = {}) { (listeners[type] || []).forEach(fn => fn(ev)); },
-    remove() {},
+    remove() {
+      if (!this.parent) return;
+      this.parent.children = this.parent.children.filter(c => c !== this);
+      this.parent = null;
+    },
     click() { (listeners.click || []).forEach(fn => fn({ detail: 0 })); },
     getBoundingClientRect: () => ({ left: 0, top: 0, right: 100, bottom: 100, width: 100, height: 100 }),
   };
 }
 ids.icecreamStage = el();
+const body = el();
 const L = {
   games: {},
   onTap(node, fn) { node.tap = fn; },
@@ -47,7 +52,7 @@ const L = {
 };
 vm.runInNewContext(fs.readFileSync(path.join(__dirname, '../games/icecream.js'), 'utf8'), {
   window: { Lawson: L },
-  document: { getElementById: id => ids[id], createElement: el, body: el() },
+  document: { getElementById: id => ids[id], createElement: el, body },
   setTimeout: () => 1, clearTimeout() {},
 });
 const label = () => ids.icecreamEat.getAttribute('aria-label');
@@ -62,10 +67,12 @@ const sprinkles = ids.icecreamToppingsTray.children.find(node => node.dataset.to
 for (const [source, name] of [[tub, 'vanilla ice cream'], [sprinkles, 'sprinkles']]) {
   for (const end of ['pointercancel', 'pointerup']) {
     source.fire('pointerdown', { clientX: 0, clientY: 0, pointerId: 1, preventDefault() {} });
+    assert.equal(body.children.length, 1, 'a drag leaves a ghost on the page');
     assert.equal(source.classList.contains('grabbed'), true);
     assert.equal(source.getAttribute('aria-label'), name + ', held');
     // Release far outside the cone so neither the tap nor drop path adds anything.
     source.fire(end, { clientX: 1000, clientY: 1000 });
+    assert.equal(body.children.length, 0, `${end} takes the ghost off the page`);
     assert.equal(source.classList.contains('grabbed'), false);
     assert.equal(source.getAttribute('aria-label'), name);
     assert.equal(label(), 'Eat: empty cone');
@@ -95,5 +102,9 @@ topping('sprinkles');
 assert.equal(label(), 'Eat: vanilla, chocolate with sprinkles');
 topping('chocolate sauce');
 assert.equal(label(), 'Eat: vanilla, chocolate with sprinkles and chocolate sauce');
+const liveTub = ids.icecreamTubs.children.find(node => node.dataset.flavor === 'vanilla');
+liveTub.fire('pointerdown', { clientX: 4, clientY: 4, pointerId: 3, preventDefault() {} });
+assert.equal(body.children.length, 1, 'leaving mid-drag still has the scoop on the page');
 L.games.icecream.stop();
+assert.equal(body.children.length, 0, 'stop() takes a mid-drag scoop off the page');
 console.log('PASS: icecream — held drag names and Eat names scoops and unique toppings in placement order');

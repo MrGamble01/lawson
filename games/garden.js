@@ -75,6 +75,20 @@
   function setT(ms, fn) { const t = setTimeout(fn, ms); timers.push(t); return t; }
   function clearAllTimers() { timers.forEach(clearTimeout); timers = []; }
   function clearPower() { if (cancelPower) { cancelPower(); cancelPower = null; } }
+  // Fruit and water drops are appended to the page, so they would keep
+  // floating over the next screen if stop() only cleared the game timers.
+  let pageBits = [];
+  function keepOnPage(node) {
+    pageBits.push(node);
+    const drop = node.remove.bind(node);
+    node.remove = function removeTracked() {
+      pageBits = pageBits.filter((n) => n !== node);
+      drop();
+    };
+  }
+  function clearPageBits() {
+    while (pageBits.length) pageBits[0].remove();
+  }
   function $(id) { return document.getElementById(id); }
 
   // ====================================================================
@@ -398,9 +412,10 @@
     fly.className = "garden-fly-fruit";
     fly.textContent = p.emoji;
     document.body.appendChild(fly);
+    keepOnPage(fly);
     fly.style.left = (r.left + r.width / 2) + "px";
     fly.style.top  = (r.top + r.height / 2) + "px";
-    setTimeout(() => fly.remove(), 1400);
+    setT(1400, () => fly.remove());
 
     harvested += 1;
     L.bumpBadge("gardenScoreVal", harvested);
@@ -516,7 +531,8 @@
       d.style.left = (x + (Math.random() - 0.5) * 20) + "px";
       d.style.top  = (y + 24 + Math.random() * 12) + "px";
       document.body.appendChild(d);
-      setTimeout(() => d.remove(), 900);
+      keepOnPage(d);
+      setT(900, () => d.remove());
     }
   }
 
@@ -828,6 +844,7 @@
     bestAtStart = L.getHighScore("gardenBest");
     clearPower();
     clearAllTimers();
+    clearPageBits();
     if (weatherTimer) { clearTimeout(weatherTimer); weatherTimer = null; }
     if (dayTimer)     { clearInterval(dayTimer); dayTimer = null; }
     build();
@@ -843,6 +860,7 @@
     if (dayTimer)     { clearInterval(dayTimer); dayTimer = null; }
     if (birdTimer)    { clearTimeout(birdTimer); birdTimer = null; }
     if (leafTimer)    { clearTimeout(leafTimer); leafTimer = null; }
+    clearPageBits();
     pots = [];
     bees = [];
     butterflies = [];

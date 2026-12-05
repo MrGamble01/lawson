@@ -53,6 +53,20 @@
 
   function setT(ms, fn) { const t = setTimeout(fn, ms); timers.push(t); return t; }
   function clearAll() { timers.forEach(clearTimeout); timers = []; clearNext(); }
+  // Wool, slop, splashes and caught fish are appended to the page.
+  // Clearing timers alone would leave them floating over the next screen.
+  let pageBits = [];
+  function keepOnPage(node) {
+    pageBits.push(node);
+    const drop = node.remove.bind(node);
+    node.remove = function removeTracked() {
+      pageBits = pageBits.filter((n) => n !== node);
+      drop();
+    };
+  }
+  function clearPageBits() {
+    while (pageBits.length) pageBits[0].remove();
+  }
   // A line that waits for the one before it ("Bucket full of milk!"
   // after "Squirt squirt!"); cancelled with the timers.
   let cancelNext = null;
@@ -724,7 +738,8 @@
     puff.style.left = (x - 24) + "px";
     puff.style.top  = (y - 24) + "px";
     document.body.appendChild(puff);
-    setTimeout(() => puff.remove(), 1500);
+    keepOnPage(puff);
+    setT(1500, () => puff.remove());
     bumpCare();
   }
 
@@ -773,7 +788,8 @@
     drop.style.left = (x - 12) + "px";
     drop.style.top  = (y - 12) + "px";
     document.body.appendChild(drop);
-    setTimeout(() => drop.remove(), 700);
+    keepOnPage(drop);
+    setT(700, () => drop.remove());
     bumpCare();
   }
 
@@ -981,7 +997,8 @@
         sp.style.left = (x - 24 + (Math.random() - 0.5) * 60) + "px";
         sp.style.top  = (y - 8) + "px";
         document.body.appendChild(sp);
-        setTimeout(() => sp.remove(), 700);
+        keepOnPage(sp);
+        setT(700, () => sp.remove());
       });
     }
     // 70% catch a fish
@@ -997,7 +1014,8 @@
       f.style.left = (x - 40) + "px";
       f.style.top  = (y - 40) + "px";
       document.body.appendChild(f);
-      setTimeout(() => f.remove(), 1400);
+      keepOnPage(f);
+      setT(1400, () => f.remove());
     } else {
       L.say("Try again!");
     }
@@ -1185,6 +1203,7 @@
     bucketMilkLevel = 0;
     pigFedCount = 0;
     clearAll();
+    clearPageBits();
     if (dayTimer)     { clearInterval(dayTimer); dayTimer = null; }
     if (weatherTimer) { clearTimeout(weatherTimer); weatherTimer = null; }
     build();
@@ -1195,6 +1214,7 @@
 
   function stop() {
     clearAll();
+    clearPageBits();
     if (dayTimer)     { clearInterval(dayTimer); dayTimer = null; }
     if (weatherTimer) { clearTimeout(weatherTimer); weatherTimer = null; }
   }
