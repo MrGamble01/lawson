@@ -221,6 +221,18 @@ async function main() {
     });
     if (!sunHit) failures.push(viewport.name + " garden: the sun does not receive a tap");
 
+    if (viewport.name === "ipad-mini") {
+      await openGame(page, "farm");
+      const fishBlocked = await page.evaluate(() => {
+        return [...document.querySelectorAll(".farm-fish")].filter((el) => {
+          const rect = el.getBoundingClientRect();
+          const hit = document.elementFromPoint(rect.left + rect.width / 2, rect.top + rect.height / 2);
+          return !(hit && (el.contains(hit) || !hit.closest(".farm-tractor, .farm-tools")));
+        }).length;
+      });
+      if (fishBlocked) failures.push("ipad-mini farm: " + fishBlocked + " fish sit under the tractor or the tools");
+    }
+
     const games = await page.evaluate(() => Object.keys(window.Lawson.games).filter((id) => id !== "dollhouse"));
     for (const id of games) {
       await openGame(page, id);

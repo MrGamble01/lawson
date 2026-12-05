@@ -4319,6 +4319,14 @@ html.reduce-motion .farm-cloud--2 { left: 60%; }
 .farm-tractor {
   bottom: calc(clamp(48px, 12vw, 78px) + 22px);
 }
+/* A tablet parks the tractor in the pond, and the tool tray covers the
+   water, so a tap on a fish hits the tractor or a tool. Lift the pond
+   and the ducks onto the grass above them. */
+@media (min-width: 601px) and (max-width: 900px) {
+  .farm-pond,
+  .farm-pond-fish,
+  .farm-ducks { bottom: 22%; }
+}
 /* The front row now stands on the rack, so the cow and horse move up
    with it. Otherwise the pig and sheep cover the tap on their bodies. */
 .farm-horse { bottom: calc(clamp(48px, 12vw, 78px) + 124px); }
