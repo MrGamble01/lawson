@@ -132,7 +132,7 @@ const tapSong = () => ids.pianoSong.handlers.at(-1)();
 
 (async () => {
   piano.start();
-  assert.equal(lastLine().text, 'Piano time!');
+  assert.equal(lastLine().text, 'Tap the red C!');
   await finishLine(lastLine());
 
   const whiteKeys = ids.pianoBoard.children.find(row => row.className === 'piano-whites').children;
@@ -142,12 +142,15 @@ const tapSong = () => ids.pianoSong.handlers.at(-1)();
     assert.equal(key.attrs['aria-label'], i === 7 ? 'High C' : whiteNotes[i], `white key ${i} has a clear name`);
     assert.equal(key.innerHTML, `<span class="piano-label">${whiteNotes[i]}</span>`, `white key ${i} keeps its visible note`);
   });
+  assert.ok(whiteKeys[0].classList.contains('next'), 'the red C starts with the ring');
+  assert.equal(whiteKeys.slice(1).some((key) => key.classList.contains('next')), false);
   const blackKeys = ids.pianoBoard.children.find(row => row.className === 'piano-blacks').children;
   assert.equal(blackKeys[0].attrs['aria-label'], 'C sharp', 'black key keeps its sharp name');
 
   const highC = whiteKeys.at(-1);
   const spokenBeforeTap = spoken.length;
   highC.handlers.at(-1)();
+  assert.equal(whiteKeys[0].classList.contains('next'), false, 'a tap clears the ring');
   assert.equal(spoken.length, spokenBeforeTap + 1, 'tapping high C speaks a note');
   assert.equal(lastLine().text, 'High C', 'tapping high C speaks its accessible name');
   assert.equal(highC.attrs['aria-label'], 'High C', 'high C keeps its accessible name after tapping');
@@ -181,8 +184,11 @@ const tapSong = () => ids.pianoSong.handlers.at(-1)();
   piano.stop();
   piano.start();
   await finishLine(lastLine());
+  const restarted = ids.pianoBoard.children.find((row) => row.className === 'piano-whites').children;
+  assert.ok(restarted[0].classList.contains('next'), 'the ring comes back on the next visit');
   notesAt.length = 0;
   tapSong();
+  assert.equal(restarted[0].classList.contains('next'), false, 'playing a song clears the ring');
   const held = lastLine();
   assert.ok(held.text.length > 0, 'a song name is spoken');
   await runUntil(clock.now + 200);

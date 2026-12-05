@@ -2,7 +2,7 @@
 // Run: node tests/scene.js
 //
 // Opening the sandbox used to name the picture ("The park!") and greet
-// ("Drag stickers onto the picture!") in the same tick, so the name was
+// ("Tap the dog!") in the same tick, so the name was
 // cut off whenever the engine started late. The picture still paints on
 // start; the welcome waits for the name. A saved picture skips the
 // (possibly wrong) default name. Switching scenes cancels a pending
@@ -169,7 +169,10 @@ async function reset() {
     .find(child => child.className === 'scene-sticker-source');
   assert.ok(traySource, 'the tray has a sticker source');
   const name = traySource.getAttribute('aria-label');
+  assert.equal(name, 'dog', 'the first sticker is the dog');
+  assert.ok(traySource.classList.contains('next'), 'the dog starts with the ring');
   traySource.handlers.pointerdown({ clientX: 10, clientY: 10, pointerId: 1, preventDefault() {} });
+  assert.equal(traySource.classList.contains('next'), false, 'grabbing a sticker clears the ring');
   assert.equal(traySource.getAttribute('aria-label'), `${name}, held`, 'dragging names the held sticker');
   assert.equal(context.document.body.children.length, 1, 'dragging leaves a sticker ghost on the page');
   const queued = frames.length;
@@ -192,7 +195,7 @@ async function reset() {
   await runUntil(clock.now + 140);
   assert.deepEqual(texts(), ['The park!'], 'welcome waits the beat after the name ends');
   await runUntil(clock.now + 20);
-  assert.deepEqual(texts(), ['The park!', 'Drag stickers onto the picture!'],
+  assert.deepEqual(texts(), ['The park!', 'Tap the dog!'],
     'welcome starts one beat after the name is heard');
 
   // stop() cancels a pending welcome.

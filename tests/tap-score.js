@@ -96,7 +96,7 @@ const dots = boot('dots');
 dots.game.start();
 assert.equal(dots.badges.dotsScoreVal, 0, 'dots starts at 0');
 const picture = dots.taps.slice();
-assert.equal(picture.length, 5, 'the first picture is the house');
+assert.equal(picture.length, 3, 'the first picture is the tent');
 dots.tap(picture[picture.length - 1]);
 assert.equal(dots.badges.dotsScoreVal, 0, 'a dot out of order does not score');
 picture.forEach((dot) => dots.tap(dot));

@@ -190,9 +190,10 @@
     prompt.id = "oceanFriendsPrompt";
     prompt.textContent = promptText();
     const row = el("div", "of-friends");
-    FRIENDS.forEach((friend) => {
+    const hint = phase === "swim" && mode === "free" && met.length === 0;
+    FRIENDS.forEach((friend, i) => {
       const known = met.includes(friend.id);
-      const button = el("button", "of-friend" + (known ? " is-met" : "") + (burstId === friend.id ? " is-burst" : ""));
+      const button = el("button", "of-friend" + (known ? " is-met" : "") + (burstId === friend.id ? " is-burst" : "") + (hint && i === 0 ? " next" : ""));
       button.type = "button";
       button.dataset.friend = friend.id;
       button.setAttribute("aria-label", friend.label);
@@ -306,8 +307,8 @@
       L.sayPrompt(line);
       announce(line);
     } else {
-      L.say("Let's swim!");
-      announce("Let's swim!");
+      L.say("Tap the whale!");
+      announce("Tap the whale.");
     }
   }
   function playAgain() {

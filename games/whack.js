@@ -155,10 +155,21 @@
             critter.classList.remove("whack-critter--glyph");
           }
           critter.classList.toggle("gold", !!content.gold);
+          critter.classList.toggle("whack-critter--easy", mode === "free" && score < 4);
           critter.classList.add("up");
           refreshLabel();
+          // The first animals stay up long enough to tap, and they are
+          // named once the welcome has been heard.
+          if (mode === "free" && score < 4 && content.name) {
+            const named = content.name;
+            clearNext();
+            cancelNext = L.afterSpeech(() => {
+              if (mode !== "free" || score >= 4) return;
+              L.say(`Tap the ${named}!`);
+            }, { beatMs: 150, minMs: 500, maxMs: 2500 });
+          }
           const upFor = (mode === "free"
-            ? 900 + Math.random() * 700
+            ? (score < 4 ? 2800 : 900 + Math.random() * 700)
             : 1500 + Math.random() * 1100) * L.paceScale(); // "Take it slow" doubles it
           downTimer = setTimeout(() => {
             critter.classList.remove("up");
@@ -168,7 +179,7 @@
           return true;
         },
         reset() {
-          critter.classList.remove("up", "gold", "whack-critter--glyph", "bonk");
+          critter.classList.remove("up", "gold", "whack-critter--glyph", "whack-critter--easy", "bonk");
           current = null;
           clearTimeout(downTimer);
           labelHole("empty");

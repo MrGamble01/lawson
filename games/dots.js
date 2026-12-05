@@ -11,6 +11,15 @@
   // resulting polyline traces a recognizable outline of the reveal emoji.
   const PUZZLES = [
     {
+      name: "tent",
+      reveal: "⛺",
+      dots: [
+        { x: 70, y: 300 },
+        { x: 200, y: 70 },
+        { x: 330, y: 300 },
+      ],
+    },
+    {
       name: "house",
       reveal: "🏠",
       dots: [
@@ -122,6 +131,9 @@
 
     const svg = svgEl("svg", { viewBox: "0 0 400 400", xmlns: SVG_NS });
     svg.classList.add("dots-svg");
+    // The first picture is a three-dot tent. Bigger dots are easier to tap.
+    const easy = p.dots.length <= 3;
+    if (easy) svg.classList.add("dots-svg--easy");
 
     const poly = svgEl("polyline", {
       fill: "none",
@@ -144,13 +156,13 @@
       const num = i + 1;
       const g = svgEl("g", { transform: `translate(${d.x},${d.y})`, class: "dot" });
       dotEls.push(g);
-      const circle = svgEl("circle", { r: "22", fill: "#fff", stroke: "#ff4081", "stroke-width": "4" });
+      const circle = svgEl("circle", { r: easy ? "36" : "22", fill: "#fff", stroke: "#ff4081", "stroke-width": "4" });
       /* Invisible disc so the dot's box is at least 44px on a phone,
          without changing the painted circle. */
       const hit = svgEl("circle", { r: "26", fill: "transparent", stroke: "none" });
       const label  = svgEl("text", {
         "text-anchor": "middle", "dominant-baseline": "central",
-        "font-weight": "bold", "font-size": "22", fill: "#ff4081",
+        "font-weight": "bold", "font-size": easy ? "32" : "22", fill: "#ff4081",
       });
       label.textContent = num;
       g.appendChild(hit);

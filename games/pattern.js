@@ -18,12 +18,18 @@
 
   // ABAB only. More complex patterns (AABB, ABB, ABC) require
   // abstraction a 3-year-old typically hasn't developed yet — simple
-  // alternation is the sweet spot for this age.
+  // alternation is the sweet spot for this age. The first visits are
+  // even shorter: two pictures, then three, then the longer row.
   const PATTERNS = [
     { seq: [0,1,0,1],     answer: 0 }, // ABAB → A
     { seq: [0,1,0,1,0],   answer: 1 }, // ABABA → B
     { seq: [0,1,0,1,0,1], answer: 0 }, // ABABAB → A
   ];
+  function templateFor(points) {
+    if (points < 2) return { seq: [0, 1], answer: 0 };       // AB → A
+    if (points < 4) return { seq: [0, 1, 0], answer: 1 };    // ABA → B
+    return PATTERNS[Math.floor(Math.random() * PATTERNS.length)];
+  }
 
   let score = 0;
   let answered = false;   // the round is won; late taps wait for the next one
@@ -45,7 +51,7 @@
     answered = false;
     const set = ITEM_SETS[Math.floor(Math.random() * ITEM_SETS.length)];
     const order = L.shuffled(set.map((_, i) => i));
-    const tmpl = PATTERNS[Math.floor(Math.random() * PATTERNS.length)];
+    const tmpl = templateFor(score);
 
     const item = (idx) => set[order[idx % order.length]];
     const seq = tmpl.seq.map(item);
@@ -63,6 +69,7 @@
 
     const seqEl = document.getElementById("patternSeq");
     seqEl.innerHTML = "";
+    seqEl.classList.toggle("pattern-seq--easy", tmpl.seq.length <= 3);
     seq.forEach((it) => {
       const c = document.createElement("span");
       c.className = "pattern-cell";
@@ -130,7 +137,17 @@
       choicesEl.appendChild(btn);
     });
 
-    activeTimer = setTimeout(() => L.sayPrompt("What comes next?"), 380);
+    // Name the pictures, then ask. A late-starting voice used to mash
+    // the two together when the question was on a fixed timer.
+    const heard = seq.map((it) => it.n).join(", ");
+    L.say(heard + ".");
+    clearTimeout(activeTimer);
+    activeTimer = null;
+    clearNext();
+    cancelNext = L.afterSpeech(
+      () => L.sayPrompt("What comes next?"),
+      { minMs: 400, beatMs: 150, maxMs: 4000 },
+    );
   }
 
   function start() {

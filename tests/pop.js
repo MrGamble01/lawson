@@ -232,11 +232,12 @@ const targetBalloon = () => ids.popArea.querySelectorAll(`.balloon[data-glyph="$
   assert.equal(goal1.prompt, true, 'the goal is a prompt (repeated once after a quiet spell)');
   assert.ok(!spoken[0].prompt, '"Pop the balloons!" (free mode) is a how-to, not a prompt');
   const letter = currentGoal();
-  assert.equal(letter, 'C', 'banner should name the pinned target');
+  assert.equal(letter, 'A', 'the first banner is A, B, or C — pinned random lands on A');
   await finishLine(goal1);
 
   const balloon = targetBalloon();
   assert.ok(balloon, 'a balloon with the named letter should be up');
+  assert.ok(balloon.classList.contains('balloon--goal'), 'the balloon to pop is the big one');
   assert.equal(balloon.getAttribute('aria-label'), `Balloon ${letter}, next`);
   await runUntil(clock.now + 1300);
   const oldTarget = ids.popArea.querySelectorAll('.balloon').find((b) => b !== balloon);

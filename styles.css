@@ -1257,6 +1257,12 @@ button.dh-door.is-pop {
   animation: float linear forwards;
   filter: drop-shadow(0 4px 6px rgba(0,0,0,0.25));
 }
+/* The letter or number to pop is the big balloon, so it is the easy tap. */
+.balloon--goal {
+  width: clamp(112px, 20vw, 220px);
+  height: clamp(156px, 28vw, 308px);
+  z-index: 2;
+}
 /* Reduced motion: balloons hold still where they appear (pop.js). */
 .balloon--still { animation: none; }
 .balloon svg {
@@ -1487,6 +1493,11 @@ button.dh-door.is-pop {
   -webkit-tap-highlight-color: transparent;
   position: relative;
 }
+.piano-white.next {
+  z-index: 2;
+  border-color: #ffd43b;
+  box-shadow: 0 0 0 6px rgba(255, 212, 59, 0.9), 0 6px 0 rgba(0,0,0,0.35), inset 0 -12px 0 var(--c);
+}
 .piano-white:active,
 .piano-white.pressed {
   transform: translateY(6px);
@@ -1590,6 +1601,7 @@ button.dh-door.is-pop {
   -webkit-user-select: none;
 }
 .whack-critter.up    { bottom: 8%; }
+.whack-critter--easy { font-size: clamp(78px, 16vw, 160px); }
 .whack-critter.gold  { filter: drop-shadow(0 0 12px gold) drop-shadow(0 4px 3px rgba(0,0,0,0.4)); }
 .whack-critter.bonk  { animation: bonk 0.3s ease; }
 @keyframes bonk {
@@ -1604,6 +1616,25 @@ button.dh-door.is-pop {
   padding: 0;
   background: #fff;
 }
+.doodle-hint {
+  position: absolute;
+  left: 50%;
+  top: 58%;
+  transform: translate(-50%, -50%);
+  z-index: 6;
+  margin: 0;
+  max-width: 80%;
+  pointer-events: none;
+  text-align: center;
+  font-size: clamp(22px, 4vw, 36px);
+  font-weight: 800;
+  color: #0b7285;
+  background: rgba(255, 253, 245, 0.92);
+  border: 4px solid rgba(255, 212, 59, 0.95);
+  border-radius: 18px;
+  padding: 12px 18px;
+}
+.doodle-hint[hidden] { display: none; }
 .doodle-canvas {
   position: absolute;
   inset: 0;
@@ -1707,6 +1738,11 @@ button.dh-door.is-pop {
   from { transform: scale(0); opacity: 0; }
   to   { transform: scale(1); opacity: 1; }
 }
+.count-stage:has(.count-item:only-child) .count-item {
+  width: clamp(140px, 28vw, 240px);
+  height: clamp(140px, 28vw, 240px);
+  font-size: clamp(88px, 16vw, 160px);
+}
 .count-item:active { transform: scale(0.92); }
 .count-item.counted {
   background: #b2f2bb;
@@ -1770,6 +1806,10 @@ button.dh-door.is-pop {
   display: flex;
   align-items: center;
   justify-content: center;
+}
+.color-stage.next svg {
+  outline: 6px solid rgba(255, 212, 59, 0.95);
+  outline-offset: 8px;
 }
 .color-stage svg {
   width: 100%;
@@ -1846,7 +1886,8 @@ button.dh-door.is-pop {
   transition: transform 0.45s cubic-bezier(.4,.7,.5,1.2);
   transform-style: preserve-3d;
 }
-.memory-card.flipped .memory-card-inner { transform: rotateY(180deg); }
+.memory-card.flipped .memory-card-inner,
+.memory-card.peek .memory-card-inner { transform: rotateY(180deg); }
 .memory-card.matched .memory-card-inner {
   transform: rotateY(180deg) scale(1.04);
   filter: drop-shadow(0 0 14px gold);
@@ -1888,7 +1929,8 @@ button.dh-door.is-pop {
   border-color: #ff922b;
 }
 .memory-card:active .memory-card-inner { transform: scale(0.97); }
-.memory-card.flipped:active .memory-card-inner { transform: rotateY(180deg) scale(0.97); }
+.memory-card.flipped:active .memory-card-inner,
+.memory-card.peek:active .memory-card-inner { transform: rotateY(180deg) scale(0.97); }
 
 /* ---------- Bobo in-game cheer ---------- */
 /* Small Bobo who peeks up from the bottom-left on milestone correct
@@ -2650,9 +2692,16 @@ button.dh-door.is-pop {
 .dots-svg .dot.hint circle {
   animation: dotHint 0.7s ease;
 }
+.dots-svg--easy .dot.hint circle {
+  animation-name: dotHintEasy;
+}
 @keyframes dotHint {
   0%, 100% { r: 22; }
   50%      { r: 32; }
+}
+@keyframes dotHintEasy {
+  0%, 100% { r: 36; }
+  50%      { r: 48; }
 }
 .dots-svg .dots-reveal {
   opacity: 0;
@@ -3037,6 +3086,11 @@ button.dh-door.is-pop {
   align-items: center;
   justify-content: center;
   line-height: 1;
+}
+.pattern-seq--easy .pattern-cell {
+  font-size: clamp(64px, 12vw, 112px);
+  width: clamp(76px, 14vw, 128px);
+  height: clamp(76px, 14vw, 128px);
 }
 .pattern-cell--q {
   background: #f3f0ff;
@@ -3464,6 +3518,9 @@ html.reduce-motion .train-cloud--3 { left: 34%; }
 }
 .music-drum-emoji { font-size: clamp(24px, 6vw, 36px); }
 .music-drum:active { transform: translateY(2px); }
+.music-drum.next {
+  box-shadow: 0 0 0 6px rgba(255, 212, 59, 0.95), inset 0 -6px 8px rgba(0, 0, 0, 0.25), 0 4px 0 rgba(0, 0, 0, 0.2);
+}
 .music-drum--kick  { background: linear-gradient(160deg, #f76707 0%, #a8501c 100%); border-color: #6a3010; }
 .music-drum--snare { background: linear-gradient(160deg, #fab005 0%, #c98a00 100%); border-color: #6a4900; }
 .music-drum--hat   { background: linear-gradient(160deg, #ffd43b 0%, #f59f00 100%); border-color: #7a5000; }
@@ -3614,6 +3671,11 @@ html.reduce-motion .train-cloud--3 { left: 34%; }
   transition: transform 0.18s ease;
 }
 .icecream-tub svg { width: 100%; height: auto; display: block; }
+.icecream-tub.next {
+  border-radius: 18px;
+  outline: 6px solid rgba(255, 212, 59, 0.95);
+  outline-offset: 3px;
+}
 .icecream-tub:active { transform: translateY(2px); }
 .icecream-tub.grabbed { opacity: 0.35; }
 .icecream-stand {
@@ -3719,6 +3781,35 @@ html.reduce-motion .train-cloud--3 { left: 34%; }
 @keyframes icecreamEatPulse {
   from { transform: translateX(-50%) scale(1); }
   to   { transform: translateX(-50%) scale(1.08); }
+}
+@keyframes icecreamEatPulseSide {
+  from { transform: scale(1); }
+  to   { transform: scale(1.08); }
+}
+/* A short screen stands the cone on the middle tubs, so strawberry and
+   mint never get the tap, and the Eat button sits under the toppings.
+   Shrink the cone into the gap, and on a landscape phone park Eat
+   beside it. */
+@media (max-height: 740px) and (min-height: 521px) {
+  .icecream-stand { width: 110px; bottom: 27%; }
+}
+@media (max-height: 520px) {
+  .icecream-stand { width: 92px; bottom: 74px; }
+  .icecream-eat {
+    left: auto;
+    right: 16px;
+    bottom: 88px;
+    transform: none;
+  }
+  .icecream-eat:not(:disabled) {
+    animation: icecreamEatPulseSide 1.4s ease-in-out infinite alternate;
+  }
+  .icecream-toppings-tray { height: 74px; }
+}
+@media (max-height: 400px) {
+  .icecream-stand { width: 60px; bottom: 70px; }
+  .icecream-eat { bottom: 80px; }
+  .icecream-toppings-tray { height: 66px; }
 }
 .icecream-toppings-tray {
   position: absolute;
@@ -4634,6 +4725,10 @@ html.reduce-motion .farm-cloud--2 { left: 60%; }
   touch-action: none;
   transition: transform 0.15s ease;
 }
+.scene-sticker-source.next {
+  outline: 6px solid rgba(255, 212, 59, 0.95);
+  outline-offset: 3px;
+}
 .scene-sticker-source.grabbed { opacity: 0.35; transform: scale(0.92); cursor: grabbing; }
 .scene-sticker-source:active { transform: translateY(2px); }
 .scene-sticker-ghost {
@@ -4726,8 +4821,12 @@ html.reduce-motion .farm-cloud--2 { left: 60%; }
 @media (max-width: 520px) {
   .garden-sun { top: 8px; right: auto; left: calc(50% - 30px); }
   /* The wider Home pill owns the old Best spot. Best sits under Home
-     so the sun can stay in the open middle of the sky. */
-  .badge--best {
+     so the sun can stay in the open middle of the sky. Garden, Farm,
+     and Train need that, because their sun sits in that middle. The
+     same offset used to cover the first cards of every other game. */
+  #gardenGame .badge--best,
+  #farmGame .badge--best,
+  #trainGame .badge--best {
     top: 168px;
     left: 12px;
     right: auto;
@@ -5437,7 +5536,11 @@ body[data-dino-phase="towel"] .dino-towel {
 }
 .cook-tool.ready {
   animation: cookToolReady 1.4s ease-in-out infinite;
+}
+.cook-tool.ready,
+.cook-tool.next {
   border-color: #f59f00;
+  box-shadow: 0 0 0 6px rgba(245, 159, 0, 0.45), 0 5px 0 rgba(0, 0, 0, 0.18);
 }
 @keyframes cookToolReady {
   0%, 100% { transform: scale(1); }
@@ -5778,6 +5881,9 @@ button.story-hint:active { background: rgba(103, 65, 217, 0.12); }
   line-height: 1;
   filter: drop-shadow(0 4px 4px rgba(0,0,0,0.2));
   animation: countPop 0.35s ease-out backwards;
+}
+.howmany-stage:has(.howmany-item:only-child) .howmany-item {
+  font-size: clamp(96px, 20vw, 168px);
 }
 .howmany-prompt {
   font-size: clamp(24px, 4vw, 38px);
@@ -6775,6 +6881,10 @@ button.story-hint {
     pointer-events: none;
   }
   .piano-white .piano-label { position: relative; z-index: 1; }
+  .piano-white.next::before {
+    border-color: #ffd43b;
+    box-shadow: 0 0 0 5px rgba(255, 212, 59, 0.9), 0 6px 0 rgba(0,0,0,0.35), inset 0 -12px 0 var(--c);
+  }
   .piano-white:active::before,
   .piano-white.pressed::before {
     background: linear-gradient(180deg, var(--c) 0%, #fff 60%, var(--c) 100%);
@@ -8046,6 +8156,10 @@ button.story-hint {
   cursor: pointer;
   touch-action: manipulation;
 }
+.pokerace-pick.next {
+  outline: 6px solid rgba(255, 212, 59, 0.95);
+  outline-offset: 3px;
+}
 .pokerace-pick {
   flex: 1 1 200px;
   max-width: min(240px, 100%);
@@ -8505,6 +8619,10 @@ html.dark #dollhouseGame .dh-room-name { color: #fff6ea; }
   transform: scale(1.08, 0.9);
 }
 .dh-word { font-size: clamp(16px, 4vw, 22px); line-height: 1.1; text-align: center; }
+.dh-hero.next {
+  outline: 6px solid rgba(255, 212, 59, 0.95);
+  outline-offset: 0;
+}
 .dh-hero {
   flex: 1 1 auto;
   min-height: 160px;
@@ -9907,6 +10025,23 @@ html.dark #dollhouseGame .dh-title,
   .dh-room .dh-head { max-width: calc(100% - 24px); }
   .dh-room .dh-room-name { font-size: 16px; }
 }
+/* A landscape phone leaves the doors a thin strip. The first row sticks
+   out under CatRat and Hello, and the second row is off the screen.
+   Shrink the picture and the title so every room and both buttons fit. */
+@media (max-height: 520px) and (min-width: 700px) {
+  .dh-hub { padding-top: 4px; }
+  .dh-facade { height: 52px; margin: 0 2px 2px; }
+  .dh-title { font-size: 18px; padding: 2px 12px; border-bottom-width: 4px; }
+  .dh-doors {
+    grid-auto-rows: minmax(48px, 1fr);
+    gap: 6px;
+    padding: 6px;
+  }
+  .dh-door .dh-thumb { min-height: 0; }
+  .dh-hub-extra { padding: 0 4px 4px; }
+  #dollhouseGame .dh-catrat,
+  #dollhouseGame .dh-replay { min-height: 44px; }
+}
 
 /* ---------- Animal Train ---------- */
 .menu-home3 .place--train {
@@ -10209,6 +10344,10 @@ html.dark #dollhouseGame .dh-title,
   justify-content: center;
   touch-action: manipulation;
 }
+.at-animal.next {
+  outline: 6px solid rgba(255, 212, 59, 0.95);
+  outline-offset: 3px;
+}
 .at-animal svg { width: 58px; height: 58px; display: block; }
 .at-animal:active { transform: translateY(3px); border-bottom-width: 3px; }
 .at-animal.is-aboard { opacity: 0.55; }
@@ -10494,6 +10633,10 @@ html.dark #dollhouseGame .dh-title,
   line-height: 1.05;
   text-align: center;
   color: #14324a;
+}
+.of-friend.next {
+  outline: 6px solid rgba(255, 212, 59, 0.95);
+  outline-offset: 3px;
 }
 .of-friend:active { transform: translateY(3px); border-bottom-width: 3px; }
 .of-friend.is-met {
