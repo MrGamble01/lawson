@@ -313,6 +313,29 @@ async function main() {
       await narrow.page.close();
     }
 
+    if (viewport.name === "iphone") {
+      const land = await boot(browser, { name: "phone-land", width: 896, height: 414 });
+      await openGame(land.page, "train");
+      const trainMisses = await land.page.evaluate(() => {
+        const misses = [];
+        const blocked = (el) => {
+          const rect = el.getBoundingClientRect();
+          const hit = document.elementFromPoint(rect.left + rect.width / 2, rect.top + rect.height / 2);
+          return !(hit && (el.contains(hit) || hit.closest("button") === el));
+        };
+        const station = document.querySelector(".train-station");
+        const engine = document.querySelector(".train-engine");
+        if ([station, engine].filter(blocked).length) misses.push("the first station or the engine does not receive a tap");
+        const sun = document.getElementById("trainSun");
+        if (blocked(sun)) misses.push("the sun does not receive a tap");
+        const clouds = [...document.querySelectorAll(".train-cloud")].filter(blocked).length;
+        if (clouds) misses.push(clouds + " clouds do not receive a tap");
+        return misses;
+      });
+      trainMisses.forEach((miss) => failures.push("phone-land train: " + miss));
+      await land.page.close();
+    }
+
     const games = await page.evaluate(() => Object.keys(window.Lawson.games).filter((id) => id !== "dollhouse"));
     for (const id of games) {
       await openGame(page, id);

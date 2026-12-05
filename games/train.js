@@ -171,7 +171,7 @@
         <div id="trainCar3" class="train-car" data-car="2">${carSvg("#51cf66")}<div class="train-pass"></div></div>
         <div id="trainCar2" class="train-car" data-car="1">${carSvg("#fab005")}<div class="train-pass"></div></div>
         <div id="trainCar1" class="train-car" data-car="0">${carSvg("#74c0fc")}<div class="train-pass"></div></div>
-        <button id="trainEngine" class="train-engine" aria-label="Engine">${engineSvg()}</button>
+        <button id="trainEngine" class="train-engine next" aria-label="Engine">${engineSvg()}</button>
         <div id="trainSmoke" class="train-smoke"></div>
       </div>
       <div class="train-controls">
@@ -254,6 +254,8 @@
   function startTrain() {
     if (running) return;
     running = true;
+    const engHint = $("trainEngine");
+    if (engHint) engHint.classList.remove("next");
     // The name follows the toggle's next action, alongside its glyph and pressed state.
     const b = $("trainGoStop");
     if (b) { b.textContent = "⏸"; b.setAttribute("aria-pressed", "true"); b.setAttribute("aria-label", "Stop"); }
