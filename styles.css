@@ -4003,6 +4003,15 @@ html.reduce-motion .farm-cloud--2 { left: 60%; }
   border: none;
 }
 .farm-tree svg { width: 100%; height: auto; display: block; }
+/* A landscape phone grows the apples to 60px and the right one lands
+   on the score. Step the tree left so every apple stays in the leaves
+   and off the badge. */
+@media (max-height: 520px) and (min-width: 521px) {
+  .farm-tree { right: 13%; }
+}
+@media (max-height: 400px) and (min-width: 521px) and (max-width: 700px) {
+  .farm-tree { right: 16%; }
+}
 .farm-apples {
   position: absolute;
   inset: 0 6% 40% 6%;
