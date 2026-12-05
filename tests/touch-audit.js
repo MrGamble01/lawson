@@ -220,6 +220,19 @@ async function main() {
       return !!(hit && (hit === sun || sun.contains(hit)));
     });
     if (!sunHit) failures.push(viewport.name + " garden: the sun does not receive a tap");
+    const insects = await page.evaluate(() => {
+      const blocked = [];
+      document.querySelectorAll(".garden-bee, .garden-butterfly").forEach((el) => {
+        const rect = el.getBoundingClientRect();
+        if (rect.width < 8 || rect.bottom < 8 || rect.top > window.innerHeight - 8) return;
+        const hit = document.elementFromPoint(rect.left + rect.width / 2, rect.top + rect.height / 2);
+        if (!(hit && (el.contains(hit) || hit.closest("button") === el))) {
+          blocked.push(el.getAttribute("aria-label") || "insect");
+        }
+      });
+      return blocked;
+    });
+    insects.forEach((name) => failures.push(viewport.name + " garden: " + name + " does not receive a tap"));
 
     const games = await page.evaluate(() => Object.keys(window.Lawson.games).filter((id) => id !== "dollhouse"));
     for (const id of games) {
@@ -230,6 +243,64 @@ async function main() {
     errors.forEach((err) => failures.push(viewport.name + " error: " + err));
     await page.close();
   }
+
+  const land = await boot(browser, { name: "ipad-landscape", width: 1024, height: 768 });
+  await openGame(land.page, "garden");
+  const landSun = await land.page.evaluate(() => {
+    const sun = document.getElementById("gardenSun");
+    const rect = sun.getBoundingClientRect();
+    const hit = document.elementFromPoint(rect.left + rect.width / 2, rect.top + rect.height / 2);
+    return !!(hit && (hit === sun || sun.contains(hit)));
+  });
+  if (!landSun) failures.push("ipad-landscape garden: the sun does not receive a tap");
+  const shortTablet = await boot(browser, { name: "tablet-900", width: 900, height: 700 });
+  await openGame(shortTablet.page, "garden");
+  const shortSun = await shortTablet.page.evaluate(() => {
+    const sun = document.getElementById("gardenSun");
+    const rect = sun.getBoundingClientRect();
+    const hit = document.elementFromPoint(rect.left + rect.width / 2, rect.top + rect.height / 2);
+    return !!(hit && (hit === sun || sun.contains(hit)));
+  });
+  if (!shortSun) failures.push("tablet-900 garden: the sun sits on a pot");
+  shortTablet.errors.forEach((err) => failures.push("tablet-900 error: " + err));
+  await shortTablet.page.close();
+  land.errors.forEach((err) => failures.push("ipad-landscape error: " + err));
+  await land.page.close();
+
+  const phoneLand = await boot(browser, { name: "phone-landscape", width: 896, height: 414 });
+  await openGame(phoneLand.page, "garden");
+  const phoneLandMiss = await phoneLand.page.evaluate(() => {
+    const misses = [];
+    const sun = document.getElementById("gardenSun");
+    const rect = sun.getBoundingClientRect();
+    const hit = document.elementFromPoint(rect.left + rect.width / 2, rect.top + rect.height / 2);
+    if (!(hit && (hit === sun || sun.contains(hit)))) misses.push("the sun does not receive a tap");
+    document.querySelectorAll("#gardenGame button, #gardenGame .badge").forEach((el) => {
+      const label = el.getAttribute("aria-label") || el.id || "";
+      if (!/^(Home|Cloud|Watering can)$/.test(label) && !el.classList.contains("badge")) return;
+      const box = el.getBoundingClientRect();
+      if (box.width < 8 || box.height < 8) return;
+      const node = document.elementFromPoint(box.left + box.width / 2, box.top + box.height / 2);
+      if (node && node.closest(".garden-pot-wrap")) misses.push((label || "badge") + " is covered by a pot");
+    });
+    return misses;
+  });
+  phoneLandMiss.forEach((miss) => failures.push("phone-landscape garden: " + miss));
+  phoneLand.errors.forEach((err) => failures.push("phone-landscape error: " + err));
+  await phoneLand.page.close();
+
+  const narrowPhone = await boot(browser, { name: "phone-667", width: 667, height: 375 });
+  await openGame(narrowPhone.page, "garden");
+  const narrowSun = await narrowPhone.page.evaluate(() => {
+    const sun = document.getElementById("gardenSun");
+    const rect = sun.getBoundingClientRect();
+    const hit = document.elementFromPoint(rect.left + rect.width / 2, rect.top + rect.height / 2);
+    return !!(hit && (hit === sun || sun.contains(hit)));
+  });
+  if (!narrowSun) failures.push("phone-667 garden: the sun sits under the score");
+  narrowPhone.errors.forEach((err) => failures.push("phone-667 error: " + err));
+  await narrowPhone.page.close();
+
   await browser.close();
   if (failures.length) {
     console.error(failures.join("\n"));
