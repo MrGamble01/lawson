@@ -352,6 +352,17 @@ async function main() {
     return !!(hit && (hit === sun || sun.contains(hit)));
   });
   if (!landSun) failures.push("ipad-landscape garden: the sun does not receive a tap");
+  const shortTablet = await boot(browser, { name: "tablet-900", width: 900, height: 700 });
+  await openGame(shortTablet.page, "garden");
+  const shortSun = await shortTablet.page.evaluate(() => {
+    const sun = document.getElementById("gardenSun");
+    const rect = sun.getBoundingClientRect();
+    const hit = document.elementFromPoint(rect.left + rect.width / 2, rect.top + rect.height / 2);
+    return !!(hit && (hit === sun || sun.contains(hit)));
+  });
+  if (!shortSun) failures.push("tablet-900 garden: the sun sits on a pot");
+  shortTablet.errors.forEach((err) => failures.push("tablet-900 error: " + err));
+  await shortTablet.page.close();
   land.errors.forEach((err) => failures.push("ipad-landscape error: " + err));
   await land.page.close();
 
@@ -376,6 +387,18 @@ async function main() {
   phoneLandMiss.forEach((miss) => failures.push("phone-landscape garden: " + miss));
   phoneLand.errors.forEach((err) => failures.push("phone-landscape error: " + err));
   await phoneLand.page.close();
+
+  const narrowPhone = await boot(browser, { name: "phone-667", width: 667, height: 375 });
+  await openGame(narrowPhone.page, "garden");
+  const narrowSun = await narrowPhone.page.evaluate(() => {
+    const sun = document.getElementById("gardenSun");
+    const rect = sun.getBoundingClientRect();
+    const hit = document.elementFromPoint(rect.left + rect.width / 2, rect.top + rect.height / 2);
+    return !!(hit && (hit === sun || sun.contains(hit)));
+  });
+  if (!narrowSun) failures.push("phone-667 garden: the sun sits under the score");
+  narrowPhone.errors.forEach((err) => failures.push("phone-667 error: " + err));
+  await narrowPhone.page.close();
 
   await browser.close();
   if (failures.length) {

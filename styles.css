@@ -4811,18 +4811,27 @@ html.reduce-motion .farm-cloud--2 { left: 60%; }
   }
 }
 /* iPad mini landscape is short enough that the score badge sits on the
-   top-right sun. Drop the sun below the badge, still in the open sky. */
+   top-right sun. The open strip is just under the badge and above the
+   pots. Dropping the sun 168px lands it on a pot when the screen is
+   only 700px tall. */
 @media (max-height: 780px) and (min-height: 700px) and (min-width: 521px) {
-  .garden-sun { top: 168px; }
-}
-/* Landscape phone: the score badge sits on the top-right sun. The open
-   strip is under the badge, to the right of the pots. */
-@media (max-height: 520px) and (min-width: 840px) {
   .garden-sun {
-    top: 156px;
+    top: 80px;
+    right: 16px;
+    width: 52px;
+    height: 52px;
+  }
+}
+/* Landscape phone, including ones narrower than 840px: the score badge
+   sits on the top-right sun. The sky is only the top of the stage and
+   clips anything lower, so the sun stays in that sky, under the badge
+   and to the right of the pots. */
+@media (max-height: 520px) and (min-width: 521px) {
+  .garden-sun {
+    top: 128px;
     right: 8px;
-    width: 72px;
-    height: 72px;
+    width: 48px;
+    height: 48px;
   }
 }
 @keyframes gardenSunBob {
