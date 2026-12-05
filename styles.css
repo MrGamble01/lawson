@@ -3215,6 +3215,16 @@ button.dh-door.is-pop {
 @media (max-width: 520px) {
   .train-sun { top: 8px; right: auto; left: calc(50% - 30px); }
 }
+/* Landscape phone: the score badge sits on the top-right sun. The open
+   sky is under the badge, to the right of the clouds. */
+@media (max-height: 520px) and (min-width: 521px) {
+  .train-sun {
+    top: 164px;
+    right: 12px;
+    width: 72px;
+    height: 72px;
+  }
+}
 @keyframes trainSunBob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
 @keyframes trainSunSpin { from { transform: rotate(0); } to { transform: rotate(360deg); } }
 .train-cloud {
@@ -3256,6 +3266,26 @@ html.reduce-motion .train-cloud--3 { left: 34%; }
   html.reduce-motion .train-cloud--1 { left: 2%; top: 112px; }
   html.reduce-motion .train-cloud--2 { left: 70%; top: 112px; }
   html.reduce-motion .train-cloud--3 { left: 36%; top: 112px; }
+}
+/* Landscape phone: reduced motion parks the first cloud on the trophy.
+   Drop it into the sky under Home, clear of the badge. */
+@media (max-height: 520px) and (min-width: 521px) {
+  .train-cloud--1,
+  html.reduce-motion .train-cloud--1 {
+    left: 2%;
+    top: 100px;
+    width: 110px;
+    height: 44px;
+  }
+}
+@media (max-height: 360px) and (min-width: 521px) {
+  .train-cloud--1,
+  html.reduce-motion .train-cloud--1 {
+    left: 58%;
+    top: 64px;
+    width: 100px;
+    height: 44px;
+  }
 }
 @keyframes trainCloudDrift { from { transform: translateX(0); } to { transform: translateX(140vw); } }
 
@@ -3331,6 +3361,10 @@ html.reduce-motion .train-cloud--3 { left: 34%; }
      sits over left%. */
   transform: translateX(calc(-100% + clamp(55px, 12vw, 90px)));
 }
+.train-engine.next {
+  outline: 6px solid rgba(255, 212, 59, 0.95);
+  outline-offset: 4px;
+}
 .train-engine {
   width: clamp(110px, 24vw, 180px);
   background: transparent;
@@ -3342,6 +3376,22 @@ html.reduce-motion .train-cloud--3 { left: 34%; }
   filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.3));
 }
 .train-engine svg { width: 100%; height: auto; display: block; }
+/* A short screen stacks the tall engine on the first station, so a
+   tap on that station hits the engine. Shrink the train and lift the
+   stations onto the grass above the track. */
+@media (max-height: 740px) {
+  .train-engine { width: 120px; }
+  .train-car { width: 90px; }
+  .train-station { width: 72px; }
+  .train-stations { bottom: 32%; }
+}
+@media (max-height: 520px) {
+  .train-engine { width: 96px; }
+  .train-car { width: 72px; }
+  .train-station { width: 64px; }
+  .train-stations { bottom: 36%; height: 22%; }
+  .train-convoy { bottom: 16%; }
+}
 .train-engine.train-react { animation: trainEngineBump 0.4s ease; }
 @keyframes trainEngineBump {
   0%   { transform: scale(1); }
