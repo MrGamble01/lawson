@@ -297,6 +297,10 @@ const tapSun = () => {
   assert.ok(!texts().includes('Sunshine power!'), 'stop() cancels the pending power line');
 
   garden.start();
+  const firstPot = queryAll(ids.gardenPots, '.garden-pot-wrap')[0];
+  assert.ok(firstPot.classList.contains('next'), 'the first empty pot wears the ring');
+  firstPot.handlers[0]({});
+  assert.equal(firstPot.classList.contains('next'), false, 'planting clears the ring');
   const canNow = ids.gardenWaterCan;
   const pour = { pointerId: 1, clientX: 40, clientY: 40, preventDefault() {} };
   canNow.listeners.pointerdown(pour);
