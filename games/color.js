@@ -169,31 +169,115 @@
   let pageIndex = 0;
   let fillsThisSession = 0;
 
+  const MIN_TAP = 60;
+
+  function paintRegion(region, e) {
+    if (e && e.stopPropagation) e.stopPropagation();
+    const wasWhite = (region.getAttribute("fill") || "white").toLowerCase() === "white";
+    region.setAttribute("fill", currentColor.hex);
+    L.beep(400 + Math.random() * 300, 0.08, "triangle");
+    const part = region.getAttribute("data-name");
+    // The name carries the colour, so a screen reader knows which parts
+    // are done and in what ("roof, red"); the fill alone is visual.
+    const label = `${part || "part"}, ${currentColor.name}`;
+    region.setAttribute("aria-label", label);
+    if (region._hit) region._hit.setAttribute("aria-label", label);
+    L.say(part ? `${currentColor.name} ${part}` : currentColor.name);
+    // Count only first-time fills per region so re-coloring the same
+    // spot doesn't farm the sticker.
+    if (wasWhite) {
+      fillsThisSession += 1;
+      if (fillsThisSession >= 10) L.earnSticker && L.earnSticker("color10");
+    }
+  }
+
+  // A stem or a ray stays the shape of the drawing. The tappable control
+  // is a clear circle behind it, sized for a finger, and the thin shape
+  // lets the tap fall through.
+  function fingerPad(region) {
+    if (typeof region.getBBox !== "function") return null;
+    let box;
+    try { box = region.getBBox(); } catch (err) { return null; }
+    if (!box || box.width <= 0 || box.height <= 0) return null;
+    const screen = typeof region.getBoundingClientRect === "function"
+      ? region.getBoundingClientRect()
+      : { width: 0, height: 0 };
+    if (screen.width >= MIN_TAP && screen.height >= MIN_TAP) return null;
+    const svg = region.ownerSVGElement || region.parentNode;
+    if (!svg || typeof svg.insertBefore !== "function") return null;
+    const svgBox = typeof svg.getBoundingClientRect === "function"
+      ? svg.getBoundingClientRect()
+      : { width: 0, height: 0 };
+    const view = svg.viewBox && svg.viewBox.baseVal;
+    const along = (span, viewSpan, partSpan) => {
+      if (span > 1 && viewSpan > 0) return span / viewSpan;
+      if (partSpan > 1) return partSpan;
+      return 1;
+    };
+    // A wide short stage stretches the drawing. Size the pad to the
+    // smaller axis so the finger target stays 60px either way.
+    const scale = Math.min(
+      along(svgBox.width, view && view.width, screen.width > 1 ? screen.width / box.width : 0),
+      along(svgBox.height, view && view.height, screen.height > 1 ? screen.height / box.height : 0)
+    );
+    const pad = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+    pad.setAttribute("class", "region-hit");
+    pad.setAttribute("cx", String(box.x + box.width / 2));
+    pad.setAttribute("cy", String(box.y + box.height / 2));
+    pad.setAttribute("r", String((MIN_TAP / scale) / 2));
+    pad.setAttribute("fill", "transparent");
+    pad.setAttribute("aria-label", region.dataset.name || "part");
+    svg.insertBefore(pad, region);
+    region.style.pointerEvents = "none";
+    region.setAttribute("aria-hidden", "true");
+    region._hit = pad;
+    return pad;
+  }
+
+  // Overlapping pads stay easy to hit. A tap on the painted pixels still
+  // colors that part; a near miss colors the closest one.
+  function pointerRegion(fallback, e) {
+    if (!e || e.detail === 0 || e.clientX == null || e.clientY == null) return fallback;
+    const svg = fallback.ownerSVGElement || fallback.parentNode;
+    if (!svg || typeof svg.createSVGPoint !== "function") return fallback;
+    const pt = svg.createSVGPoint();
+    pt.x = e.clientX;
+    pt.y = e.clientY;
+    let direct = null;
+    let best = null;
+    let bestDist = 36;
+    svg.querySelectorAll(".region").forEach((candidate) => {
+      const ctm = typeof candidate.getScreenCTM === "function" ? candidate.getScreenCTM() : null;
+      if (ctm && typeof candidate.isPointInFill === "function") {
+        try {
+          const local = pt.matrixTransform(ctm.inverse());
+          if (candidate.isPointInFill(local)) direct = candidate;
+        } catch (err) { /* a hidden page has no screen transform */ }
+      }
+      if (typeof candidate.getBoundingClientRect !== "function") return;
+      const rect = candidate.getBoundingClientRect();
+      const dx = Math.max(rect.left, Math.min(e.clientX, rect.right)) - e.clientX;
+      const dy = Math.max(rect.top, Math.min(e.clientY, rect.bottom)) - e.clientY;
+      const dist = Math.hypot(dx, dy);
+      if (dist < bestDist) { bestDist = dist; best = candidate; }
+    });
+    return direct || best || fallback;
+  }
+
   function renderPage() {
     const stage = document.getElementById("colorStage");
     const page = PAGES[pageIndex];
     stage.innerHTML = page.svg;
 
     stage.querySelectorAll(".region").forEach((region) => {
+      const pad = fingerPad(region);
+      if (pad) {
+        L.onTap(pad, (e) => paintRegion(pointerRegion(region, e), e));
+        return;
+      }
       region.setAttribute("aria-label", region.dataset.name || "part"); // a keyboard target once onTap upgrades it
       region.style.cursor = "pointer";
-      L.onTap(region, (e) => {
-        if (e.stopPropagation) e.stopPropagation();
-        const wasWhite = (region.getAttribute("fill") || "white").toLowerCase() === "white";
-        region.setAttribute("fill", currentColor.hex);
-        L.beep(400 + Math.random() * 300, 0.08, "triangle");
-        const part = region.getAttribute("data-name");
-        // The name carries the colour, so a screen reader knows which parts
-        // are done and in what ("roof, red"); the fill alone is visual.
-        region.setAttribute("aria-label", `${part || "part"}, ${currentColor.name}`);
-        L.say(part ? `${currentColor.name} ${part}` : currentColor.name);
-        // Count only first-time fills per region so re-coloring the same
-        // spot doesn't farm the sticker.
-        if (wasWhite) {
-          fillsThisSession += 1;
-          if (fillsThisSession >= 10) L.earnSticker && L.earnSticker("color10");
-        }
-      });
+      L.onTap(region, (e) => paintRegion(region, e));
     });
 
     L.say(page.name);
