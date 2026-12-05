@@ -3031,6 +3031,11 @@ button.dh-door.is-pop {
   justify-content: center;
   line-height: 1;
 }
+.pattern-seq--easy .pattern-cell {
+  font-size: clamp(64px, 12vw, 112px);
+  width: clamp(76px, 14vw, 128px);
+  height: clamp(76px, 14vw, 128px);
+}
 .pattern-cell--q {
   background: #f3f0ff;
   border: 3px dashed #7950f2;

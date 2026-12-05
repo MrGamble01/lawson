@@ -1,9 +1,8 @@
 // Pattern wrong-answer pacing; no browser required.
-// A fast wrong tap used to say "Try again!" while the opening
-// "What comes next?" timer (380 ms) was still pending, so the
-// question cut the nag off. Now the timer is cancelled and the
-// question waits on afterSpeech — floor 380 ms, beat 150 ms,
-// ceiling 3 s — and stop() cancels the waiter.
+// The opening names the pictures ("red, blue.") and only then asks
+// "What comes next?". A fast wrong tap cancels that question, says
+// "Try again!", and asks again once the nag has been heard. stop()
+// cancels the waiter. The first round is two pictures.
 //
 // Run: node tests/pattern.js
 const assert = require('node:assert/strict');
@@ -50,6 +49,11 @@ function el(tag, id) {
     classList: {
       add(c) { node._classes.add(c); },
       remove(c) { node._classes.delete(c); },
+      toggle(c, on) {
+        const force = on !== undefined ? !!on : !node._classes.has(c);
+        if (force) node._classes.add(c); else node._classes.delete(c);
+        return force;
+      },
       contains(c) { return node._classes.has(c); },
     },
     set className(v) { node._classes = new Set(String(v).split(/\s+/).filter(Boolean)); },
@@ -154,7 +158,9 @@ function tapWrong() {
 
 (async () => {
   pattern.start();
-  assert.equal(spoken.length, 0, 'opening prompt is on a timer, not the same tick as start');
+  const shown = ids.patternSeq.children.filter((c) => !c._classes.has('pattern-cell--q'));
+  assert.equal(shown.length, 2, 'the first pattern is two pictures');
+  assert.equal(lastLine().text, shown.map((c) => c.attrs['aria-label']).join(', ') + '.', 'the pictures are named before the question');
   const mystery = ids.patternSeq.children.find((c) => c.classList.contains('pattern-cell--q'));
   assert.equal(mystery.attrs['aria-label'], 'What comes next?');
   for (const cell of ids.patternSeq.children.filter((c) => c !== mystery)) {
