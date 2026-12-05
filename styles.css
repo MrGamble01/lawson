@@ -10468,6 +10468,10 @@ html.dark #dollhouseGame .dh-title,
   text-align: center;
   color: #14324a;
 }
+.of-friend.next {
+  outline: 6px solid rgba(255, 212, 59, 0.95);
+  outline-offset: 3px;
+}
 .of-friend:active { transform: translateY(3px); border-bottom-width: 3px; }
 .of-friend.is-met {
   background: linear-gradient(180deg, #fff3bf, #a5d8ff);
