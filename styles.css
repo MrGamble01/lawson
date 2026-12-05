@@ -4322,6 +4322,11 @@ html.reduce-motion .farm-cloud--2 { left: 60%; }
 /* The front row now stands on the rack, so the cow and horse move up
    with it. Otherwise the pig and sheep cover the tap on their bodies. */
 .farm-horse { bottom: calc(clamp(48px, 12vw, 78px) + 124px); }
+/* iPad mini landscape centers the pig on the first chicken, so a tap
+   on the pig hits the chicken. Park the chickens further right. */
+@media (min-width: 900px) and (max-width: 1100px) and (max-height: 800px) {
+  .farm-chickens { right: 10%; }
+}
 .farm-cow { bottom: calc(clamp(48px, 12vw, 78px) + 136px); }
 .farm-tool.grabbed {
   cursor: grabbing;

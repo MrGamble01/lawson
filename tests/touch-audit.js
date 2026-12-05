@@ -230,6 +230,20 @@ async function main() {
     errors.forEach((err) => failures.push(viewport.name + " error: " + err));
     await page.close();
   }
+
+  // iPad mini landscape: the first chicken used to stand on the pig.
+  const land = await boot(browser, { name: "ipad-landscape", width: 1024, height: 768 });
+  await openGame(land.page, "farm");
+  const pigHit = await land.page.evaluate(() => {
+    const pig = document.querySelector(".farm-pig");
+    const rect = pig.getBoundingClientRect();
+    const hit = document.elementFromPoint(rect.left + rect.width / 2, rect.top + rect.height / 2);
+    return !!(hit && (hit === pig || pig.contains(hit)));
+  });
+  if (!pigHit) failures.push("ipad-landscape farm: the pig does not receive a tap");
+  land.errors.forEach((err) => failures.push("ipad-landscape error: " + err));
+  await land.page.close();
+
   await browser.close();
   if (failures.length) {
     console.error(failures.join("\n"));
