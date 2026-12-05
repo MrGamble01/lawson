@@ -5088,6 +5088,29 @@ html.reduce-motion .garden-cloud--3 { left: 46%; }
 }
 html.reduce-motion .garden-bee:nth-child(2) { left: 18%; top: 42%; }
 html.reduce-motion .garden-butterfly:nth-child(4) { right: 22%; top: 40%; }
+/* On a short wide screen that parked butterfly sits on the third pot,
+   so a tap in the middle of the pot startles the butterfly. Keep it in
+   the sky, clear of the sun and the pots. */
+@media (max-height: 780px) and (min-height: 521px) and (min-width: 521px) and (prefers-reduced-motion: reduce) {
+  .garden-butterfly:nth-child(4) { top: 220px; left: 8px; right: auto; }
+}
+@media (max-height: 780px) and (min-height: 521px) and (min-width: 521px) {
+  html.reduce-motion .garden-butterfly:nth-child(4) { top: 220px; left: 8px; right: auto; }
+}
+@media (max-height: 520px) and (min-width: 521px) and (prefers-reduced-motion: reduce) {
+  .garden-butterfly:nth-child(4) { top: 150px; left: 64px; right: auto; }
+}
+@media (max-height: 520px) and (min-width: 521px) {
+  html.reduce-motion .garden-butterfly:nth-child(4) { top: 150px; left: 64px; right: auto; }
+}
+/* On a 667-wide landscape the second cloud's middle sits on the third
+   pot. Lift that cloud into the sky between the badges and the pots. */
+@media (max-height: 520px) and (min-width: 521px) and (max-width: 760px) and (prefers-reduced-motion: reduce) {
+  .garden-cloud--2 { --y: 4%; }
+}
+@media (max-height: 520px) and (min-width: 521px) and (max-width: 760px) {
+  html.reduce-motion .garden-cloud--2 { --y: 4%; }
+}
 .garden-snail {
   width: clamp(44px, 11vw, 78px);
   bottom: 6%;
