@@ -201,7 +201,12 @@ function jsonBody(res) {
       audios.push(this);
     }
     setAttribute() {}
-    play() { this.paused = false; this.currentTime = 0.1; return Promise.resolve(); }
+    play() {
+      this.paused = false;
+      this.currentTime = 0.1;
+      if (context._clipDuration) this.duration = context._clipDuration;
+      return Promise.resolve();
+    }
     pause() { this.paused = true; }
   }
   const synth = {
@@ -313,6 +318,34 @@ function jsonBody(res) {
   say('say("Hello")');
   await settleCloud();
   assert.equal(fetches.length, nFetch2, "offline does not request cloud audio");
+
+  // A clip that starts and never fires `ended` must still release the
+  // line, or the next page waits on a promise that never settles.
+  context.navigator.onLine = true;
+  context.location.protocol = "https:";
+  say('setSpeechSpeed("normal")');
+  context._clipDuration = 1.2;
+  const beforeHung = spoken.length;
+  let released = false;
+  const hung = say('say("Hello")');
+  hung.then(() => { released = true; });
+  await settleCloud();
+  assert.equal(released, false, "the line stays open until the clip should have ended");
+  assert.equal(spoken.length, beforeHung, "a playing clip does not fall back to the device voice");
+  const watch = [...context._timers.values()].filter((timer) => timer.ms >= 1000 && timer.ms < 4000);
+  assert.equal(watch.length, 1, "one end watch is armed from the clip length");
+  assert.equal(watch[0].ms, Math.ceil(1200) + 700);
+  for (const [id, timer] of [...context._timers]) {
+    if (timer.ms >= 1000 && timer.ms < 4000) {
+      context._timers.delete(id);
+      timer.fn();
+    }
+  }
+  await flush();
+  assert.equal(released, true, "the missing ended event still releases the line");
+  const log = say("speechLog()");
+  assert.equal(log.at(-1).outcome, "ended");
+  assert.equal(spoken.length, beforeHung, "settling the clip does not speak it again on the device");
 
   restoreEnv();
   console.log("PASS: premade voices, tts route, static clips, cloud playback fallback");
