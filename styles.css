@@ -6720,6 +6720,23 @@ button.story-hint {
   .farm-egg:nth-child(3) { left: 96px !important; }
   .farm-egg:nth-child(4) { left: 144px !important; }
 }
+/* iPad: the nest is narrower than two 60px eggs, and the random spots
+   stack them, so one egg's tap hits another egg. Lay them in a row. */
+@media (min-width: 700px) and (max-width: 1100px) {
+  .farm-eggs {
+    inset: auto 0 0 -70%;
+    height: 64px;
+  }
+  .farm-egg {
+    top: 0 !important;
+    width: 60px !important;
+    height: 60px !important;
+  }
+  .farm-egg:nth-child(1) { left: 0 !important; }
+  .farm-egg:nth-child(2) { left: 64px !important; }
+  .farm-egg:nth-child(3) { left: 128px !important; }
+  .farm-egg:nth-child(4) { left: 192px !important; }
+}
 /* A phone already gives each egg a 44px box, and an iPad mini gives it
    60. In between, and on a laptop, the nest was using the painted egg
    as the whole control, about 36px wide. The box grows to a finger and
