@@ -10,15 +10,22 @@ const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
 
-const ROLE_IMG = /setAttribute\(\s*["']role["']\s*,\s*["']img["']\s*\)/;
-const ON_TAP = /L\.onTap\(/;
+// role="img" on a picture is fine. It is a bug only when that same
+// element is then passed to onTap(), because onTap will not replace an
+// existing role and the picture stays off the keyboard.
+const ROLE_IMG = /(\w+)\.setAttribute\(\s*["']role["']\s*,\s*["']img["']\s*\)/;
 
 function check(file, src) {
   const problems = [];
-  if (!ROLE_IMG.test(src)) return problems;
-  if (ON_TAP.test(src)) {
-    problems.push(`${file}: role=img then onTap skips the button upgrade — use a <button> (or let onTap assign role=button)`);
-  }
+  const lines = src.split('\n');
+  lines.forEach((line, i) => {
+    const named = line.match(ROLE_IMG);
+    if (!named) return;
+    const nearby = lines.slice(Math.max(0, i - 6), i + 12).join('\n');
+    if (new RegExp('L\\.onTap\\(\\s*' + named[1] + '\\b').test(nearby)) {
+      problems.push(`${file}: role=img then onTap skips the button upgrade — use a <button> (or let onTap assign role=button)`);
+    }
+  });
   return problems;
 }
 
@@ -27,6 +34,7 @@ function selfTest() {
   assert.match(check('fixture.js', 'el.setAttribute("role", "img");\nL.onTap(el, fn);')[0], /role=img then onTap/);
   assert.equal(check('fixture.js', 'const el = document.createElement("button");\nL.onTap(el, fn);').length, 0);
   assert.equal(check('fixture.js', 'el.setAttribute("role", "img");\n// decorative, never tappable').length, 0);
+  assert.equal(check('fixture.js', 'chip.setAttribute("role", "img");\nL.onTap(animal, fn);').length, 0, 'a picture and a different tap target in one file are fine');
   console.log('PASS: match lint self-test');
 }
 
