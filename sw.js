@@ -58,6 +58,7 @@ const ASSETS = [
   "./games/pattern.js",
   "./games/find.js",
   "./games/story.js",
+  "./games/peekaboo.js",
   "./games/howmany.js",
   "./games/socks.js",
   "./games/shadows.js",

@@ -78,6 +78,7 @@ const GAMES = [
   { id: "doodle",   screen: "doodleGame",   expect: "#doodleCanvas" },
   { id: "color",    screen: "colorGame",    expect: "#colorStage" },
   { id: "story",    screen: "storyGame",    expect: "#storyStage" },
+  { id: "peekaboo", screen: "peekabooGame", expect: "#peekabooBlankets" },
   { id: "stickers", screen: "stickersGame", expect: "#stickerGrid" },
 ];
 
