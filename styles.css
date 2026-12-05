@@ -6737,6 +6737,25 @@ button.story-hint {
   }
   .farm-egg svg { width: 36px; height: auto; }
 }
+/* A laptop nest is narrower than three eggs, and the random spots
+   stack them, so one egg's tap hits another egg. Lay them in a row
+   in front of the fence. */
+@media (min-width: 1101px) {
+  .farm-coop { z-index: 6; }
+  .farm-eggs {
+    inset: auto 0 -6px -80%;
+    height: 48px;
+  }
+  .farm-egg {
+    top: 0 !important;
+    width: 44px !important;
+    height: 44px !important;
+  }
+  .farm-egg:nth-child(1) { left: 0 !important; }
+  .farm-egg:nth-child(2) { left: 48px !important; }
+  .farm-egg:nth-child(3) { left: 96px !important; }
+  .farm-egg:nth-child(4) { left: 144px !important; }
+}
 .farm-duck svg { width: clamp(40px, 9vw, 70px); height: auto; }
 .farm-chicken {
   display: flex;
