@@ -1707,6 +1707,11 @@ button.dh-door.is-pop {
   from { transform: scale(0); opacity: 0; }
   to   { transform: scale(1); opacity: 1; }
 }
+.count-stage:has(.count-item:only-child) .count-item {
+  width: clamp(140px, 28vw, 240px);
+  height: clamp(140px, 28vw, 240px);
+  font-size: clamp(88px, 16vw, 160px);
+}
 .count-item:active { transform: scale(0.92); }
 .count-item.counted {
   background: #b2f2bb;
