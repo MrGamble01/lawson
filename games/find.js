@@ -201,7 +201,9 @@
     placeOnGrid(els);
 
     targets = L.shuffled(sceneItems.slice()).slice(0, FINDS_PER_SCENE);
-    activeTimer = setTimeout(nextTarget, 600);
+    // The pictures are already on screen. Waiting to name the first one
+    // left the prompt as "Find!" and swallowed every tap in that gap.
+    nextTarget();
   }
 
   function matches(item) {

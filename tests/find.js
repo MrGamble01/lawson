@@ -78,12 +78,13 @@ for (const mode of ['free', 'letters', 'numbers']) {
   L.games.find.start();
   if (mode !== 'free') tap(tabs.find((tab) => tab.dataset.mode === mode));
   const items = ids.findStage.children;
-  const bases = items.map((el) => el.getAttribute('aria-label'));
+  const bases = items.map((el) => el.getAttribute('aria-label').replace(/, next$/, ''));
   assert.ok(bases.every((name) => name && !name.includes(',')), `${mode}: every spawn has a base name`);
   if (mode !== 'free') {
     assert.deepEqual(bases, items.map((el) => el.textContent), 'learning names use the glyph');
   }
-  runTimer(600);
+  assert.match(ids.findPrompt.html, /^Find the /, `${mode}: the first goal is on screen before any timer`);
+  assert.equal(timers.size, 0, `${mode}: the first goal does not wait out a timer`);
   for (let i = 0; i < 5; i++) {
     const goal = /^Find the (.+)!$/.exec(prompt)[1];
     assert.equal(goal, bases[i], 'the spoken goal matches the expected item');
