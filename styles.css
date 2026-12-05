@@ -2549,13 +2549,10 @@ button.dh-door.is-pop {
     padding-left: 0;
     max-width: none;
   }
-  .doodle-sizes { top: 90px; }
 }
 @media (max-width: 600px) {
-  /* Four tools wrap to two rows here; everything else moves down a row,
-     and the size column drops below the second tool row. */
+  /* Four tools wrap to two rows here; the brushes move down a row. */
   .doodle-brushes { top: 156px; }
-  .doodle-sizes { top: 212px; }
 }
 .doodle-brush {
   width: 38px;
@@ -2612,6 +2609,16 @@ button.dh-door.is-pop {
   height: var(--d, 14px);
   background: #444;
   border-radius: 50%;
+}
+/* The size column's base top is declared above the first layout query,
+   so a top set in that query never applied. On a phone the small dot
+   sat on top of Clear. These come last, so Clear stays tappable and the
+   dots drop beside the brushes. */
+@media (max-width: 1100px) {
+  .doodle-sizes { top: 90px; }
+}
+@media (max-width: 600px) {
+  .doodle-sizes { top: 212px; }
 }
 
 /* ---------- Connect the Dots ---------- */
