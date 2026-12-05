@@ -131,8 +131,22 @@
   // keeps the scene from looking grid-aligned.
   function placeOnGrid(els) {
     const n = els.length;
-    const cols = n <= 9 ? 3 : 4;
-    const rows = Math.max(4, Math.ceil(n / cols));
+    const stage = els[0] && els[0].parentElement;
+    const rect = stage && typeof stage.getBoundingClientRect === "function"
+      ? stage.getBoundingClientRect()
+      : null;
+    let cols = n <= 9 ? 3 : 4;
+    let rows = Math.max(4, Math.ceil(n / cols));
+    // A landscape phone leaves a short stage. Four rows there are
+    // shorter than an emoji, so the pictures pile up. Use fewer rows
+    // and a smaller picture so each one keeps its own tap.
+    let tight = false;
+    if (rect && rect.width > 0 && rect.height > 0 && rect.height / rows < 78) {
+      const fitRows = Math.max(2, Math.floor(rect.height / 64));
+      cols = Math.min(n, Math.max(cols, Math.ceil(n / fitRows)));
+      rows = Math.ceil(n / cols);
+      tight = true;
+    }
     const cells = [];
     for (let r = 0; r < rows; r++) {
       for (let c = 0; c < cols; c++) cells.push({ r, c });
@@ -140,12 +154,27 @@
     const order = L.shuffled(cells);
     const cellW = 100 / cols;
     const cellH = 100 / rows;
+    const cell = rect ? Math.min(rect.width / cols, rect.height / rows) : 80;
+    const jitter = tight ? (cell < 70 ? 0 : 0.08) : 0.3;
+    if (tight && rect) {
+      const glyph = els[0].classList.contains("find-item--glyph");
+      const font = glyph
+        ? Math.max(22, Math.min(48, Math.floor(cell / 1.9)))
+        : Math.max(28, Math.min(64, Math.floor(cell * 0.52)));
+      const box = Math.max(36, Math.min(56, Math.floor(cell * 0.78)));
+      els.forEach((el) => {
+        el.style.fontSize = Math.min(font, box) + "px";
+        el.style.width = box + "px";
+        el.style.height = box + "px";
+        el.style.padding = "0";
+      });
+    }
     els.forEach((el, i) => {
       const cell = order[i];
       // Stay well inside the cell (±15% of cell size) so neighboring
       // items don't bleed into each other after rotation.
-      const jitterX = (Math.random() - 0.5) * cellW * 0.3;
-      const jitterY = (Math.random() - 0.5) * cellH * 0.3;
+      const jitterX = (Math.random() - 0.5) * cellW * jitter;
+      const jitterY = (Math.random() - 0.5) * cellH * jitter;
       const cx = (cell.c + 0.5) * cellW + jitterX;
       const cy = (cell.r + 0.5) * cellH + jitterY;
       el.style.left = Math.max(6, Math.min(94, cx)) + "%";

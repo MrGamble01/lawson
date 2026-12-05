@@ -221,6 +221,42 @@ async function main() {
     });
     if (!sunHit) failures.push(viewport.name + " garden: the sun does not receive a tap");
 
+    if (viewport.name === "iphone") {
+      const land = await boot(browser, { name: "phone-land", width: 896, height: 414 });
+      await openGame(land.page, "find");
+      const piled = await land.page.evaluate(() => {
+        return [...document.querySelectorAll("#findStage .find-item")].filter((el) => {
+          const rect = el.getBoundingClientRect();
+          const hit = document.elementFromPoint(rect.left + rect.width / 2, rect.top + rect.height / 2);
+          return !(hit && (el.contains(hit) || hit.closest("button") === el));
+        }).length;
+      });
+      if (piled) failures.push("phone-land find: " + piled + " pictures sit on another picture");
+      await openGame(land.page, "pokequiz");
+      const quizCut = await land.page.evaluate(() => {
+        return [...document.querySelectorAll("#pokequizGame .pokequiz-btn")].filter((el) => {
+          const rect = el.getBoundingClientRect();
+          if (rect.bottom > window.innerHeight - 1 || rect.top < 1) return true;
+          const hit = document.elementFromPoint(rect.left + rect.width / 2, rect.top + rect.height / 2);
+          return !(hit && (el.contains(hit) || hit.closest("button") === el));
+        }).length;
+      });
+      if (quizCut) failures.push("phone-land who's that: " + quizCut + " choices sit past the screen");
+      await land.page.close();
+
+      const tiny = await boot(browser, { name: "phone-568", width: 568, height: 320 });
+      await openGame(tiny.page, "find");
+      const tinyPiled = await tiny.page.evaluate(() => {
+        return [...document.querySelectorAll("#findStage .find-item")].filter((el) => {
+          const rect = el.getBoundingClientRect();
+          const hit = document.elementFromPoint(rect.left + rect.width / 2, rect.top + rect.height / 2);
+          return !(hit && (el.contains(hit) || hit.closest("button") === el));
+        }).length;
+      });
+      if (tinyPiled) failures.push("phone-568 find: " + tinyPiled + " pictures sit on another picture");
+      await tiny.page.close();
+    }
+
     const games = await page.evaluate(() => Object.keys(window.Lawson.games).filter((id) => id !== "dollhouse"));
     for (const id of games) {
       await openGame(page, id);
