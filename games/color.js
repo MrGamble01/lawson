@@ -182,6 +182,8 @@
     const label = `${part || "part"}, ${currentColor.name}`;
     region.setAttribute("aria-label", label);
     if (region._hit) region._hit.setAttribute("aria-label", label);
+    const board = document.getElementById("colorStage");
+    if (board) board.classList.remove("next");
     L.say(part ? `${currentColor.name} ${part}` : currentColor.name);
     // Count only first-time fills per region so re-coloring the same
     // spot doesn't farm the sticker.
@@ -280,7 +282,8 @@
       L.onTap(region, (e) => paintRegion(region, e));
     });
 
-    L.say(page.name);
+    stage.classList.add("next");
+    L.say(`Tap the ${page.name.toLowerCase()}!`);
   }
 
   function renderPalette() {

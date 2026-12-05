@@ -70,7 +70,7 @@ async function play(page, label) {
   const filled = await page.locator("#animalTrainScene .at-car[data-filled='yes']").count();
   if (filled !== 3) throw new Error(label + " should seat 3 friends, got " + filled);
   const said = await page.evaluate(() => window.__said.slice());
-  if (!said.includes("All aboard!") || !said.includes("Bear! Roar!") || !said.includes("Puppy! Woof!")) {
+  if (!said.includes("Tap the bear!") || !said.includes("Bear! Roar!") || !said.includes("Puppy! Woof!")) {
     throw new Error(label + " missing animal lines: " + said.join(" | "));
   }
 

@@ -63,6 +63,7 @@ L.games.icecream.start();
 assert.equal(label(), 'Eat: empty cone');
 assert.equal(ids.icecreamEat.disabled, true);
 const tub = ids.icecreamTubs.children.find(node => node.dataset.flavor === 'vanilla');
+assert.ok(tub.classList.contains('next'), 'vanilla starts with the ring');
 const sprinkles = ids.icecreamToppingsTray.children.find(node => node.dataset.topping === 'sprinkles');
 for (const [source, name] of [[tub, 'vanilla ice cream'], [sprinkles, 'sprinkles']]) {
   for (const end of ['pointercancel', 'pointerup']) {
@@ -81,6 +82,7 @@ for (const [source, name] of [[tub, 'vanilla ice cream'], [sprinkles, 'sprinkles
 topping('sprinkles');
 assert.equal(label(), 'Eat: empty cone', 'toppings need a scoop first');
 scoop('vanilla');
+assert.equal(tub.classList.contains('next'), false, 'a scoop clears the ring');
 assert.equal(label(), 'Eat: vanilla sundae');
 assert.equal(ids.icecreamEat.disabled, false);
 topping('sprinkles');
