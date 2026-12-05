@@ -532,7 +532,7 @@
       <div class="farm-tractor" id="farmTractor" aria-label="Tractor">${tractorSvg()}</div>
 
       <div class="farm-tools">
-        <button id="farmBucket"   class="farm-tool farm-tool--bucket" aria-label="Milk bucket: empty">${bucketSvg(0)}</button>
+        <button id="farmBucket"   class="farm-tool farm-tool--bucket next" aria-label="Milk bucket: empty">${bucketSvg(0)}</button>
         <button id="farmShears"   class="farm-tool farm-tool--shears" aria-label="Shears">${shearsSvg()}</button>
         <button id="farmCarrot"   class="farm-tool farm-tool--carrot" aria-label="Carrot">${carrotSvg()}</button>
         <button id="farmSlop"     class="farm-tool farm-tool--slop"   aria-label="Pig food">${slopBowlSvg()}</button>
@@ -1147,6 +1147,7 @@
   function setupToolDrag(tool, onDropHandler) {
     let dragging = false;
     tool.addEventListener("pointerdown", (e) => {
+      tool.classList.remove("next");
       dragging = true;
       tool.setPointerCapture?.(e.pointerId);
       tool.classList.add("grabbed");
@@ -1177,6 +1178,8 @@
     };
     tool.addEventListener("pointerup",     releaseAndSnap);
     tool.addEventListener("pointercancel", releaseAndSnap);
+    // A keyboard click never fires pointerdown, so the ring still has to come off.
+    tool.addEventListener("click", (e) => { if (e.detail === 0) tool.classList.remove("next"); });
     // No-drag path: tap the tool, then tap the animal (or the pond).
     const HINTS = {
       farmBucket: "Now tap the cow!",   farmShears: "Now tap the sheep!",
@@ -1209,7 +1212,7 @@
     build();
     L.bumpBadge("farmScoreVal", 0);
     refreshBestBadge();
-    L.say("Welcome to the farm!");
+    L.say("Tap the milk bucket!");
   }
 
   function stop() {

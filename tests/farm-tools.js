@@ -103,8 +103,9 @@ const L = {
   bumpHighScore() {},
   beep() {},
   haptic() {},
-  say() {},
+  say(text) { said.push(text); },
 };
+const said = [];
 // Background timers stay idle; these checks drive only the pointer listeners.
 vm.runInNewContext(source, {
   window: { Lawson: L }, document,
@@ -112,6 +113,12 @@ vm.runInNewContext(source, {
   setInterval() {}, clearInterval() {},
 });
 L.games.farm.start();
+assert.equal(said[0], 'Tap the milk bucket!');
+const bucket = ids.farmBucket;
+assert.ok(bucket.classList.contains('next'), 'the milk bucket starts with the ring');
+bucket.listeners.pointerdown({ pointerId: 2, preventDefault() {} });
+assert.equal(bucket.classList.contains('next'), false, 'grabbing the bucket clears the ring');
+bucket.listeners.pointerup({ pointerId: 2 });
 const shears = ids.farmShears;
 const pointer = { pointerId: 1, preventDefault() {} };
 assert.equal(shears.getAttribute('aria-label'), 'Shears');
