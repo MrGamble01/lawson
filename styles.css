@@ -3215,6 +3215,16 @@ button.dh-door.is-pop {
 @media (max-width: 520px) {
   .train-sun { top: 8px; right: auto; left: calc(50% - 30px); }
 }
+/* Landscape phone: the score badge sits on the top-right sun. The open
+   sky is under the badge, to the right of the clouds. */
+@media (max-height: 520px) and (min-width: 521px) {
+  .train-sun {
+    top: 164px;
+    right: 12px;
+    width: 72px;
+    height: 72px;
+  }
+}
 @keyframes trainSunBob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
 @keyframes trainSunSpin { from { transform: rotate(0); } to { transform: rotate(360deg); } }
 .train-cloud {
