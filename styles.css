@@ -4712,6 +4712,9 @@ html.reduce-motion .farm-cloud--2 { left: 60%; }
   padding: 0;
   cursor: pointer;
   z-index: 5;
+  /* The sky ignores taps. Clouds turn them back on; the sun has to as well,
+     or a finger on it falls through to the garden. */
+  pointer-events: auto;
   filter: drop-shadow(0 0 18px rgba(255, 212, 59, 0.7));
   -webkit-tap-highlight-color: transparent;
   animation: gardenSunBob 5s ease-in-out infinite;
