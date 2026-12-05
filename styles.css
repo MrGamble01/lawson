@@ -3720,6 +3720,35 @@ html.reduce-motion .train-cloud--3 { left: 34%; }
   from { transform: translateX(-50%) scale(1); }
   to   { transform: translateX(-50%) scale(1.08); }
 }
+@keyframes icecreamEatPulseSide {
+  from { transform: scale(1); }
+  to   { transform: scale(1.08); }
+}
+/* A short screen stands the cone on the middle tubs, so strawberry and
+   mint never get the tap, and the Eat button sits under the toppings.
+   Shrink the cone into the gap, and on a landscape phone park Eat
+   beside it. */
+@media (max-height: 740px) and (min-height: 521px) {
+  .icecream-stand { width: 110px; bottom: 27%; }
+}
+@media (max-height: 520px) {
+  .icecream-stand { width: 92px; bottom: 74px; }
+  .icecream-eat {
+    left: auto;
+    right: 16px;
+    bottom: 88px;
+    transform: none;
+  }
+  .icecream-eat:not(:disabled) {
+    animation: icecreamEatPulseSide 1.4s ease-in-out infinite alternate;
+  }
+  .icecream-toppings-tray { height: 74px; }
+}
+@media (max-height: 400px) {
+  .icecream-stand { width: 60px; bottom: 70px; }
+  .icecream-eat { bottom: 80px; }
+  .icecream-toppings-tray { height: 66px; }
+}
 .icecream-toppings-tray {
   position: absolute;
   left: 0;
