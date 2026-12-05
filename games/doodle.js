@@ -85,6 +85,9 @@
     if (!canvas) return;
     const dpr = window.devicePixelRatio || 1;
     const rect = canvas.getBoundingClientRect();
+    // Turning an iPad can report a 0-size box for a frame. Writing that
+    // into the canvas clears the picture and throws away Undo.
+    if (rect.width < 2 || rect.height < 2) return;
     const prev = document.createElement("canvas");
     prev.width = canvas.width;
     prev.height = canvas.height;
