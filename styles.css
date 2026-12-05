@@ -4322,6 +4322,11 @@ html.reduce-motion .farm-cloud--2 { left: 60%; }
 /* The front row now stands on the rack, so the cow and horse move up
    with it. Otherwise the pig and sheep cover the tap on their bodies. */
 .farm-horse { bottom: calc(clamp(48px, 12vw, 78px) + 124px); }
+/* On a phone the first chicken stands on the horse's chest, so a tap
+   in the middle of the horse hits the chicken. Step the horse up. */
+@media (max-width: 600px) {
+  .farm-horse { bottom: calc(clamp(48px, 12vw, 78px) + 148px); }
+}
 .farm-cow { bottom: calc(clamp(48px, 12vw, 78px) + 136px); }
 .farm-tool.grabbed {
   cursor: grabbing;

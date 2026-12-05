@@ -230,6 +230,20 @@ async function main() {
     errors.forEach((err) => failures.push(viewport.name + " error: " + err));
     await page.close();
   }
+
+  // A 414-wide phone: the first chicken used to stand on the horse.
+  const phone = await boot(browser, { name: "phone-414", width: 414, height: 896 });
+  await openGame(phone.page, "farm");
+  const horseHit = await phone.page.evaluate(() => {
+    const horse = document.querySelector(".farm-horse");
+    const rect = horse.getBoundingClientRect();
+    const hit = document.elementFromPoint(rect.left + rect.width / 2, rect.top + rect.height / 2);
+    return !!(hit && (hit === horse || horse.contains(hit)));
+  });
+  if (!horseHit) failures.push("phone-414 farm: the horse does not receive a tap");
+  phone.errors.forEach((err) => failures.push("phone-414 error: " + err));
+  await phone.page.close();
+
   await browser.close();
   if (failures.length) {
     console.error(failures.join("\n"));
