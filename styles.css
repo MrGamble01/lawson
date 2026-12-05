@@ -5425,9 +5425,11 @@ body[data-dino-phase="towel"] .dino-towel {
   cursor: default;
   filter: grayscale(0.4);
 }
-.cook-tool.ready {
+.cook-tool.ready,
+.cook-tool.next {
   animation: cookToolReady 1.4s ease-in-out infinite;
   border-color: #f59f00;
+  box-shadow: 0 0 0 6px rgba(245, 159, 0, 0.45), 0 5px 0 rgba(0, 0, 0, 0.18);
 }
 @keyframes cookToolReady {
   0%, 100% { transform: scale(1); }

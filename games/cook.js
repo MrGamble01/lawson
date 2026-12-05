@@ -119,6 +119,16 @@
     document.body.dataset.cookState = s;
     const p = $("cookPancake");
     if (p) p.setAttribute("aria-label", PANCAKE_NAMES[s] || "Pancake");
+    const batter = $("cookBatter");
+    const spatula = $("cookSpatula");
+    // The empty pan points at the bottle. A pancake that is ready to
+    // flip points at the spatula. The ring stays put with less motion.
+    if (batter) batter.classList.toggle("next", s === STATES.IDLE);
+    if (spatula) {
+      const ready = s === STATES.FLIPPABLE;
+      spatula.disabled = !ready;
+      spatula.classList.toggle("ready", ready);
+    }
   }
 
   function updateBadge() {
@@ -162,8 +172,11 @@
         { x: 38, y: 40 }, { x: 58, y: 38 },
         { x: 46, y: 58 }, { x: 64, y: 55 }, { x: 52, y: 48 },
       ];
+      // The first pancake cooks faster so the pour-flip-plate loop is
+      // easy to learn. Later ones take their time.
+      const pace = stack < 1 ? 0.45 : 1;
       positions.forEach((pos, i) => {
-        setT(500 + i * 380, () => {
+        setT((500 + i * 380) * pace, () => {
           if (state !== STATES.RAW) return;
           const b = document.createElement("div");
           b.className = "cook-bubble";
@@ -174,11 +187,9 @@
           L.beep(900 + Math.random() * 600, 0.04, "sine");
         });
       });
-      setT(2800, () => {
+      setT(2800 * pace, () => {
         if (state !== STATES.RAW) return;
         setState(STATES.FLIPPABLE);
-        $("cookSpatula").disabled = false;
-        $("cookSpatula").classList.add("ready");
         L.say("Now flip it!");
       });
     });
@@ -193,8 +204,6 @@
     L.say("Flip!");
     const p = $("cookPancake");
     const sp = $("cookSpatula");
-    sp.disabled = true;
-    sp.classList.remove("ready");
     sp.classList.add("flipping");
     setT(450, () => sp.classList.remove("flipping"));
     $("cookBubbles").innerHTML = "";
@@ -208,7 +217,7 @@
     clearNext();
     cancelNext = L.afterSpeech(() => {
       L.beep(720, 0.08, "triangle");
-      L.say("Yummy!");
+      L.say("Yummy! Tap the pancake!");
     }, { beatMs: 150, minMs: 780, maxMs: 3000 });
   }
 
