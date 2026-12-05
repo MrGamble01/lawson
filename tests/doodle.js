@@ -176,11 +176,16 @@ function loadDoodle(src, opts) {
     beep() {}, happySound() {},
     earnSticker() {},
   };
+  const winListeners = {};
   const win = {
     Lawson: L,
     devicePixelRatio: (opts && opts.dpr) || 1,
-    addEventListener() {},
-    removeEventListener() {},
+    addEventListener(type, fn) { (winListeners[type] || (winListeners[type] = [])).push(fn); },
+    removeEventListener(type, fn) {
+      const list = winListeners[type];
+      if (!list) return;
+      winListeners[type] = list.filter((f) => f !== fn);
+    },
   };
   vm.runInNewContext(src, {
     window: win, document: {
@@ -193,7 +198,7 @@ function loadDoodle(src, opts) {
     cancelAnimationFrame() {},
     URL: { createObjectURL: () => 'blob:x', revokeObjectURL() {} },
   });
-  return { L, spoken, ids, frames, tap: (node) => node.handlers.forEach(fn => fn({ stopPropagation() {} })) };
+  return { L, spoken, ids, frames, winListeners, tap: (node) => node.handlers.forEach(fn => fn({ stopPropagation() {} })) };
 }
 
 function pressedOf(row) {
@@ -202,7 +207,7 @@ function pressedOf(row) {
 
 async function playthrough() {
   const src = fs.readFileSync(DOODLE, 'utf8');
-  const { L, spoken, ids, frames, tap } = loadDoodle(src);
+  const { L, spoken, ids, frames, winListeners, tap } = loadDoodle(src);
   L.games.doodle.start();
 
   assert.equal(ids.doodleClear.getAttribute('aria-label'), 'Clear doodle');
@@ -293,6 +298,16 @@ async function playthrough() {
   frames.pop()();
   assert.equal(canvas.rectReads - afterDown, 1, 'one layout read paints every coalesced point');
   assert.ok(canvas.strokeCount > drawn, 'coalesced points are painted');
+
+  const kept = canvas.width;
+  canvas.getBoundingClientRect = () => ({ left: 0, top: 0, width: 0, height: 0 });
+  assert.equal(winListeners.resize.length, 1, 'a rotation is watched');
+  winListeners.resize[0]();
+  assert.equal(canvas.width, kept, 'a 0-size rotation does not wipe the drawing');
+  canvas.getBoundingClientRect = () => ({ left: 0, top: 0, width: 200, height: 180 });
+  winListeners.resize[0]();
+  assert.equal(canvas.width, 200, 'a real rotation still resizes the canvas');
+  assert.equal(canvas.height, 180);
 
   const big = loadDoodle(src, { dpr: 5 });
   big.L.games.doodle.start();
