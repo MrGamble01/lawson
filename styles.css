@@ -4794,6 +4794,11 @@ html.reduce-motion .garden-cloud--3 { left: 46%; }
   width: min(96vw, 720px);
   z-index: 6;
 }
+.garden-pot-wrap.next .garden-pot {
+  border-radius: 18px;
+  outline: 6px solid rgba(255, 212, 59, 0.95);
+  outline-offset: 4px;
+}
 .garden-pot-wrap {
   position: relative;
   background: transparent;

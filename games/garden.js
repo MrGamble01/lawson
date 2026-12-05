@@ -324,9 +324,11 @@
     [STATE.HARVEST]: "just picked",
   };
   function updatePotGlows() {
+    const untouched = pots.every((pot) => pot.state === STATE.EMPTY);
     pots.forEach((pot) => {
       pot.glowEl.classList.toggle("active", pot.state === STATE.MATURE);
       pot.wrap.dataset.state = pot.state;
+      pot.wrap.classList.toggle("next", untouched && pot.idx === 0);
       const what = pot.state === STATE.MATURE && pot.plant ? `${pot.plant.name} ready, tap to pick` : POT_LABELS[pot.state];
       pot.wrap.setAttribute("aria-label", `Pot ${pot.idx + 1}: ${what}`);
     });
