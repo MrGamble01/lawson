@@ -3607,6 +3607,11 @@ html.reduce-motion .train-cloud--3 { left: 34%; }
   transition: transform 0.18s ease;
 }
 .icecream-tub svg { width: 100%; height: auto; display: block; }
+.icecream-tub.next {
+  border-radius: 18px;
+  outline: 6px solid rgba(255, 212, 59, 0.95);
+  outline-offset: 3px;
+}
 .icecream-tub:active { transform: translateY(2px); }
 .icecream-tub.grabbed { opacity: 0.35; }
 .icecream-stand {
