@@ -4818,6 +4818,17 @@ html.reduce-motion .garden-cloud--3 { left: 46%; }
   justify-content: flex-end;
   min-height: clamp(140px, 28vw, 220px);
 }
+/* A landscape phone is shorter than two rows of plant space, so the top
+   pots covered Home, the badges, and the clouds. Keep each row as tall
+   as the pot and park the grid on the ground. */
+@media (max-height: 520px) {
+  .garden-pots {
+    width: min(70vw, 420px);
+    bottom: 2%;
+    gap: 6px;
+  }
+  .garden-pot-wrap { min-height: 0; }
+}
 .garden-pot {
   position: relative;
   width: 100%;

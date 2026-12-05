@@ -230,6 +230,27 @@ async function main() {
     errors.forEach((err) => failures.push(viewport.name + " error: " + err));
     await page.close();
   }
+
+  // Landscape phone: the top pots used to cover Home, the badges, and the clouds.
+  const land = await boot(browser, { name: "phone-landscape", width: 896, height: 414 });
+  await openGame(land.page, "garden");
+  const covered = await land.page.evaluate(() => {
+    const blocked = [];
+    document.querySelectorAll("#gardenGame button, #gardenGame .badge").forEach((el) => {
+      const label = el.getAttribute("aria-label") || el.id || "";
+      if (!/^(Home|Cloud|Watering can)$/.test(label) && !el.classList.contains("badge")) return;
+      const rect = el.getBoundingClientRect();
+      if (rect.width < 8 || rect.height < 8) return;
+      const hit = document.elementFromPoint(rect.left + rect.width / 2, rect.top + rect.height / 2);
+      const pot = hit && hit.closest(".garden-pot-wrap");
+      if (pot) blocked.push(label || "badge");
+    });
+    return blocked;
+  });
+  covered.forEach((label) => failures.push("phone-landscape garden: " + label + " is covered by a pot"));
+  land.errors.forEach((err) => failures.push("phone-landscape error: " + err));
+  await land.page.close();
+
   await browser.close();
   if (failures.length) {
     console.error(failures.join("\n"));
