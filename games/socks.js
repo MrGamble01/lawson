@@ -103,8 +103,7 @@
             () => L.sayPrompt(question),
             { minMs: 450, beatMs: 150, maxMs: 3000 },
           );
-          score = 0;
-          L.bumpBadge("socksScoreVal", 0);
+
         }
       });
       line.appendChild(btn);

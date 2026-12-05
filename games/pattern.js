@@ -124,8 +124,7 @@
             () => L.sayPrompt("What comes next?"),
             { minMs: 380, beatMs: 150, maxMs: 3000 },
           );
-          score = 0;
-          L.bumpBadge("patternScoreVal", 0);
+
         }
       });
       choicesEl.appendChild(btn);
