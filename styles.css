@@ -1590,6 +1590,7 @@ button.dh-door.is-pop {
   -webkit-user-select: none;
 }
 .whack-critter.up    { bottom: 8%; }
+.whack-critter--easy { font-size: clamp(78px, 16vw, 160px); }
 .whack-critter.gold  { filter: drop-shadow(0 0 12px gold) drop-shadow(0 4px 3px rgba(0,0,0,0.4)); }
 .whack-critter.bonk  { animation: bonk 0.3s ease; }
 @keyframes bonk {
