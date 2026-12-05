@@ -3257,6 +3257,26 @@ html.reduce-motion .train-cloud--3 { left: 34%; }
   html.reduce-motion .train-cloud--2 { left: 70%; top: 112px; }
   html.reduce-motion .train-cloud--3 { left: 36%; top: 112px; }
 }
+/* Landscape phone: reduced motion parks the first cloud on the trophy.
+   Drop it into the sky under Home, clear of the badge. */
+@media (max-height: 520px) and (min-width: 521px) {
+  .train-cloud--1,
+  html.reduce-motion .train-cloud--1 {
+    left: 2%;
+    top: 100px;
+    width: 110px;
+    height: 44px;
+  }
+}
+@media (max-height: 360px) and (min-width: 521px) {
+  .train-cloud--1,
+  html.reduce-motion .train-cloud--1 {
+    left: 58%;
+    top: 64px;
+    width: 100px;
+    height: 44px;
+  }
+}
 @keyframes trainCloudDrift { from { transform: translateX(0); } to { transform: translateX(140vw); } }
 
 .train-hills {
