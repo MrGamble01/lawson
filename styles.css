@@ -10416,6 +10416,23 @@ html.dark #dollhouseGame .dh-title,
   .dh-room .dh-head { max-width: calc(100% - 24px); }
   .dh-room .dh-room-name { font-size: 16px; }
 }
+/* A landscape phone leaves the doors a thin strip. The first row sticks
+   out under CatRat and Hello, and the second row is off the screen.
+   Shrink the picture and the title so every room and both buttons fit. */
+@media (max-height: 520px) and (min-width: 700px) {
+  .dh-hub { padding-top: 4px; }
+  .dh-facade { height: 52px; margin: 0 2px 2px; }
+  .dh-title { font-size: 18px; padding: 2px 12px; border-bottom-width: 4px; }
+  .dh-doors {
+    grid-auto-rows: minmax(48px, 1fr);
+    gap: 6px;
+    padding: 6px;
+  }
+  .dh-door .dh-thumb { min-height: 0; }
+  .dh-hub-extra { padding: 0 4px 4px; }
+  #dollhouseGame .dh-catrat,
+  #dollhouseGame .dh-replay { min-height: 44px; }
+}
 
 /* ---------- Animal Train ---------- */
 .menu-home3 .place--train {
