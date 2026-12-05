@@ -8478,6 +8478,10 @@ html.dark #dollhouseGame .dh-room-name { color: #fff6ea; }
   transform: scale(1.08, 0.9);
 }
 .dh-word { font-size: clamp(16px, 4vw, 22px); line-height: 1.1; text-align: center; }
+.dh-hero.next {
+  outline: 6px solid rgba(255, 212, 59, 0.95);
+  outline-offset: 0;
+}
 .dh-hero {
   flex: 1 1 auto;
   min-height: 160px;

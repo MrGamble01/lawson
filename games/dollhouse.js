@@ -317,7 +317,8 @@
     const view = el("div", "dh-view");
     view.append(scenePaint("assets/art/dollhouse-facade.webp"));
     view.append(text("p", "dh-kicker", "Meow-Meow"));
-    const box = tap("Open the Meow-Meow mailbox", "dh-hero", (btn) => {
+    const box = tap("Open the Meow-Meow mailbox", "dh-hero next", (btn) => {
+      btn.classList.remove("next");
       if (box.dataset.open === "yes") {
         L.beep(520, 0.05, "triangle");
         delight(btn, { wiggle: true });
@@ -332,7 +333,7 @@
     box.append(emoji("📬"), emoji("🐱"));
     view.append(box, skipButton());
     mount("mail", view);
-    greet("Meow meow mailbox!");
+    greet("Tap the mailbox!");
   }
 
   function pinch(side, button) {
