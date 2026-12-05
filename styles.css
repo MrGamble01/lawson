@@ -1257,6 +1257,12 @@ button.dh-door.is-pop {
   animation: float linear forwards;
   filter: drop-shadow(0 4px 6px rgba(0,0,0,0.25));
 }
+/* The letter or number to pop is the big balloon, so it is the easy tap. */
+.balloon--goal {
+  width: clamp(112px, 20vw, 220px);
+  height: clamp(156px, 28vw, 308px);
+  z-index: 2;
+}
 /* Reduced motion: balloons hold still where they appear (pop.js). */
 .balloon--still { animation: none; }
 .balloon svg {
