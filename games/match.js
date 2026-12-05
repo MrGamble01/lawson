@@ -53,6 +53,7 @@
   let score = 0;
   let bestAtStart = 0;
   let celebrated = false;
+  let answered = false;
 
   function maybeCelebrateRecord(value) {
     if (value > bestAtStart && !celebrated) {
@@ -66,6 +67,7 @@
   function clearNext() { if (cancelNext) cancelNext(); cancelNext = null; }
 
   function newRound(speakPrompt) {
+    answered = false;
     const target = document.getElementById("matchTarget");
     const choices = document.getElementById("matchChoices");
     target.innerHTML = "";
@@ -97,7 +99,9 @@
       btn.textContent = item.emoji;
       btn.setAttribute("aria-label", item.name);
       L.onTap(btn, (e) => {
+        if (answered) return;
         if (item.emoji === answer.emoji) {
+          answered = true;
           L.happySound();
           score += 1;
           if (score >= 10) L.earnSticker && L.earnSticker("match10");
