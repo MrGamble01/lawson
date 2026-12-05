@@ -3128,6 +3128,18 @@ button.dh-door.is-pop {
   }
   .find-stage { margin-top: 210px; }
 }
+/* A landscape phone is too short for the prompt, then four rows of
+   pictures. Lift the prompt and give the pictures the room below it. */
+@media (max-height: 520px) {
+  #findGame .find-prompt {
+    top: 122px;
+    padding: 4px 14px;
+  }
+  #findGame .find-stage {
+    margin-top: 170px;
+    margin-bottom: 4px;
+  }
+}
 .find-item {
   position: absolute;
   background: none;
@@ -7986,6 +7998,46 @@ button.story-hint {
   .pokequiz-btn { min-height: 60px; padding: 4px 10px; }
   .pokequiz-mini { width: 48px; height: 48px; flex-basis: 48px; }
   .poke-note { font-size: 12px; line-height: 1.2; }
+}
+/* A landscape phone is shorter than the shadow plus three names, so
+   the last choice sat past the bottom. Pack the round into the gap
+   under the badges and keep every name on the screen. */
+@media (max-height: 520px) {
+  .pokequiz-layout {
+    padding: 8px 8px 2px;
+    gap: 4px;
+    justify-content: flex-start;
+  }
+  .pokequiz-prompt {
+    font-size: 18px;
+    min-height: 22px;
+    flex: 0 0 auto;
+    line-height: 1;
+  }
+  .pokequiz-round {
+    min-height: 22px;
+    font-size: 14px;
+    padding: 1px 10px;
+    flex: 0 0 auto;
+  }
+  .pokequiz-stage { padding: 4px 8px; gap: 2px; flex: 0 0 auto; }
+  .pokequiz-kicker { font-size: 12px; }
+  .pokequiz-silhouette { height: 52px; min-height: 0; }
+  .pokequiz-choices { gap: 6px; flex: 0 0 auto; }
+  .pokequiz-btn { min-height: 44px; padding: 2px 8px; }
+  .pokequiz-mini { width: 36px; height: 36px; flex-basis: 36px; }
+  .pokequiz-name { font-size: 18px; }
+  .poke-note { font-size: 11px; line-height: 1.15; }
+}
+@media (max-height: 400px) {
+  .pokequiz-layout { gap: 2px; }
+  .pokequiz-silhouette { height: 36px; }
+  .pokequiz-choices { gap: 4px; }
+}
+@media (max-height: 340px) {
+  .pokequiz-round { display: none; }
+  .pokequiz-kicker { display: none; }
+  .pokequiz-silhouette { height: 28px; }
 }
 .poke-note {
   font-size: 13px;
