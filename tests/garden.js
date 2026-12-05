@@ -296,5 +296,15 @@ const tapSun = () => {
   await runUntil(clock.now + 3000);
   assert.ok(!texts().includes('Sunshine power!'), 'stop() cancels the pending power line');
 
+  garden.start();
+  const canNow = ids.gardenWaterCan;
+  const pour = { pointerId: 1, clientX: 40, clientY: 40, preventDefault() {} };
+  canNow.listeners.pointerdown(pour);
+  canNow.listeners.pointermove(pour);
+  const drops = () => body.children.filter((c) => c._classes.has('garden-water-drop'));
+  assert.ok(drops().length > 0, 'watering leaves drops on the page');
+  garden.stop();
+  assert.equal(drops().length, 0, 'stop() takes the drops off the page');
+
   console.log('PASS: garden sun — Sunshine! is heard before Sunshine power!; a later tap or stop() cancels the waiter');
 })().catch((e) => { console.error(e); process.exit(1); });

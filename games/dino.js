@@ -54,6 +54,20 @@
 
   function setT(ms, fn) { const t = setTimeout(fn, ms); timers.push(t); return t; }
   function clearAll() { timers.forEach(clearTimeout); timers = []; clearNext(); }
+  // Hearts are appended to the page, so they would keep floating over
+  // the next screen if stop() only cancelled the cheer timer.
+  let pageBits = [];
+  function keepOnPage(node) {
+    pageBits.push(node);
+    const drop = node.remove.bind(node);
+    node.remove = function removeTracked() {
+      pageBits = pageBits.filter((n) => n !== node);
+      drop();
+    };
+  }
+  function clearPageBits() {
+    while (pageBits.length) pageBits[0].remove();
+  }
   function $(id) { return document.getElementById(id); }
 
   function build() {
@@ -448,7 +462,8 @@
         h.style.left = (rect.left + rect.width * (0.18 + Math.random() * 0.64)) + "px";
         h.style.top  = (rect.top + rect.height * 0.85) + "px";
         document.body.appendChild(h);
-        setTimeout(() => h.remove(), 1900);
+        keepOnPage(h);
+        setT(1900, () => h.remove());
       });
     }
     // Next wash once the cheer has been heard (never sooner than the
@@ -485,6 +500,7 @@
     celebrated = false;
     bestAtStart = L.getHighScore("dinoBest");
     clearAll();
+    clearPageBits();
     build();
     L.bumpBadge("dinoScoreVal", 0);
     const bestEl = $("dinoBestVal");
@@ -493,6 +509,7 @@
   }
   function stop() {
     clearAll();
+    clearPageBits();
     delete document.body.dataset.dinoPhase;
   }
   L.games.dino = { screen: "dinoGame", start, stop };

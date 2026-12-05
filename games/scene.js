@@ -126,6 +126,20 @@
 
   function setT(ms, fn) { const t = setTimeout(fn, ms); timers.push(t); return t; }
   function clearAll() { timers.forEach(clearTimeout); timers = []; clearWelcome(); }
+  // A drag ghost lives on the page. Leaving mid-drag never gets a
+  // pointerup, so stop() has to take the ghost with it.
+  let pageBits = [];
+  function keepOnPage(node) {
+    pageBits.push(node);
+    const drop = node.remove.bind(node);
+    node.remove = function removeTracked() {
+      pageBits = pageBits.filter((n) => n !== node);
+      drop();
+    };
+  }
+  function clearPageBits() {
+    while (pageBits.length) pageBits[0].remove();
+  }
   function $(id) { return document.getElementById(id); }
 
   // ====================================================================
@@ -237,6 +251,7 @@
       ghost.className = "scene-sticker-ghost";
       ghost.textContent = sticker.e;
       document.body.appendChild(ghost);
+      keepOnPage(ghost);
       ghost.style.left = (x - 30) + "px";
       ghost.style.top  = (y - 30) + "px";
     }
@@ -453,6 +468,7 @@
     sceneIdx = 0;
     if (L.noteMode && SCENES[0]) L.noteMode(SCENES[0].label);
     clearAll();
+    clearPageBits();
     build();
     // Bring back the kid's saved scene if there is one; otherwise name
     // the picture, then the how-to — never both in the same tick.
@@ -470,6 +486,7 @@
 
   function stop() {
     clearAll();
+    clearPageBits();
     placed = [];
   }
 

@@ -43,8 +43,12 @@ function el() {
       add: c => node._classes.add(c), remove: c => node._classes.delete(c),
       contains: c => node._classes.has(c),
     },
-    appendChild: c => { node.children.push(c); return c; },
-    remove() {},
+    appendChild(c) { node.children.push(c); c.parent = node; return c; },
+    remove() {
+      if (!node.parent) return;
+      node.parent.children = node.parent.children.filter((c) => c !== node);
+      node.parent = null;
+    },
     attrs: {},
     setAttribute(n, v) { node.attrs[n] = String(v); },
     getAttribute(n) { return n in node.attrs ? node.attrs[n] : null; },
@@ -167,6 +171,7 @@ async function reset() {
   const name = traySource.getAttribute('aria-label');
   traySource.handlers.pointerdown({ clientX: 10, clientY: 10, pointerId: 1, preventDefault() {} });
   assert.equal(traySource.getAttribute('aria-label'), `${name}, held`, 'dragging names the held sticker');
+  assert.equal(context.document.body.children.length, 1, 'dragging leaves a sticker ghost on the page');
   const queued = frames.length;
   traySource.handlers.pointermove({ clientX: 30, clientY: 40 });
   traySource.handlers.pointermove({ clientX: 50, clientY: 60 });
@@ -175,6 +180,7 @@ async function reset() {
   frames.pop()();
   traySource.handlers.pointercancel();
   assert.equal(traySource.getAttribute('aria-label'), name, 'cancelling restores the sticker name');
+  assert.equal(context.document.body.children.length, 0, 'cancel takes the ghost off the page');
 
   // Hold the name past the old same-tick cut-off and the 400 ms floor.
   await runUntil(550);
@@ -198,6 +204,17 @@ async function reset() {
   await flush();
   await runUntil(4000);
   assert.deepEqual(texts(), ['The park!'], 'stop() cancels the pending welcome');
+
+  // Leaving mid-drag never receives pointerup. The ghost must not stay
+  // on the page for the next screen.
+  game.start();
+  await flush();
+  const heldSource = ids.sceneTray.children.flatMap(child => child.children)
+    .find(child => child.className === 'scene-sticker-source');
+  heldSource.handlers.pointerdown({ clientX: 12, clientY: 12, pointerId: 2, preventDefault() {} });
+  assert.equal(context.document.body.children.length, 1, 'a second drag leaves a ghost');
+  game.stop();
+  assert.equal(context.document.body.children.length, 0, 'stop() takes a mid-drag ghost off the page');
 
   // Switching scenes while the name is in flight cancels the welcome
   // and rings the chime before the new name.
