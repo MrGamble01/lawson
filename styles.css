@@ -4810,6 +4810,30 @@ html.reduce-motion .farm-cloud--2 { left: 60%; }
     right: auto;
   }
 }
+/* iPad mini landscape is short enough that the score badge sits on the
+   top-right sun. The open strip is just under the badge and above the
+   pots. Dropping the sun 168px lands it on a pot when the screen is
+   only 700px tall. */
+@media (max-height: 780px) and (min-height: 700px) and (min-width: 521px) {
+  .garden-sun {
+    top: 80px;
+    right: 16px;
+    width: 60px;
+    height: 60px;
+  }
+}
+/* Landscape phone, including ones narrower than 840px: the score badge
+   sits on the top-right sun. The sky is only the top of the stage and
+   clips anything lower, so the sun stays in that sky, under the badge
+   and to the right of the pots. */
+@media (max-height: 520px) and (min-width: 521px) {
+  .garden-sun {
+    top: 128px;
+    right: 8px;
+    width: 48px;
+    height: 48px;
+  }
+}
 @keyframes gardenSunBob {
   0%, 100% { transform: translateY(0); }
   50%      { transform: translateY(-6px); }
@@ -4881,6 +4905,11 @@ html.reduce-motion .garden-cloud--3 { left: 46%; }
   width: min(96vw, 720px);
   z-index: 6;
 }
+.garden-pot-wrap.next .garden-pot {
+  border-radius: 18px;
+  outline: 6px solid rgba(255, 212, 59, 0.95);
+  outline-offset: 4px;
+}
 .garden-pot-wrap {
   position: relative;
   background: transparent;
@@ -4894,6 +4923,17 @@ html.reduce-motion .garden-cloud--3 { left: 46%; }
   align-items: center;
   justify-content: flex-end;
   min-height: clamp(140px, 28vw, 220px);
+}
+/* A landscape phone is shorter than two rows of plant space, so the top
+   pots covered Home, the badges, and the clouds. Keep each row as tall
+   as the pot and park the grid on the ground. */
+@media (max-height: 520px) {
+  .garden-pots {
+    width: min(70vw, 420px);
+    bottom: 2%;
+    gap: 6px;
+  }
+  .garden-pot-wrap { min-height: 0; }
 }
 .garden-pot {
   position: relative;
@@ -5116,6 +5156,37 @@ html.reduce-motion .garden-cloud--3 { left: 46%; }
   60%  { transform: translate(-70vw, 8vh) rotate(8deg); }
   80%  { transform: translate(-40vw, -2vh) rotate(-6deg); }
   100% { transform: translate(0,    0)   rotate(-8deg); }
+}
+/* Reduced motion parks every bee on the same spot, and every butterfly
+   on the same spot, so the second one cannot be tapped. Spread them. */
+@media (prefers-reduced-motion: reduce) {
+  .garden-bee:nth-child(2) { left: 18%; top: 42%; }
+  .garden-butterfly:nth-child(4) { right: 22%; top: 40%; }
+}
+html.reduce-motion .garden-bee:nth-child(2) { left: 18%; top: 42%; }
+html.reduce-motion .garden-butterfly:nth-child(4) { right: 22%; top: 40%; }
+/* On a short wide screen that parked butterfly sits on the third pot,
+   so a tap in the middle of the pot startles the butterfly. Keep it in
+   the sky, clear of the sun and the pots. */
+@media (max-height: 780px) and (min-height: 521px) and (min-width: 521px) and (prefers-reduced-motion: reduce) {
+  .garden-butterfly:nth-child(4) { top: 220px; left: 8px; right: auto; }
+}
+@media (max-height: 780px) and (min-height: 521px) and (min-width: 521px) {
+  html.reduce-motion .garden-butterfly:nth-child(4) { top: 220px; left: 8px; right: auto; }
+}
+@media (max-height: 520px) and (min-width: 521px) and (prefers-reduced-motion: reduce) {
+  .garden-butterfly:nth-child(4) { top: 150px; left: 64px; right: auto; }
+}
+@media (max-height: 520px) and (min-width: 521px) {
+  html.reduce-motion .garden-butterfly:nth-child(4) { top: 150px; left: 64px; right: auto; }
+}
+/* On a 667-wide landscape the second cloud's middle sits on the third
+   pot. Lift that cloud into the sky between the badges and the pots. */
+@media (max-height: 520px) and (min-width: 521px) and (max-width: 760px) and (prefers-reduced-motion: reduce) {
+  .garden-cloud--2 { --y: 4%; }
+}
+@media (max-height: 520px) and (min-width: 521px) and (max-width: 760px) {
+  html.reduce-motion .garden-cloud--2 { --y: 4%; }
 }
 .garden-snail {
   width: clamp(44px, 11vw, 78px);
