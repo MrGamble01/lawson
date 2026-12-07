@@ -4948,9 +4948,12 @@ html.reduce-motion .farm-cloud--2 { left: 60%; }
 @media (max-width: 520px) {
   .garden-sun { top: 8px; right: auto; left: calc(50% - 30px); }
   /* The wider Home pill owns the old Best spot. Best sits under Home
-     so the sun can stay in the open middle of the sky. Only Garden:
-     the same offset used to cover the first cards of every other game. */
-  #gardenGame .badge--best {
+     so the sun can stay in the open middle of the sky. Garden, Farm,
+     and Train need that, because their sun sits in that middle. The
+     same offset used to cover the first cards of every other game. */
+  #gardenGame .badge--best,
+  #farmGame .badge--best,
+  #trainGame .badge--best {
     top: 168px;
     left: 12px;
     right: auto;
