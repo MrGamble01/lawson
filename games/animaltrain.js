@@ -239,8 +239,9 @@
     const dock = el("div", "at-dock-inner");
     dock.append(goalChip());
     const row = el("div", "at-animals");
-    ANIMALS.forEach((animal) => {
-      const button = el("button", "at-animal" + (seats.includes(animal.id) ? " is-aboard" : ""));
+    const empty = phase === "load" && seats.every((seat) => !seat);
+    ANIMALS.forEach((animal, i) => {
+      const button = el("button", "at-animal" + (seats.includes(animal.id) ? " is-aboard" : "") + (empty && i === 0 ? " next" : ""));
       button.type = "button";
       button.dataset.animal = animal.id;
       button.setAttribute("aria-label", animal.label);
@@ -380,8 +381,8 @@
     bindModes();
     L.noteMode("Free Ride");
     L.happySound();
-    L.say("All aboard!");
-    announce("All aboard.");
+    L.say("Tap the bear!");
+    announce("Tap the bear.");
     render();
   }
   function stop() {

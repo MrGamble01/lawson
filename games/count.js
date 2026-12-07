@@ -40,10 +40,12 @@
   }
 
   function chooseRound(prevItem) {
-    // Pick a different item from last round, count between 1 and 5.
+    // Pick a different item from last round. The first picture is one
+    // thing to tap, then two, then three, and only then a full 1–5.
     const pool = ITEMS.filter((x) => x !== prevItem);
     const item = pool[Math.floor(Math.random() * pool.length)];
-    const n = 1 + Math.floor(Math.random() * 5);
+    const cap = total < 1 ? 1 : total < 3 ? 2 : total < 6 ? 3 : 5;
+    const n = 1 + Math.floor(Math.random() * cap);
     return { item, n };
   }
 
@@ -52,7 +54,10 @@
     const prompt = document.getElementById("countPrompt");
     const { item, n } = chooseRound(prevItem);
 
-    prompt.textContent = `Count the ${n === 1 ? item.name : item.plural}!`;
+    const word = n === 1 ? item.name : item.plural;
+    // One picture is a tap, not a count. "Tap the apple!" matches the
+    // single big picture; "Count the apples!" starts once there are more.
+    prompt.textContent = n === 1 ? `Tap the ${word}!` : `Count the ${word}!`;
 
     stage.innerHTML = "";
     let tappedSoFar = 0;

@@ -68,6 +68,8 @@ async function playPhone(page) {
   await fits(page, "phone menu");
   await page.locator("[data-go='dollhouse']").click();
   await page.locator("#dollhouseStage button[aria-label='Open the Meow-Meow mailbox']").waitFor();
+  const ringed = await page.locator("#dollhouseStage .dh-hero.next").count();
+  if (ringed !== 1) throw new Error("the mailbox should wear the ring");
   await sleep(900);
   await clickLabel(page, "Skip to the dollhouse");
   await page.locator("#dollhouseStage[data-view='hub']").waitFor();

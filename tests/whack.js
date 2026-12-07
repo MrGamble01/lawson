@@ -270,6 +270,22 @@ const targetHole = () => upHoles().find((h) => h.querySelector('.whack-critter')
   assert.ok(upHoles().length > 0, 'moles pop again when the screen is back');
   whack.stop();
 
+  // Free play: the first animal is big, and leaving cancels its name.
+  spoken.length = 0;
+  inFlight = null;
+  lastSaid = Promise.resolve();
+  whack.start();
+  await finishLine(lastLine());
+  await runUntil(clock.now + 600);
+  const easyHole = upHoles()[0];
+  assert.ok(easyHole, 'an animal is up for the first tap');
+  assert.ok(easyHole.querySelector('.whack-critter').classList.contains('whack-critter--easy'),
+    'the first animals are the big ones');
+  const saidAtPop = spoken.length;
+  whack.stop();
+  await runUntil(clock.now + 2500);
+  assert.equal(spoken.length, saidAtPop, 'stop() cancels the animal name');
+
   console.log('PASS: whack ABC — the hit is heard before the next goal; stop() cancels the waiter');
   console.log('PASS: whack ABC — up holes name the next target and refresh when it changes');
 })().catch((e) => { console.error(e); process.exit(1); });

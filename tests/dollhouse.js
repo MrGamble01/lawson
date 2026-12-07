@@ -81,4 +81,60 @@ for (const mode of MODES) {
 }
 assert.equal(JSON.stringify(play.snapshot()).includes("Lawson"), false);
 
-console.log("PASS: dollhouse — home entry, sticker, and play-stats room modes");
+function domNode(tag) {
+  const classes = new Set();
+  const attrs = {};
+  const children = [];
+  return {
+    tagName: String(tag || "div").toUpperCase(),
+    children, attrs, dataset: {}, style: {}, type: "", textContent: "",
+    classList: {
+      add(...names) { names.join(" ").split(/\s+/).forEach((name) => name && classes.add(name)); },
+      remove(...names) { names.forEach((name) => classes.delete(name)); },
+      contains(name) { return classes.has(name); },
+    },
+    set className(value) {
+      classes.clear();
+      String(value).split(/\s+/).forEach((name) => name && classes.add(name));
+    },
+    get className() { return [...classes].join(" "); },
+    setAttribute(key, value) { attrs[key] = String(value); },
+    getAttribute(key) { return attrs[key]; },
+    append(...nodes) { children.push(...nodes); },
+    appendChild(child) { children.push(child); return child; },
+    replaceChildren(...nodes) { children.length = 0; children.push(...nodes); },
+    querySelectorAll() { return []; },
+  };
+}
+const stage = domNode("div");
+const said = [];
+const walk = (node, out = []) => {
+  out.push(node);
+  (node.children || []).forEach((child) => walk(child, out));
+  return out;
+};
+const lawson = {
+  games: {},
+  onTap(node, fn) { node.tap = fn; },
+  say(text) { said.push(text); },
+  happySound() {}, beep() {}, haptic() {}, noteMode() {},
+  afterSpeech: () => () => {},
+};
+vm.runInNewContext(game, {
+  window: { Lawson: lawson },
+  document: {
+    getElementById: (id) => (id === "dollhouseStage" ? stage : null),
+    createElement: domNode,
+  },
+  localStorage: { getItem: () => null, setItem() {} },
+});
+const mailbox = () => walk(stage).find((node) => node.classList && node.classList.contains("dh-hero"));
+lawson.games.dollhouse.start();
+assert.equal(said[0], "Tap the mailbox!");
+const box = mailbox();
+assert.ok(box.classList.contains("next"), "the mailbox starts with the ring");
+box.tap();
+assert.equal(box.classList.contains("next"), false, "opening the mailbox clears the ring");
+lawson.games.dollhouse.stop();
+
+console.log("PASS: dollhouse — home entry, the mailbox ring, sticker, and play-stats room modes");

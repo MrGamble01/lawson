@@ -336,6 +336,20 @@ async function main() {
       await land.page.close();
     }
 
+    if (viewport.name === "laptop") {
+      const land = await boot(browser, { name: "phone-land", width: 896, height: 414 });
+      await openGame(land.page, "icecream");
+      const iceBlocked = await land.page.evaluate(() => {
+        return [...document.querySelectorAll(".icecream-tub, .icecream-eat")].filter((el) => {
+          const rect = el.getBoundingClientRect();
+          const hit = document.elementFromPoint(rect.left + rect.width / 2, rect.top + rect.height / 2);
+          return !(hit && (el.contains(hit) || hit.closest("button") === el));
+        }).length;
+      });
+      if (iceBlocked) failures.push("phone-land icecream: " + iceBlocked + " scoops or Eat sit under the cone");
+      await land.page.close();
+    }
+
     const games = await page.evaluate(() => Object.keys(window.Lawson.games).filter((id) => id !== "dollhouse"));
     for (const id of games) {
       await openGame(page, id);

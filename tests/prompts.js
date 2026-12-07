@@ -119,7 +119,8 @@ assert.equal(last().text, 'Connect the dots! Start with 1.', 'Dots: opening line
 assert.equal(last().prompt, true, 'Dots: the opening prompt goes through sayPrompt');
 const svg = ids.dotsStage.children[0];
 const dots = svg.children.filter((c) => c._classes.has('dot'));
-assert.ok(dots.length >= 5, 'Dots: the first puzzle has its dots');
+assert.equal(dots.length, 3, 'Dots: the first picture is three big dots');
+assert.equal(dots[0].children.find((c) => c.getAttribute('r') === '36') != null, true, 'Dots: the first dots are the big ones');
 tap(dots[2]);
 assert.equal(last().text, 'Find 1!', 'Dots: a wrong dot asks for the right one');
 assert.equal(last().prompt, true, 'Dots: "Find 1!" is a prompt — a kid who looks away hears it once more');
