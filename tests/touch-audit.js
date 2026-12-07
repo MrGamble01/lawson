@@ -221,6 +221,85 @@ async function main() {
     });
     if (!sunHit) failures.push(viewport.name + " garden: the sun does not receive a tap");
 
+    if (viewport.name === "ipad-mini" || viewport.name === "laptop" || viewport.name === "desktop" || viewport.name === "iphone") {
+      await openGame(page, "farm");
+      const farmBlocked = await page.evaluate((name) => {
+        const misses = [];
+        const blocked = (sel, reject) => [...document.querySelectorAll(sel)].filter((el) => {
+          const rect = el.getBoundingClientRect();
+          if (rect.width < 2) return false;
+          const hit = document.elementFromPoint(rect.left + rect.width / 2, rect.top + rect.height / 2);
+          return reject(el, hit);
+        }).length;
+        if (name === "ipad-mini") {
+          const fish = blocked(".farm-fish", (el, hit) => !(hit && (el.contains(hit) || !hit.closest(".farm-tractor, .farm-tools"))));
+          if (fish) misses.push(fish + " fish sit under the tractor or the tools");
+          const eggs = blocked(".farm-egg", (el, hit) => {
+            const owner = hit && hit.closest(".farm-egg");
+            return !(owner === el || (hit && el.contains(hit)));
+          });
+          if (eggs) misses.push(eggs + " eggs sit on another egg");
+        }
+        if (name === "laptop" || name === "desktop") {
+          const eggs = blocked(".farm-egg", (el, hit) => {
+            const owner = hit && hit.closest(".farm-egg");
+            return !(owner === el || (hit && el.contains(hit)));
+          });
+          if (eggs) misses.push(eggs + " eggs sit on another egg");
+        }
+        if (name === "iphone") {
+          const fish = blocked(".farm-fish", (el, hit) => hit && hit.closest(".farm-tractor, .farm-tools"));
+          if (fish) misses.push(fish + " fish sit under the tractor or the tools");
+        }
+        return misses;
+      }, viewport.name);
+      farmBlocked.forEach((miss) => failures.push(viewport.name + " farm: " + miss));
+    }
+
+    if (viewport.name === "iphone") {
+      const land = await boot(browser, { name: "phone-land", width: 896, height: 414 });
+      await openGame(land.page, "farm");
+      const landMisses = await land.page.evaluate(() => {
+        const misses = [];
+        const count = (sel, ok) => [...document.querySelectorAll(sel)].filter((el) => {
+          const rect = el.getBoundingClientRect();
+          const hit = document.elementFromPoint(rect.left + rect.width / 2, rect.top + rect.height / 2);
+          return !ok(el, hit);
+        }).length;
+        const apples = count(".farm-apple", (el, hit) => hit && (el.contains(hit) || hit.closest(".farm-apple") === el));
+        if (apples) misses.push(apples + " apples sit under the score");
+        const eggs = count(".farm-egg", (el, hit) => hit && (el.contains(hit) || hit.closest(".farm-egg") === el));
+        if (eggs) misses.push(eggs + " eggs sit on an animal");
+        const ducks = count(".farm-duck", (el, hit) => hit && (el.contains(hit) || hit.closest(".farm-duck") === el));
+        if (ducks) misses.push(ducks + " ducks sit under the tool tray");
+        const sun = document.getElementById("farmSunMoon");
+        const rect = sun.getBoundingClientRect();
+        const hit = document.elementFromPoint(rect.left + rect.width / 2, rect.top + rect.height / 2);
+        if (!(hit && (sun.contains(hit) || hit.closest("#farmSunMoon") === sun))) misses.push("the sun sits under the horse");
+        return misses;
+      });
+      landMisses.forEach((miss) => failures.push("phone-land farm: " + miss));
+      await land.page.close();
+
+      const narrow = await boot(browser, { name: "phone-812", width: 812, height: 375 });
+      await openGame(narrow.page, "farm");
+      const narrowMisses = await narrow.page.evaluate(() => {
+        const misses = [];
+        const count = (sel) => [...document.querySelectorAll(sel)].filter((el) => {
+          const rect = el.getBoundingClientRect();
+          const hit = document.elementFromPoint(rect.left + rect.width / 2, rect.top + rect.height / 2);
+          return !(hit && (el.contains(hit) || hit.closest("button") === el));
+        }).length;
+        const apples = count(".farm-apple");
+        if (apples) misses.push(apples + " apples sit under the header");
+        const eggs = count(".farm-egg");
+        if (eggs) misses.push(eggs + " eggs sit on an animal");
+        return misses;
+      });
+      narrowMisses.forEach((miss) => failures.push("phone-812 farm: " + miss));
+      await narrow.page.close();
+    }
+
     const games = await page.evaluate(() => Object.keys(window.Lawson.games).filter((id) => id !== "dollhouse"));
     for (const id of games) {
       await openGame(page, id);
@@ -230,6 +309,31 @@ async function main() {
     errors.forEach((err) => failures.push(viewport.name + " error: " + err));
     await page.close();
   }
+
+  const phone = await boot(browser, { name: "phone-414", width: 414, height: 896 });
+  await openGame(phone.page, "farm");
+  const horseHit = await phone.page.evaluate(() => {
+    const horse = document.querySelector(".farm-horse");
+    const rect = horse.getBoundingClientRect();
+    const hit = document.elementFromPoint(rect.left + rect.width / 2, rect.top + rect.height / 2);
+    return !!(hit && (hit === horse || horse.contains(hit)));
+  });
+  if (!horseHit) failures.push("phone-414 farm: the horse does not receive a tap");
+  phone.errors.forEach((err) => failures.push("phone-414 error: " + err));
+  await phone.page.close();
+
+  const land = await boot(browser, { name: "ipad-landscape", width: 1024, height: 768 });
+  await openGame(land.page, "farm");
+  const pigHit = await land.page.evaluate(() => {
+    const pig = document.querySelector(".farm-pig");
+    const rect = pig.getBoundingClientRect();
+    const hit = document.elementFromPoint(rect.left + rect.width / 2, rect.top + rect.height / 2);
+    return !!(hit && (hit === pig || pig.contains(hit)));
+  });
+  if (!pigHit) failures.push("ipad-landscape farm: the pig does not receive a tap");
+  land.errors.forEach((err) => failures.push("ipad-landscape error: " + err));
+  await land.page.close();
+
   await browser.close();
   if (failures.length) {
     console.error(failures.join("\n"));
