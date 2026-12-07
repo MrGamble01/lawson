@@ -457,6 +457,9 @@
         <button class="tile" data-go="story" style="--c:#9775fa">
           <span class="emoji">📖</span><span class="label">Story</span>
         </button>
+        <button class="tile" data-go="peekaboo" style="--c:#748ffc">
+          <span class="emoji">🙈</span><span class="label">Peekaboo</span>
+        </button>
         <button class="tile" data-go="stickers" style="--c:#ffc078">
           <span class="emoji">🌟</span><span class="label">Stickers</span>
           <span id="stickerTileCount" class="tile-counter">0/0</span>
@@ -885,6 +888,17 @@
       </div>
     </section>
 
+    <!-- Peekaboo! a friend under a blanket -->
+    <section id="peekabooGame" class="screen" data-title="🙈 Peekaboo!">
+      <button class="home-btn" data-home aria-label="Home">🏠</button>
+      <div id="peekabooScore" class="badge">🙈 <span id="peekabooScoreVal">0</span></div>
+      <div id="peekabooBest" class="badge badge--best">🏆 <span id="peekabooBestVal">0</span></div>
+      <div class="peek-layout">
+        <p id="peekabooPrompt" class="peek-prompt" role="status" aria-live="polite">Where is the bunny?</p>
+        <div id="peekabooBlankets" class="peek-blankets" role="group" aria-label="Blankets"></div>
+      </div>
+    </section>
+
     <!-- Story Time -->
     <section id="storyGame" class="screen" data-title="📖 Story">
       <button class="home-btn" data-home aria-label="Home">🏠</button>
@@ -1184,6 +1198,7 @@
   <script src="games/pattern.js"></script>
   <script src="games/find.js"></script>
   <script src="games/story.js"></script>
+  <script src="games/peekaboo.js"></script>
   <script src="games/howmany.js"></script>
   <script src="games/socks.js"></script>
   <script src="games/shadows.js"></script>

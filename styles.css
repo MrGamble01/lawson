@@ -6711,6 +6711,107 @@ html.dark .tile .label { color: var(--c-foil); }
   .sock-btn { height: 120px; min-height: 120px; }
 }
 
+/* ---------- Peekaboo! ---------- */
+#peekabooGame {
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 12px;
+  background:
+    radial-gradient(480px 220px at 50% 12%, rgba(255, 214, 140, 0.45), transparent 70%),
+    linear-gradient(180deg, #24344f 0%, #6d7ea3 38%, #f3e6cf 38%, #f7efe2 100%);
+}
+.peek-layout {
+  width: 100%;
+  max-width: 880px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(16px, 3vh, 32px);
+  padding: 84px 8px 16px;
+}
+.peek-prompt {
+  font-family: var(--font-display);
+  font-size: clamp(26px, 4vw, 42px);
+  font-weight: 600;
+  color: #3a2418;
+  text-align: center;
+  min-height: 44px;
+  line-height: 1.2;
+  background: rgba(255, 248, 238, 0.88);
+  border-radius: 999px;
+  padding: 8px 22px;
+}
+.peek-blankets {
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: center;
+  align-items: flex-end;
+  gap: clamp(10px, 2vw, 24px);
+  width: 100%;
+}
+.peek-blanket {
+  position: relative;
+  width: clamp(108px, 24vw, 200px);
+  height: clamp(148px, 28vh, 260px);
+  min-width: 108px;
+  min-height: 148px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.peek-friend {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 4%;
+  text-align: center;
+  font-size: clamp(56px, 9vw, 96px);
+  line-height: 1;
+  z-index: 1;
+  opacity: 0;
+}
+.peek-cover {
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  top: 22%;
+  bottom: 0;
+  z-index: 2;
+  background:
+    linear-gradient(180deg, #fff6e8 0%, #f0c48a 18%, #e7a85c 100%);
+  border: 4px solid #8a5a32;
+  border-radius: 22px 22px 30px 30px;
+  box-shadow: 0 8px 0 rgba(90, 50, 20, 0.18);
+}
+.peek-cover::after {
+  content: "";
+  position: absolute;
+  left: 12%;
+  right: 12%;
+  top: 16%;
+  height: 14%;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.35);
+}
+.peek-blanket.found .peek-friend { opacity: 1; }
+.peek-blanket.found .peek-cover {
+  transform: translateY(58%);
+}
+.peek-blanket.wrong .peek-cover {
+  animation: shake 0.4s ease;
+}
+@media (max-height: 700px) {
+  .peek-layout { padding-top: 72px; gap: 10px; }
+  .peek-blanket { height: 128px; min-height: 120px; width: clamp(96px, 28vw, 140px); }
+  .peek-friend { font-size: 52px; top: 0; }
+}
+
 /* ---------- 44px tap targets ----------
    The painted graphic stays the size it already was. The control's box
    grows around it so a phone finger lands on at least 44px. */
