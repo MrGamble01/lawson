@@ -381,6 +381,22 @@ async function main() {
     return !!(hit && (hit === pig || pig.contains(hit)));
   });
   if (!pigHit) failures.push("ipad-landscape farm: the pig does not receive a tap");
+  const landFarm = await land.page.evaluate(() => {
+    const misses = [];
+    const check = (el, name) => {
+      if (!el) { misses.push(name + " is missing"); return; }
+      const rect = el.getBoundingClientRect();
+      const hit = document.elementFromPoint(rect.left + rect.width / 2, rect.top + rect.height / 2);
+      if (!(hit && (hit === el || el.contains(hit)))) misses.push(name + " does not receive a tap");
+      if (rect.right > window.innerWidth + 1 || rect.bottom > window.innerHeight + 1) misses.push(name + " is cut off");
+    };
+    document.querySelectorAll(".farm-fish").forEach((el, i) => check(el, "fish " + (i + 1)));
+    document.querySelectorAll(".farm-duck").forEach((el, i) => check(el, "duck " + (i + 1)));
+    document.querySelectorAll(".farm-chicken").forEach((el, i) => check(el, "chicken " + (i + 1)));
+    check(document.querySelector(".farm-tractor"), "the tractor");
+    return misses;
+  });
+  landFarm.forEach((miss) => failures.push("ipad-landscape farm: " + miss));
   await openGame(land.page, "garden");
   const landSun = await land.page.evaluate(() => {
     const sun = document.getElementById("gardenSun");
