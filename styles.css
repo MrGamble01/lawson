@@ -5232,6 +5232,23 @@ html.reduce-motion .garden-cloud--3 { left: 46%; }
   transition: transform 0.18s ease, box-shadow 0.18s ease;
 }
 .garden-tool svg { width: 100%; height: auto; display: block; }
+/* Garden: a house. On a phone the trophy stays under the house so it misses the sun. */
+#gardenGame .home-btn {
+  width: 72px;
+  min-width: 72px;
+  height: 72px;
+  padding: 0;
+  font-size: 40px;
+}
+#gardenGame .home-btn .nav-word { font-size: 40px; }
+#gardenGame .badge--best { left: 96px; }
+@media (max-width: 520px) {
+  #gardenGame .badge--best {
+    top: 168px;
+    left: 12px;
+    right: auto;
+  }
+}
 .garden-tool:active { transform: translateY(2px); }
 .garden-tool.grabbed {
   cursor: grabbing;
