@@ -143,7 +143,7 @@ assert.equal(said[0], "Tap the whale!");
 const whale = friends().find((node) => node.dataset.friend === "whale");
 assert.ok(whale.classList.contains("next"), "the whale starts with the ring");
 assert.equal(friends().filter((node) => node.classList.contains("next")).length, 1);
-const prompt = walk(ids.oceanFriendsDock).find((node) => node.classList.contains("of-prompt"));
+const prompt = walk(ids.oceanFriendsDock).find((node) => node.classList.contains("of-prompt-words"));
 assert.equal(prompt.textContent, "Let's swim!");
 whale.tap();
 assert.equal(friends().some((node) => node.classList.contains("next")), false, "meeting a friend clears the ring");
