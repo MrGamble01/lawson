@@ -114,11 +114,13 @@
   }
 
   function seedSvg() {
-    return `<svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
-      <ellipse cx="20" cy="24" rx="6"   ry="3.5" fill="#5a3a1a"/>
-      <ellipse cx="14" cy="22" rx="3.5" ry="2.2" fill="#7a4a20"/>
-      <ellipse cx="26" cy="24" rx="3"   ry="1.8" fill="#7a4a20"/>
-      <ellipse cx="20" cy="20" rx="2"   ry="1.2" fill="#8d5a2a" opacity="0.85"/>
+    // Beans sit on the bottom edge so they land in the soil, not in the sky.
+    return `<svg viewBox="0 0 80 56" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <ellipse cx="40" cy="52" rx="26" ry="5" fill="#3a1f08"/>
+      <ellipse cx="26" cy="40" rx="16" ry="13" fill="#e6c07b" stroke="#6b3a1a" stroke-width="2.5"/>
+      <ellipse cx="54" cy="42" rx="15" ry="12" fill="#f3d7a1" stroke="#6b3a1a" stroke-width="2.5"/>
+      <ellipse cx="20" cy="35" rx="6" ry="3" fill="#fff" opacity="0.55"/>
+      <ellipse cx="48" cy="37" rx="5" ry="2.4" fill="#fff" opacity="0.45"/>
     </svg>`;
   }
 
