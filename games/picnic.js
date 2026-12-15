@@ -1,6 +1,6 @@
 // ---------- Picnic! ----------
 // A friend is hungry. Tap the food they like.
-// Three big snacks, one right answer.
+// The first two finds are two big snacks, then three.
 (function () {
   const L = window.Lawson;
 
@@ -36,7 +36,8 @@
     const pool = GUESTS.filter((g) => g.name !== lastName);
     const next = pool[Math.floor(Math.random() * pool.length)];
     lastName = next.name;
-    const others = L.shuffled(GUESTS.filter((g) => g !== next)).slice(0, 2);
+    const extra = score < 2 ? 1 : 2;
+    const others = L.shuffled(GUESTS.filter((g) => g !== next)).slice(0, extra);
     return { target: next, choices: L.shuffled([next, ...others]) };
   }
 
@@ -56,6 +57,8 @@
 
     const choices = document.getElementById("picnicChoices");
     choices.innerHTML = "";
+    if (round.choices.length < 3) choices.classList.add("picnic-choices--easy");
+    else choices.classList.remove("picnic-choices--easy");
     round.choices.forEach((guestChoice) => {
       const btn = document.createElement("button");
       btn.className = "picnic-btn";
