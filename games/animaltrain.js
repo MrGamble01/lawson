@@ -157,8 +157,15 @@
     add("circle", { cx: "22", cy: "70", r: "8", fill: "#fff3bf", stroke: "#f08c00", "stroke-width": "3" });
     return root;
   }
-  function whistleArt() {
+  function againArt() {
     const root = svg("svg", { viewBox: "0 0 64 64" });
+    root.setAttribute("aria-hidden", "true");
+    root.append(svg("path", { d: "M18 32 a14 14 0 1 1 4 10", fill: "none", stroke: "#e8590c", "stroke-width": "6", "stroke-linecap": "round" }));
+    root.append(svg("path", { d: "M18 22 v12 h12", fill: "none", stroke: "#e8590c", "stroke-width": "6", "stroke-linecap": "round", "stroke-linejoin": "round" }));
+    return root;
+  }
+  function whistleArt() {
+    const root = svg("svg", { viewBox: "6 0 54 52" });
     root.setAttribute("aria-hidden", "true");
     root.append(svg("ellipse", { cx: "28", cy: "36", rx: "16", ry: "12", fill: "#ffd43b", stroke: "#5c3a28", "stroke-width": "3" }));
     root.append(svg("rect", { x: "40", y: "30", width: "16", height: "8", rx: "3", fill: "#f08c00", stroke: "#5c3a28", "stroke-width": "3" }));
@@ -257,9 +264,7 @@
     const icon = el("span", "at-whistle-icon");
     icon.setAttribute("aria-hidden", "true");
     icon.append(whistleArt());
-    const word = el("span", "at-whistle-word");
-    word.textContent = "Choo-choo!";
-    whistle.append(icon, word);
+    whistle.append(icon);
     const filled = seats.filter(Boolean).length;
     const ready = mode === "color" && (seats[goal.car] || filled >= goal.count);
     if (ready && phase === "load") whistle.classList.add("is-ready");
@@ -271,9 +276,10 @@
     const again = el("button", "at-again");
     again.type = "button";
     again.setAttribute("aria-label", "Play again");
-    const againWord = el("span", "at-whistle-word");
-    againWord.textContent = "Play again";
-    again.append(againWord);
+    const againIcon = el("span", "at-whistle-icon");
+    againIcon.setAttribute("aria-hidden", "true");
+    againIcon.append(againArt());
+    again.append(againIcon);
     again.hidden = phase !== "again";
     L.onTap(again, playAgain);
     go.append(whistle, again);
