@@ -108,9 +108,9 @@ function choice(name) {
 game.start();
 runUntil(450);
 assert.equal(spoken.filter((s) => s.startsWith("prompt:")).length, 1, "the question is asked once");
-assert.equal(ids.cupcakesChoices.children.length, 3, "three cupcakes");
+assert.equal(ids.cupcakesChoices.children.length, 2, "the first find is two cupcakes");
 const names = ids.cupcakesChoices.children.map((b) => b.getAttribute("aria-label"));
-assert.equal(new Set(names).size, 3, "the three frostings are different");
+assert.equal(new Set(names).size, 2, "the two frostings are different");
 assert.equal(ids.cupcakesSample.getAttribute("role"), "img", "the sample is an image");
 assert.ok(!ids.cupcakesSample.getAttribute("aria-hidden"), "the sample is not hidden from assistive tech");
 assert.ok(names.includes(ids.cupcakesSample.getAttribute("aria-label")), "the sample is named like a cupcake");
@@ -126,10 +126,15 @@ const score = ids.cupcakesScoreVal.textContent;
 tap(right);
 assert.equal(ids.cupcakesScoreVal.textContent, score, "a second tap on a scored cupcake does not score again");
 runUntil(clock.now + 1);
+assert.equal(ids.cupcakesChoices.children.length, 2, "the second find is still two cupcakes");
+tap(ids.cupcakesChoices.children[0]);
+assert.equal(ids.cupcakesScoreVal.textContent, "2", "the second frosting scores");
+runUntil(clock.now + 1);
+assert.equal(ids.cupcakesChoices.children.length, 3, "a third cupcake joins after two finds");
 const sample = ids.cupcakesSample.getAttribute("aria-label");
 const miss = ids.cupcakesChoices.children.find((b) => b.getAttribute("aria-label") !== sample);
 tap(miss);
-assert.equal(ids.cupcakesScoreVal.textContent, "1", "a later miss keeps the point");
+assert.equal(ids.cupcakesScoreVal.textContent, "2", "a later miss keeps the points");
 
 const prompts = spoken.filter((s) => s.startsWith("prompt:")).length;
 game.start();
