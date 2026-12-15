@@ -645,13 +645,13 @@
 
     <!-- Find It! -->
     <section id="findGame" class="screen" data-title="🔍 Find It!">
-      <button class="home-btn" data-home aria-label="Home">🏠</button>
+      <button class="home-btn" data-home aria-label="Home"><span class="nav-word" aria-hidden="true">🏠</span></button>
       <div id="findScore" class="badge">🔍 <span id="findScoreVal">0</span></div>
       <div id="findBest" class="badge badge--best">🏆 <span id="findBestVal">0</span></div>
       <div id="findModes" class="mode-tabs" role="group" aria-label="Game mode">
-        <button class="mode-tab active" data-mode="free" aria-label="Free" aria-pressed="true">🔍 Free</button>
-        <button class="mode-tab" data-mode="letters" aria-label="ABC" aria-pressed="false">🔤 ABC</button>
-        <button class="mode-tab" data-mode="numbers" aria-label="123" aria-pressed="false">🔢 123</button>
+        <button class="mode-tab active" data-mode="free" aria-label="Free" aria-pressed="true"><span class="mode-icon" aria-hidden="true">🔍</span><span class="mode-word">Free</span></button>
+        <button class="mode-tab" data-mode="letters" aria-label="ABC" aria-pressed="false"><span class="mode-icon" aria-hidden="true">🔤</span><span class="mode-word">ABC</span></button>
+        <button class="mode-tab" data-mode="numbers" aria-label="123" aria-pressed="false"><span class="mode-icon" aria-hidden="true">🔢</span><span class="mode-word">123</span></button>
       </div>
       <div id="findPrompt" class="find-prompt">Find!</div>
       <div id="findStage" class="find-stage"></div>
