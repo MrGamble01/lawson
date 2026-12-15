@@ -45,10 +45,12 @@
     L.bumpHighScore("listenBest", value);
   }
 
-  function pick3() {
+  function deal() {
     const c = POOL.slice();
+    // The first two finds are a pair of pictures. Three come after that.
+    const count = score < 2 ? 2 : 3;
     const out = [];
-    while (out.length < 3 && c.length) out.push(c.splice(Math.floor(Math.random() * c.length), 1)[0]);
+    while (out.length < count && c.length) out.push(c.splice(Math.floor(Math.random() * c.length), 1)[0]);
     return out;
   }
 
@@ -63,9 +65,11 @@
     if (!stage) return;
     stage.innerHTML = "";
 
-    const [a, d1, d2] = pick3();
-    answer = a;
-    const opts = L.shuffled([a, d1, d2]);
+    const dealt = deal();
+    answer = dealt[0];
+    const opts = L.shuffled(dealt);
+    if (dealt.length < 3) stage.classList.add("listen-choices--easy");
+    else stage.classList.remove("listen-choices--easy");
 
     opts.forEach((item) => {
       const btn = document.createElement("button");
