@@ -2747,6 +2747,125 @@ button.dh-door.is-pop {
 @media (max-width: 600px) {
   .doodle-sizes { top: 212px; }
 }
+/* Doodle: a house and picture tools. Names stay on the buttons. */
+#doodleGame .home-btn {
+  width: 72px;
+  min-width: 72px;
+  height: 72px;
+  padding: 0;
+  font-size: 40px;
+}
+#doodleGame .home-btn .nav-word { font-size: 40px; }
+#doodleGame .doodle-tool {
+  width: 64px;
+  height: 64px;
+  min-width: 64px;
+  min-height: 64px;
+  padding: 0;
+  font-size: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+#doodleGame .doodle-word {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+  font-size: 16px;
+}
+#doodleGame .doodle-hint {
+  font-size: 0;
+  line-height: 0;
+}
+#doodleGame .doodle-hint::before {
+  content: "👆";
+  font-size: clamp(40px, 8vw, 64px);
+  line-height: 1;
+}
+#doodleGame .doodle-brush,
+#doodleGame .doodle-size {
+  width: 56px;
+  height: 56px;
+}
+#doodleGame .doodle-sizes { top: 90px; }
+@media (max-width: 1100px) {
+  #doodleGame .doodle-tools {
+    left: 96px;
+    flex-wrap: nowrap;
+  }
+  #doodleGame .doodle-brushes,
+  #doodleGame .doodle-sizes { top: 92px; }
+}
+@media (max-width: 600px) {
+  #doodleGame .doodle-tool {
+    width: 56px;
+    height: 56px;
+    min-width: 56px;
+    min-height: 56px;
+  }
+  #doodleGame .doodle-brushes,
+  #doodleGame .doodle-sizes { top: 88px; }
+}
+
+/* Coloring, Color Mix, and Sticker Scene: houses and picture controls. */
+#colorGame .home-btn,
+#mixGame .home-btn,
+#sceneGame .home-btn {
+  width: 72px;
+  min-width: 72px;
+  height: 72px;
+  padding: 0;
+  font-size: 40px;
+}
+#colorGame .home-btn .nav-word,
+#mixGame .home-btn .nav-word,
+#sceneGame .home-btn .nav-word { font-size: 40px; }
+#mixGame .badge--best { left: 96px; }
+#colorGame .color-tool,
+#sceneGame .scene-switch,
+#sceneGame .scene-clear {
+  width: 64px;
+  height: 64px;
+  min-width: 64px;
+  min-height: 64px;
+  padding: 0;
+  font-size: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+}
+#colorGame .color-word,
+#sceneGame .scene-switch-label,
+#sceneGame .scene-clear-label,
+#mixGame .mix-target-name {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+  font-size: 16px;
+}
+#colorGame .color-swatch {
+  width: clamp(56px, 10vw, 72px);
+  height: clamp(56px, 10vw, 72px);
+}
+#mixGame .mix-target-swatch {
+  width: clamp(72px, 14vw, 120px);
+  height: clamp(72px, 14vw, 120px);
+}
+#mixGame .mix-target-row { position: relative; }
+#sceneGame .scene-clear { left: 96px; }
 
 /* ---------- Connect the Dots ---------- */
 #dotsGame {
