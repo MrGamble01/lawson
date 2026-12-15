@@ -170,6 +170,21 @@
     }
     return sea;
   }
+  function bubbleMark() {
+    const root = svg("svg", { viewBox: "0 0 64 64" });
+    root.setAttribute("aria-hidden", "true");
+    root.append(svg("circle", { cx: "24", cy: "30", r: "12", fill: "#d0ebff", stroke: "#2c4a5e", "stroke-width": "3" }));
+    root.append(svg("circle", { cx: "42", cy: "24", r: "8", fill: "#fff", stroke: "#2c4a5e", "stroke-width": "3" }));
+    root.append(svg("circle", { cx: "44", cy: "42", r: "7", fill: "#a5d8ff", stroke: "#2c4a5e", "stroke-width": "3" }));
+    return root;
+  }
+  function againMark() {
+    const root = svg("svg", { viewBox: "0 0 64 64" });
+    root.setAttribute("aria-hidden", "true");
+    root.append(svg("path", { d: "M18 32 a14 14 0 1 1 4 10", fill: "none", stroke: "#1c7ed6", "stroke-width": "6", "stroke-linecap": "round" }));
+    root.append(svg("path", { d: "M18 22 v12 h12", fill: "none", stroke: "#1c7ed6", "stroke-width": "6", "stroke-linecap": "round", "stroke-linejoin": "round" }));
+    return root;
+  }
   function buildStars() {
     const row = el("div", "of-stars");
     const count = el("span", "of-star-count");
@@ -188,7 +203,13 @@
     dock.append(buildStars());
     const prompt = el("p", "of-prompt");
     prompt.id = "oceanFriendsPrompt";
-    prompt.textContent = promptText();
+    const promptPic = el("span", "of-prompt-art");
+    promptPic.setAttribute("aria-hidden", "true");
+    if (mode === "find" && phase === "swim" && met.length < FRIENDS.length) promptPic.append(face(goalFriend().id));
+    else promptPic.append(bubbleMark());
+    const promptWords = el("span", "of-prompt-words");
+    promptWords.textContent = promptText();
+    prompt.append(promptPic, promptWords);
     const row = el("div", "of-friends");
     const hint = phase === "swim" && mode === "free" && met.length === 0;
     FRIENDS.forEach((friend, i) => {
@@ -209,9 +230,10 @@
     const again = el("button", "of-again");
     again.type = "button";
     again.setAttribute("aria-label", "Play again");
-    const againWord = el("span", "of-again-word");
-    againWord.textContent = "Play again";
-    again.append(againWord);
+    const againIcon = el("span", "of-again-art");
+    againIcon.setAttribute("aria-hidden", "true");
+    againIcon.append(againMark());
+    again.append(againIcon);
     again.hidden = phase !== "again";
     L.onTap(again, playAgain);
     dock.append(prompt, row, again);
