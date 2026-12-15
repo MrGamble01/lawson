@@ -71,18 +71,18 @@
     const stage = $("musicStage");
     stage.innerHTML = `
       <div class="music-row music-row--drums">
-        <div class="music-row-label">🥁 Drums</div>
+        <div class="music-row-label"><span aria-hidden="true">🥁</span><span class="music-row-word">Drums</span></div>
         <div id="musicDrums" class="music-drums"></div>
       </div>
       <div class="music-row music-row--xylo">
-        <div class="music-row-label">🎶 Xylophone</div>
+        <div class="music-row-label"><span aria-hidden="true">🎶</span><span class="music-row-word">Xylophone</span></div>
         <div id="musicXylo" class="music-xylo"></div>
       </div>
       <div class="music-row music-row--bells">
-        <div class="music-row-label">🔔 Bells</div>
+        <div class="music-row-label"><span aria-hidden="true">🔔</span><span class="music-row-word">Bells</span></div>
         <div id="musicBells" class="music-bells"></div>
       </div>
-      <button id="musicSong" class="music-song-btn" aria-pressed="false" aria-label="Play song">🎵 Song</button>`;
+      <button id="musicSong" class="music-song-btn" aria-pressed="false" aria-label="Play song"><span class="music-song-icon" aria-hidden="true">🎵</span><span class="music-song-word">Song</span></button>`;
     buildDrums();
     buildXylo();
     buildBells();
