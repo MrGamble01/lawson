@@ -1250,10 +1250,68 @@ button.dh-door.is-pop {
     white-space: normal;
     text-align: center;
   }
+  #popGame .mode-tabs { justify-content: center; }
+  #popGame .mode-tab {
+    flex: 0 0 64px;
+    width: 64px;
+    min-width: 64px;
+    padding: 0;
+  }
+  #popGame .target-banner { top: 164px; }
 }
 @keyframes targetBannerIn {
   from { opacity: 0; transform: translate(-50%, -8px) scale(0.85); }
   to   { opacity: 1; transform: translateX(-50%) scale(1); }
+}
+/* Pop: a house, picture mode buttons, and a giant letter or number. */
+#popGame .home-btn {
+  width: 72px;
+  min-width: 72px;
+  height: 72px;
+  padding: 0;
+  font-size: 40px;
+}
+#popGame .home-btn .nav-word { font-size: 40px; }
+#popGame .mode-tab {
+  width: 64px;
+  height: 64px;
+  min-width: 64px;
+  min-height: 64px;
+  padding: 0;
+  font-size: 32px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+#popGame .mode-word {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+  font-size: 16px;
+}
+#popGame .target-banner {
+  font-size: 0;
+  line-height: 0;
+  min-width: 88px;
+  min-height: 88px;
+  padding: 8px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+#popGame .target-banner::before {
+  content: attr(data-glyph);
+  font-family: Fredoka, var(--font-display);
+  font-size: clamp(52px, 9vw, 76px);
+  font-weight: 700;
+  line-height: 1;
+  color: #3a2418;
 }
 .balloon {
   position: absolute;

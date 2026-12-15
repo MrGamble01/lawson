@@ -528,14 +528,14 @@
 
     <!-- Balloon popping -->
     <section id="popGame" class="screen" data-title="🎈 Pop!">
-      <button class="home-btn" data-home aria-label="Home">🏠</button>
+      <button class="home-btn" data-home aria-label="Home"><span class="nav-word" aria-hidden="true">🏠</span></button>
       <div id="popScore" class="badge">🎈 <span id="popScoreVal">0</span></div>
       <div id="popStreak" class="badge badge--streak">🔥 <span id="popStreakVal">0</span></div>
       <div id="popBest" class="badge badge--best">🏆 <span id="popBestVal">0</span></div>
       <div id="popModes" class="mode-tabs" role="group" aria-label="Game mode">
-        <button class="mode-tab active" data-mode="free" aria-label="Free" aria-pressed="true">🎈 Free</button>
-        <button class="mode-tab" data-mode="letters" aria-label="ABC" aria-pressed="false">🔤 ABC</button>
-        <button class="mode-tab" data-mode="numbers" aria-label="123" aria-pressed="false">🔢 123</button>
+        <button class="mode-tab active" data-mode="free" aria-label="Free" aria-pressed="true"><span class="mode-icon" aria-hidden="true">🎈</span><span class="mode-word">Free</span></button>
+        <button class="mode-tab" data-mode="letters" aria-label="ABC" aria-pressed="false"><span class="mode-icon" aria-hidden="true">🔤</span><span class="mode-word">ABC</span></button>
+        <button class="mode-tab" data-mode="numbers" aria-label="123" aria-pressed="false"><span class="mode-icon" aria-hidden="true">🔢</span><span class="mode-word">123</span></button>
       </div>
       <div id="popPrompt" class="target-banner" hidden></div>
       <div id="popArea" class="pop-area"></div>

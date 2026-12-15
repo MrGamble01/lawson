@@ -130,7 +130,10 @@
       b.classList.toggle("balloon--goal", !!b.dataset.glyph && b.dataset.glyph === target);
     });
     const prompt = document.getElementById("popPrompt");
-    if (prompt) prompt.textContent = `Pop the ${target}!`;
+    if (prompt) {
+      prompt.textContent = `Pop the ${target}!`;
+      prompt.dataset.glyph = target;
+    }
   }
 
   // The goal is a prompt: repeated once if nothing has been said for a
