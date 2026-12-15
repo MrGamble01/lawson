@@ -44,16 +44,28 @@
     const pool = FRIENDS.filter((f) => f.n !== lastName);
     const friend = pool[Math.floor(Math.random() * pool.length)];
     lastName = friend.n;
-    const hiding = Math.floor(Math.random() * PLACES.length);
+    // The first find is two blankets. Three comes after that win.
+    const places = score < 1 ? ["Left", "Right"] : PLACES;
+    const hiding = Math.floor(Math.random() * places.length);
     question = `Where is the ${friend.n}?`;
 
     const prompt = document.getElementById("peekabooPrompt");
-    if (prompt) prompt.textContent = question;
+    if (prompt) {
+      prompt.textContent = "";
+      const who = document.createElement("span");
+      who.className = "peek-who";
+      who.setAttribute("aria-hidden", "true");
+      who.textContent = friend.e;
+      const words = document.createElement("span");
+      words.className = "peek-words";
+      words.textContent = question;
+      prompt.append(who, words);
+    }
 
     const row = document.getElementById("peekabooBlankets");
     if (!row) return;
     row.innerHTML = "";
-    PLACES.forEach((place, i) => {
+    places.forEach((place, i) => {
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "peek-blanket";
