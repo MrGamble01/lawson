@@ -2077,6 +2077,10 @@ button.dh-door.is-pop {
   margin-top: 80px;
   padding: 8px;
 }
+.memory-board--2 { grid-template-columns: repeat(2, 1fr); max-width: 520px; }
+.memory-board--3 { grid-template-columns: repeat(3, 1fr); max-width: 640px; }
+.memory-board--2 .memory-face { font-size: clamp(72px, 14vw, 128px); }
+.memory-board--3 .memory-face { font-size: clamp(52px, 9vw, 96px); }
 .memory-card {
   aspect-ratio: 1 / 1;
   background: transparent;

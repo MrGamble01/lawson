@@ -237,7 +237,8 @@ async function memoryGame(page) {
     if (seen[card.emoji] == null) seen[card.emoji] = card.i;
     else pairs.push([seen[card.emoji], card.i]);
   });
-  assert.equal(pairs.length, 4);
+  assert.equal(pairs.length * 2, cards.length);
+  assert.ok(pairs.length >= 2, "the opening board still has pairs to find");
   for (const [a, b] of pairs) {
     await page.evaluate((index) => document.querySelectorAll("#memoryBoard button")[index].click(), a);
     await page.evaluate((index) => document.querySelectorAll("#memoryBoard button")[index].click(), b);
