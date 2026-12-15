@@ -1,6 +1,6 @@
 // ---------- Hats! ----------
-// A day is announced. Tap the hat that fits.
-// Three big hats, one right answer.
+// A day is shown. Tap the hat that fits.
+// The first two finds are two big hats, then three.
 (function () {
   const L = window.Lawson;
   const NS = "http://www.w3.org/2000/svg";
@@ -86,7 +86,8 @@
     const pool = DAYS.filter((d) => d.name !== lastName);
     const next = pool[Math.floor(Math.random() * pool.length)];
     lastName = next.name;
-    const others = L.shuffled(DAYS.filter((d) => d !== next)).slice(0, 2);
+    const extra = score < 2 ? 1 : 2;
+    const others = L.shuffled(DAYS.filter((d) => d !== next)).slice(0, extra);
     return { target: next, choices: L.shuffled([next, ...others]) };
   }
 
@@ -105,6 +106,8 @@
 
     const choices = document.getElementById("hatsChoices");
     choices.innerHTML = "";
+    if (round.choices.length < 3) choices.classList.add("hats-choices--easy");
+    else choices.classList.remove("hats-choices--easy");
     round.choices.forEach((day) => {
       const btn = document.createElement("button");
       btn.className = "hat-btn";
