@@ -53,8 +53,8 @@
       <path d="M28 14 L 62 14 L 68 32 L 68 130 Q 68 142 56 142 L 34 142 Q 22 142 22 130 L 22 32 Z"
             fill="#fff8e1" stroke="#2a2a2a" stroke-width="2.5" stroke-linejoin="round"/>
       <rect x="26" y="60" width="38" height="42" rx="5" fill="#ffb84d"/>
-      <text x="45" y="88" text-anchor="middle" font-size="16" font-weight="900"
-            font-family="Arial Black, Arial, sans-serif" fill="#5a3000">MIX</text>
+      <ellipse cx="45" cy="74" rx="12" ry="7" fill="#ffe8a3" stroke="#8a5a20" stroke-width="1.5"/>
+      <ellipse cx="45" cy="82" rx="12" ry="7" fill="#f0b429" stroke="#8a5a20" stroke-width="1.5"/>
       <ellipse cx="34" cy="40" rx="6" ry="10" fill="rgba(255,255,255,0.6)"/>
     </svg>`;
 
