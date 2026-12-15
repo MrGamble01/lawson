@@ -104,7 +104,6 @@
         <rect x="10" y="30" width="100" height="74" rx="6" fill="#5a5a5a" stroke="#3a3a3a" stroke-width="2.5"/>
         <ellipse cx="60" cy="32" rx="50" ry="10" fill="${flavor.color}" stroke="#3a3a3a" stroke-width="2"/>
         <ellipse cx="60" cy="28" rx="46" ry="7" fill="${flavor.topShine}" opacity="0.7"/>
-        <text x="60" y="90" text-anchor="middle" font-size="14" font-weight="bold" fill="#fff" font-family="Arial Black, sans-serif">${flavor.name.toUpperCase()}</text>
       </svg>`;
   }
 
@@ -134,7 +133,7 @@
         <div id="icecreamStack" class="icecream-stack" tabindex="-1"></div>
         <div id="icecreamToppings" class="icecream-toppings-overlay"></div>
       </div>
-      <button id="icecreamEat" class="icecream-eat" disabled aria-label="Eat: empty cone">Eat! 🤤</button>
+      <button id="icecreamEat" class="icecream-eat" disabled aria-label="Eat: empty cone"><span class="icecream-eat-word">Eat!</span><span aria-hidden="true">🤤</span></button>
       <div id="icecreamToppingsTray" class="icecream-toppings-tray"></div>`;
     buildTubs();
     buildToppingsTray();
