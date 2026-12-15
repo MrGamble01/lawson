@@ -11132,10 +11132,10 @@ html.dark #dollhouseGame .dh-title,
 .dh-plate {
   position: absolute;
   z-index: 2;
-  left: 68%;
-  top: 52%;
-  width: 16%;
-  height: 14%;
+  left: 62%;
+  top: 36%;
+  width: 30%;
+  height: 24%;
   display: flex;
   flex-direction: column-reverse;
   align-items: center;
@@ -11144,7 +11144,7 @@ html.dark #dollhouseGame .dh-title,
   pointer-events: none;
   background: transparent;
 }
-.dh-plate .dh-emoji { width: 78%; height: 46%; margin-top: -8%; }
+.dh-plate .dh-emoji { width: 72%; height: 36%; margin-top: -4%; }
 .dh-plate .dh-emoji svg { width: 100%; height: 100%; max-height: none; animation: none; }
 .dh-plate.is-party::after {
   content: "✦";
@@ -11375,9 +11375,19 @@ html.dark #dollhouseGame .dh-title,
   }
   #dollhouseGame .dh-bubble { width: 56px; height: 56px; min-width: 56px; min-height: 56px; }
 }
+@media (max-height: 820px) and (min-width: 700px) {
+  .dh-plate {
+    left: 68%;
+    top: 18%;
+    width: 24%;
+    height: 28%;
+  }
+  .dh-plate .dh-emoji { width: 70%; height: 34%; margin-top: -6%; }
+}
 @media (max-width: 520px) {
   .dh-facade { height: 112px; }
-  .dh-plate { left: 64%; top: 54%; width: 28%; height: 14%; }
+  .dh-plate { left: 55%; top: 16%; width: 40%; height: 30%; }
+  .dh-plate .dh-emoji { width: 70%; height: 34%; margin-top: -6%; }
   .dh-room .dh-head { max-width: calc(100% - 24px); }
   .dh-room .dh-room-name { font-size: 16px; }
 }
