@@ -902,15 +902,14 @@
 
     <!-- Story Time -->
     <section id="storyGame" class="screen" data-title="📖 Story">
-      <button class="home-btn" data-home aria-label="Home">🏠</button>
+      <button class="home-btn" data-home aria-label="Home"><span class="nav-word" aria-hidden="true">🏠</span></button>
       <div id="storyCounter" class="story-counter">1 / 4</div>
       <div id="storyStage" class="story-stage"></div>
       <div class="story-bubble">
         <div id="storyText" class="story-text"></div>
         <div class="story-hints">
-          <button id="storyAgain" class="story-hint" type="button" aria-label="Hear the words again">Tap the words to hear them again</button>
-          <span class="story-hint-sep" aria-hidden="true">·</span>
-          <button id="storyNext" class="story-hint" type="button" aria-label="Next page">tap anywhere else to keep going →</button>
+          <button id="storyAgain" class="story-hint" type="button" aria-label="Hear the words again"><span aria-hidden="true">👂</span><span class="story-hint-word">Tap the words to hear them again</span></button>
+          <button id="storyNext" class="story-hint" type="button" aria-label="Next page"><span aria-hidden="true">➡️</span><span class="story-hint-word">tap anywhere else to keep going</span></button>
         </div>
       </div>
     </section>
