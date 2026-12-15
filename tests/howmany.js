@@ -156,6 +156,7 @@ function assertChoiceNames() {
     const digit = Number(btn.textContent);
     assert.ok(NUMBER_WORDS[digit], 'the visible choice should remain a digit from 1 to 5');
     assert.equal(btn.attrs['aria-label'], NUMBER_WORDS[digit], 'choice name should match the spoken number word');
+    assert.equal(btn.attrs['data-pips'], String(digit), 'the choice shows that many dots under the digit');
   }
 }
 
