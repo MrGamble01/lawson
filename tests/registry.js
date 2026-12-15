@@ -28,7 +28,7 @@ assert.ok(appAt > 0, 'index.html loads app.js');
 assert.match(app, /window\.Lawson\s*=\s*\{/);
 assert.match(app, /games:\s*\{\}/);
 
-const bootLibs = ['lib/audio.js', 'lib/storage.js', 'lib/achievements.js', 'lib/tutorial.js', 'lib/playlog.js'];
+const bootLibs = ['lib/audio.js', 'lib/storage.js', 'lib/achievements.js', 'lib/tutorial.js', 'lib/playlog.js', 'lib/play-sync.js'];
 for (const lib of bootLibs) {
   const at = html.indexOf(`<script src="${lib}">`);
   assert.ok(at > 0 && at < appAt, `${lib} loads before app.js`);
