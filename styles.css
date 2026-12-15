@@ -1826,6 +1826,32 @@ button.dh-door.is-pop {
   font-weight: bold;
   text-align: center;
 }
+#countGame .home-btn,
+#howmanyGame .home-btn {
+  width: 72px;
+  min-width: 72px;
+  height: 72px;
+  padding: 0;
+  font-size: 40px;
+}
+#countGame .home-btn .nav-word,
+#howmanyGame .home-btn .nav-word { font-size: 40px; }
+#countGame .badge--best,
+#howmanyGame .badge--best { left: 96px; }
+#countGame .count-prompt,
+#howmanyGame .howmany-prompt {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+  font-size: 16px;
+}
+#countGame .count-stage { margin-top: 96px; }
 .count-stage {
   flex: 1;
   width: 100%;
@@ -6432,6 +6458,7 @@ button.story-hint:active { background: rgba(103, 65, 217, 0.12); }
   color: #1864ab;
   text-shadow: 2px 2px 0 #fff;
 }
+#howmanyGame .howmany-layout { padding-top: 100px; }
 .howmany-choices {
   display: flex;
   gap: clamp(14px, 3vw, 30px);
