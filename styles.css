@@ -1674,6 +1674,26 @@ button.dh-door.is-pop {
   50%  { transform: scale(0.8) rotate(10deg); }
   100% { transform: scale(1) rotate(0); }
 }
+/* Whack: a house, and the trophy sits beside it. Phone holes grow into the side padding. */
+#whackGame .home-btn {
+  width: 72px;
+  min-width: 72px;
+  height: 72px;
+  padding: 0;
+  font-size: 40px;
+}
+#whackGame .home-btn .nav-word { font-size: 40px; }
+#whackGame .badge--best { left: 96px; }
+@media (max-width: 520px) {
+  #whackGame { padding: 8px 4px; }
+  #whackGame .whack-grid {
+    gap: 10px;
+    padding: 4px;
+    margin-top: 78px;
+  }
+  #whackGame .whack-critter { font-size: 64px; }
+  #whackGame .whack-critter--easy { font-size: 76px; }
+}
 
 /* ---------- Doodle ---------- */
 #doodleGame {
