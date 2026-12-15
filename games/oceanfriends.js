@@ -162,6 +162,11 @@
     const drift = el("div", "of-drift");
     for (let i = 0; i < 5; i++) drift.append(el("i"));
     sea.append(drift);
+    met.forEach((id) => {
+      const swimmer = el("div", "of-swimmer of-swimmer--" + id + (id === burstId && !motionOff() ? " is-new" : ""));
+      swimmer.append(face(id));
+      sea.append(swimmer);
+    });
     if (!motionOff() && (burstId || phase === "again")) {
       const burst = el("div", phase === "again" ? "of-burst of-burst--big" : "of-burst");
       const count = phase === "again" ? 8 : 6;
@@ -311,6 +316,13 @@
     const done = met.length >= FRIENDS.length;
     if (done) finishing = true;
     render();
+    if (L.sparkleAt && document.querySelector) {
+      const node = document.querySelector(".of-swimmer.is-new");
+      if (node && node.getBoundingClientRect) {
+        const r = node.getBoundingClientRect();
+        L.sparkleAt(r.left + r.width / 2, r.top + r.height / 2);
+      }
+    }
     burstId = "";
     if (done) arm(() => finishSwim(), { minMs: 900 });
     else if (mode === "find") arm(() => promptFind(), { minMs: 800 });
