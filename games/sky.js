@@ -1,6 +1,6 @@
 // ---------- Sky! ----------
 // Look out the window, then tap the weather that matches.
-// Three big pictures, one right answer.
+// The first two finds are two big pictures, then three.
 (function () {
   const L = window.Lawson;
   const NS = "http://www.w3.org/2000/svg";
@@ -145,7 +145,8 @@
     const pool = SKIES.filter((s) => s.name !== lastName);
     const next = pool[Math.floor(Math.random() * pool.length)];
     lastName = next.name;
-    const others = L.shuffled(SKIES.filter((s) => s !== next)).slice(0, 2);
+    const extra = score < 2 ? 1 : 2;
+    const others = L.shuffled(SKIES.filter((s) => s !== next)).slice(0, extra);
     return { target: next, choices: L.shuffled([next, ...others]) };
   }
 
@@ -168,6 +169,8 @@
 
     const choices = document.getElementById("skyChoices");
     choices.innerHTML = "";
+    if (round.choices.length < 3) choices.classList.add("sky-choices--easy");
+    else choices.classList.remove("sky-choices--easy");
     round.choices.forEach((sky) => {
       const btn = document.createElement("button");
       btn.className = "sky-btn";
