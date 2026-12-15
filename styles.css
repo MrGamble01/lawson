@@ -9860,10 +9860,26 @@ html.dark #dollhouseGame .dh-room-name { color: #fff6ea; }
   flex: 1 1 auto;
   min-height: 160px;
   border-radius: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(16px, 4vw, 40px);
   background:
     radial-gradient(circle at 50% 30%, #fff 0%, #fff6ea 70%);
 }
-.dh-hero .dh-emoji svg { width: min(34vw, 140px); height: auto; }
+.dh-hero .dh-emoji svg { width: min(42vw, 220px); height: auto; }
+.dh-hero[data-open="yes"] .dh-emoji:last-child svg {
+  width: min(50vw, 260px);
+  animation: dhPop 0.45s var(--ease-spring);
+}
+@keyframes dhPop {
+  0% { transform: scale(0.55); }
+  100% { transform: scale(1); }
+}
+.tutorial-overlay[data-tutorial="dollhouse"] {
+  top: 26%;
+  bottom: auto;
+}
 .dh-face { flex: 0 0 auto; text-align: center; display: flex; justify-content: center; }
 .dh-face .dh-emoji svg { width: min(42vw, 180px); height: auto; }
 .dh-ears {
