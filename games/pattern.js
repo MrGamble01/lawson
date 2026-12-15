@@ -70,17 +70,22 @@
     const seqEl = document.getElementById("patternSeq");
     seqEl.innerHTML = "";
     seqEl.classList.toggle("pattern-seq--easy", tmpl.seq.length <= 3);
-    seq.forEach((it) => {
+    seq.forEach((it, i) => {
       const c = document.createElement("span");
-      c.className = "pattern-cell";
+      c.className = "pattern-cell pattern-cell--beat";
       c.textContent = it.e;
+      // They arrive one after another so the repeat is visible, not only spoken.
+      c.style.animationDelay = (i * 0.18) + "s";
       // Sequence names match the spoken words; the emoji stays on the face.
       c.setAttribute("aria-label", it.n);
       seqEl.appendChild(c);
     });
     const q = document.createElement("span");
     q.className = "pattern-cell pattern-cell--q";
-    q.textContent = "?";
+    q.textContent = "";
+    // An empty span may not carry a name. This slot is a picture of the
+    // missing beat, not a control.
+    q.setAttribute("role", "img");
     q.setAttribute("aria-label", "What comes next?");
     seqEl.appendChild(q);
 
