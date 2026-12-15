@@ -83,7 +83,7 @@
         <div id="dinoLather" class="dino-lather"></div>
         <div id="dinoDroplets" class="dino-droplets"></div>
       </div>
-      <div id="dinoPrompt" class="dino-bath-prompt">Wash him with soap!</div>
+      <div id="dinoPrompt" class="dino-bath-prompt" data-icon="🧼">Wash him with soap!</div>
       <div class="dino-bath-rack">
         <button id="dinoSoap" class="dino-bath-tool dino-soap" aria-label="Soap">🧼</button>
         <button id="dinoTowel" class="dino-bath-tool dino-towel" aria-label="Towel">
@@ -108,6 +108,11 @@
       }
     });
     const prompt = $("dinoPrompt");
+    if (prompt) {
+      if (p === "towel") prompt.classList.add("dino-bath-prompt--towel");
+      else prompt.classList.remove("dino-bath-prompt--towel");
+      prompt.dataset.icon = p === "soap" ? "🧼" : p === "shower" ? "🚿" : p === "happy" ? "🦖" : "";
+    }
     if (p === "soap") {
       if (prompt) prompt.textContent = "Wash him with soap!";
       L.say("Wash him with soap!");

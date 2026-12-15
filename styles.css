@@ -5864,6 +5864,40 @@ body[data-dino-phase="towel"] .dino-towel {
     repeating-linear-gradient(0deg, #ff6b9d 0px, #ff6b9d 7px,
       #fff 7px, #fff 14px);
 }
+/* Baby Dino: a house, and the bath step is the tool's picture. */
+#dinoGame .home-btn {
+  width: 72px;
+  min-width: 72px;
+  height: 72px;
+  padding: 0;
+  font-size: 40px;
+}
+#dinoGame .home-btn .nav-word { font-size: 40px; }
+#dinoGame .badge--best { left: 96px; }
+#dinoGame .dino-bath-prompt {
+  font-size: 0;
+  line-height: 0;
+  min-width: 88px;
+  min-height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+#dinoGame .dino-bath-prompt::before {
+  content: attr(data-icon);
+  font-size: clamp(40px, 8vw, 56px);
+  line-height: 1;
+}
+#dinoGame .dino-bath-prompt--towel::before {
+  content: "";
+  width: 44px;
+  height: 34px;
+  border-radius: 6px;
+  border: 2px solid #fff;
+  background:
+    repeating-linear-gradient(0deg, #ff6b9d 0px, #ff6b9d 7px,
+      #fff 7px, #fff 14px);
+}
 .dino-heart {
   position: fixed;
   font-size: clamp(28px, 6vw, 44px);
