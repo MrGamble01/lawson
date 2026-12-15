@@ -1516,6 +1516,46 @@ button.dh-door.is-pop {
   color: #fff;
   animation: songPulse 0.6s ease-in-out infinite;
 }
+#pianoGame .home-btn,
+#listenGame .home-btn,
+#musicGame .home-btn {
+  width: 72px;
+  min-width: 72px;
+  height: 72px;
+  padding: 0;
+  font-size: 40px;
+}
+#pianoGame .home-btn .nav-word,
+#listenGame .home-btn .nav-word,
+#musicGame .home-btn .nav-word { font-size: 40px; }
+#pianoGame .piano-song-btn {
+  width: 72px;
+  height: 72px;
+  min-width: 72px;
+  min-height: 72px;
+  padding: 0;
+  font-size: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+#pianoGame .piano-song-word,
+#listenGame .listen-hint,
+#musicGame .music-song-word,
+#musicGame .music-row-word {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+  font-size: 16px;
+}
+#listenGame .badge--best { left: 96px; }
+#listenGame .listen-layout { padding-top: 100px; }
 @keyframes songPulse {
   0%, 100% { transform: scale(1); }
   50%      { transform: scale(1.06); }
@@ -3726,7 +3766,7 @@ html.reduce-motion .train-cloud--3 { left: 34%; }
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 70px 12px 16px;
+  padding: 96px 12px 16px;
   background: linear-gradient(180deg, #fff3bf 0%, #ffd6e7 50%, #d0bfff 100%);
   gap: 12px;
   overflow: hidden;
@@ -3751,9 +3791,10 @@ html.reduce-motion .train-cloud--3 { left: 34%; }
 }
 .music-row-label {
   font-weight: 800;
-  font-size: clamp(13px, 2.4vw, 18px);
+  font-size: 28px;
   color: #5c0e2c;
   margin-bottom: 6px;
+  line-height: 1;
 }
 .music-drums {
   display: flex;
@@ -3860,6 +3901,19 @@ html.reduce-motion .train-cloud--3 { left: 34%; }
 }
 .music-song-btn:active { transform: translateY(2px); box-shadow: 0 2px 0 rgba(0, 0, 0, 0.2); }
 .music-song-btn.playing { background: #28803a; }
+#musicGame .badge--best { left: 96px; }
+#musicGame .music-song-btn {
+  width: 72px;
+  height: 72px;
+  min-width: 72px;
+  min-height: 72px;
+  padding: 0;
+  margin: 10px auto 0;
+  font-size: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
 
 /* ---------- Ice Cream! ---------- */
 #icecreamGame {
