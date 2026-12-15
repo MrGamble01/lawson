@@ -145,8 +145,14 @@ assert.ok(whale.classList.contains("next"), "the whale starts with the ring");
 assert.equal(friends().filter((node) => node.classList.contains("next")).length, 1);
 const prompt = walk(ids.oceanFriendsDock).find((node) => node.classList.contains("of-prompt-words"));
 assert.equal(prompt.textContent, "Let's swim!");
+const swimmers = () => walk(ids.oceanFriendsScene).filter((node) => node.classList && node.classList.contains("of-swimmer"));
+assert.equal(swimmers().length, 0, "the reef starts empty");
 whale.tap();
 assert.equal(friends().some((node) => node.classList.contains("next")), false, "meeting a friend clears the ring");
+assert.equal(swimmers().length, 1, "the whale swims into the reef");
+assert.ok(swimmers()[0].classList.contains("of-swimmer--whale"), "the swimmer is the whale");
+whale.tap();
+assert.equal(swimmers().length, 1, "saying hello does not add a second whale");
 lawson.games.oceanfriends.stop();
 
 console.log("PASS: ocean friends — home entry, precache, the whale ring, and play-stats stars");
