@@ -289,12 +289,12 @@
       L.beep(520, 0.08, "triangle");
       openHub();
     });
-    button.append(text("span", "dh-word", "Back"));
+    button.append(emoji("🏠"));
     return button;
   }
   function roomHead(room) {
     const head = el("div", "dh-head");
-    head.append(text("p", "dh-room-name", room.mode));
+    head.append(emoji(room.emoji), text("p", "dh-room-name", room.mode));
     return head;
   }
   function choice(label, className, pressed, on) {
@@ -538,7 +538,7 @@
       });
       if (picked.base || picked.frost || picked.top) cake.classList.add("is-wiggle");
       const burst = tap("Sprinkle party", "dh-party", party);
-      burst.append(emoji("🎉"), text("span", "dh-word", "Sprinkle party"));
+      burst.append(emoji("🎉"));
       if (!ready()) burst.hidden = true;
       body.append(row(bases, "base"), row(frosts, "frost"), row(tops, "top"), burst);
       view.append(backdrop("kitchen"), roomHead(room), cake, body, backButton());
@@ -619,7 +619,7 @@
         grid.append(button);
       });
       const whoops = tap("Whoopsies", "dh-whoops", undo);
-      whoops.append(emoji("↩️"), text("span", "dh-word", "Whoopsies"));
+      whoops.append(emoji("↩️"));
       grid.append(whoops);
       body.append(paper, grid);
       view.append(backdrop("craft"), roomHead(room), body, backButton());
@@ -744,13 +744,13 @@
         row.append(button);
       });
       const mixBtn = tap("Mix a fizzy potion", "dh-mix", mix);
-      mixBtn.append(emoji("🫧"), text("span", "dh-word", "Mix a fizzy potion"));
+      mixBtn.append(emoji("🫧"));
       if (colors.length < 2) mixBtn.hidden = true;
       const squeak = tap("Squeak the ducky", "dh-choice dh-squeak", (btn) => {
         cue("bathroom");
         delight(btn, { sparkle: true, line: "Squeak!" });
       });
-      squeak.append(text("span", "dh-word", "Squeak"));
+      squeak.append(emoji("🦆"));
       row.append(squeak);
       const bubbles = el("div", "dh-bubble-field");
       ["Pop a bubble", "Pop another bubble", "Pop a soap bubble"].forEach((label, index) => {
@@ -765,7 +765,7 @@
           const tubNode = document.querySelector("#dollhouseStage .dh-tub");
           if (tubNode) tubNode.classList.add("is-splash");
         });
-        bubble.append(text("span", "dh-word", "Pop"));
+        bubble.append(emoji("🫧"));
         bubbles.append(bubble);
       });
       body.append(tub, bubbles, row, mixBtn);
@@ -910,7 +910,7 @@
       });
       left.append(emoji("⬅️"));
       right.append(emoji("➡️"));
-      horn.append(text("span", "dh-word", "Honk"));
+      horn.append(emoji("📣"));
       steerRow.append(left, horn, right);
       body.append(road, live, steerRow);
       view.append(backdrop("playroom"), roomHead(room), body, backButton());
@@ -998,7 +998,7 @@
         pjRow.append(button);
       });
       const rollBtn = tap("That's how I roll!", "dh-roll", roll);
-      rollBtn.append(emoji("😸"), text("span", "dh-word", "That's how I roll!"));
+      rollBtn.append(emoji("😸"));
       body.append(pillow, stickerRow, pjRow, rollBtn);
       view.append(backdrop("bedroom"), roomHead(room), body, backButton());
       mount(room.id, view);
