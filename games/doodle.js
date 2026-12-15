@@ -40,6 +40,9 @@
   let lastStampAt = 0; // throttle continuous stamping while dragging
   let brush = BRUSHES[0]; // current brush; null hex => rainbow
   let size = SIZES[1];   // current stroke size
+  let praised = false;
+  let cancelPraise = null;
+  function clearPraise() { if (cancelPraise) cancelPraise(); cancelPraise = null; }
 
   // Five snapshots on a phone. A retina iPad frame is several megabytes,
   // so those canvases keep two.
@@ -287,7 +290,7 @@
     });
   }
 
-  function onUp() {
+  function onUp(e) {
     if (moveFrame) {
       cancelAnimationFrame(moveFrame);
       moveFrame = 0;
@@ -296,6 +299,20 @@
     if (!drawing) return;
     drawing = false;
     last = null;
+    praiseFirstMark(e);
+  }
+
+  // The first mark of a visit gets a chime now and a cheer once the
+  // welcome line has been heard. Later strokes stay quiet so a scribble
+  // does not talk over itself.
+  function praiseFirstMark(e) {
+    if (praised) return;
+    praised = true;
+    L.happySound();
+    if (e && L.sparkleAt && e.clientX != null) L.sparkleAt(e.clientX, e.clientY);
+    const cheer = () => L.say("Nice drawing!");
+    if (L.afterSpeech) cancelPraise = L.afterSpeech(cheer, { beatMs: 150, minMs: 400, maxMs: 3000 });
+    else cheer();
   }
 
   function clear() {
@@ -405,6 +422,8 @@
     };
 
     mode = "paint";
+    praised = false;
+    clearPraise();
     brush = BRUSHES[0];
     size = SIZES[1];
     markChoice(stampBtn, false);
@@ -424,6 +443,7 @@
   function stop() {
     if (unlisten) unlisten();
     unlisten = null;
+    clearPraise();
     clearTimeout(stampTimeout);
     stampTimeout = null;
     undoStack = [];
