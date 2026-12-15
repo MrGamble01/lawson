@@ -95,7 +95,7 @@
       </div>
       <div class="cook-plate-area">
         <div class="cook-stack" id="cookStack"></div>
-        <div class="cook-plate">${PLATE_SVG}</div>
+        <div class="cook-plate" id="cookPlate">${PLATE_SVG}</div>
       </div>`;
     L.onTap($("cookBatter"), pour);
     L.onTap($("cookSpatula"), flip);
@@ -245,7 +245,13 @@
         L.say(`Yum! ${stack} pancakes! ${L.cheer()}`);
         L.confettiRain && L.confettiRain(18);
       } else {
+        L.happySound();
         L.say(`${stack} pancake${stack > 1 ? "s" : ""}!`);
+        const plate = $("cookPlate");
+        if (plate && plate.getBoundingClientRect && L.sparkleAt) {
+          const r = plate.getBoundingClientRect();
+          L.sparkleAt(r.left + r.width / 2, r.top + r.height * 0.45);
+        }
       }
       setState(STATES.IDLE);
     });

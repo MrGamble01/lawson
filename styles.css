@@ -6509,16 +6509,33 @@ body[data-dino-phase="towel"] .dino-towel {
   bottom: 0;
   left: 50%;
   width: clamp(96px, 22vw, 144px);
-  height: 18px;
+  height: 28px;
   margin-left: 0;
   border-radius: 50%;
   background: radial-gradient(ellipse at 40% 30%, #f5cd80 0%, #c8893a 70%, #8a5a20 100%);
   box-shadow: 0 2px 0 rgba(0, 0, 0, 0.18);
   animation: cookStackDrop 0.55s cubic-bezier(.34, 1.56, .64, 1) backwards;
 }
+.cook-stack-pancake::after {
+  content: "";
+  position: absolute;
+  left: 38%;
+  top: 5px;
+  width: 24%;
+  height: 10px;
+  border-radius: 50%;
+  background: #fff3bf;
+  box-shadow: inset 0 -1px 0 rgba(180, 120, 20, 0.35);
+}
 @keyframes cookStackDrop {
   from { opacity: 0; transform: translateX(calc(-50%)) translateY(-90px) scale(1.15); }
   to   { opacity: 1; }
+}
+@media (min-height: 800px) {
+  .tutorial-overlay[data-tutorial="cook"] {
+    top: 52%;
+    bottom: auto;
+  }
 }
 
 /* ---------- Story Time ---------- */
