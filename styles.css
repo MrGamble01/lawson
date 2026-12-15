@@ -3914,6 +3914,10 @@ html.reduce-motion .train-cloud--3 { left: 34%; }
   align-items: center;
   justify-content: center;
 }
+@media (max-height: 700px) {
+  #musicGame { padding-top: 84px; padding-bottom: 8px; }
+  #musicGame .music-song-btn { margin-top: 4px; }
+}
 
 /* ---------- Ice Cream! ---------- */
 #icecreamGame {
