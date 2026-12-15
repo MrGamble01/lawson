@@ -3100,6 +3100,11 @@ button.dh-door.is-pop {
   align-items: center;
   flex-wrap: wrap;
 }
+.listen-choices--easy .listen-choice {
+  width: clamp(150px, 32vw, 240px);
+  height: clamp(150px, 32vw, 240px);
+  font-size: clamp(88px, 16vw, 160px);
+}
 .listen-choice {
   font-size: clamp(70px, 14vw, 150px);
   background: #fff;
