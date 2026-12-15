@@ -56,11 +56,15 @@ module.exports = [
     languageOptions: { globals: { LawsonPlay: "readonly" } },
   },
   {
+    files: ["lib/playlog.js"],
+    languageOptions: { globals: { LawsonPlaySync: "readonly" } },
+  },
+  {
     files: ["lib/tts-voices.js"],
     languageOptions: { globals: { module: "writable" } },
   },
   {
-    files: ["api/**/*.js", "scripts/**/*.js"],
+    files: ["api/**/*.js", "scripts/**/*.js", "server/**/*.js"],
     languageOptions: { ecmaVersion: 2022, sourceType: "commonjs", globals: { ...node, ...browser } },
     rules,
   },

@@ -192,6 +192,14 @@ The **More** drawer holds themed hub cards, each opening a small menu:
   again opens a recent or favorite game. Clear play stats asks for a
   second tap and leaves scores and stickers alone.
 
+## Cross-device totals
+
+Settings play stats stay on this device. Each game visit is also stored
+without the child's name: the game, when it started, active time (a
+locked screen does not count), and a device class. Read them at
+[/stats](/stats) or `GET /api/stats?site=lawson`. That page is not
+linked from the games. Visits are sorted by total time, then by plays.
+
 ## Accessibility
 
 - **Back means back**: every hop into a hub or game is a history entry,

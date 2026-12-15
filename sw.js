@@ -44,6 +44,7 @@ const ASSETS = [
   "./lib/achievements.js",
   "./lib/tutorial.js",
   "./lib/playlog.js",
+  "./lib/play-sync.js",
   "./lib/pokemon.js",
   "./games/pop.js",
   "./games/piano.js",

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex" />
+  <title>Play totals</title>
+  <style>
+    :root { color-scheme: light; }
+    body {
+      margin: 0;
+      font: 18px/1.4 Georgia, "Iowan Old Style", serif;
+      color: #2b2118;
+      background: #f6f0e6;
+    }
+    main { max-width: 720px; margin: 0 auto; padding: 28px 18px 48px; }
+    h1 { font-size: 32px; margin: 0 0 8px; }
+    p { margin: 0 0 16px; }
+    table { width: 100%; border-collapse: collapse; background: #fffaf3; }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid #e4d5c3; }
+    th { font-size: 14px; letter-spacing: 0.04em; text-transform: uppercase; }
+    td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+    .muted { color: #6d5848; font-size: 16px; }
+    .err { color: #9b2c2c; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Play totals</h1>
+    <p class="muted" id="note">Active time only. A locked screen is not counted. This page is not linked from the games.</p>
+    <p id="status">Loading…</p>
+    <table hidden id="table">
+      <thead>
+        <tr>
+          <th scope="col">Game</th>
+          <th class="num" scope="col">Plays</th>
+          <th class="num" scope="col">Total</th>
+          <th class="num" scope="col">Median</th>
+        </tr>
+      </thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </main>
+  <script>
+    (function () {
+      const params = new URLSearchParams(location.search);
+      const site = params.get("site") === "eureka" ? "eureka" : "lawson";
+      const status = document.getElementById("status");
+      const table = document.getElementById("table");
+      const rows = document.getElementById("rows");
+
+      function formatMs(ms) {
+        const total = Math.max(0, Math.round(Number(ms) / 1000));
+        const h = Math.floor(total / 3600);
+        const m = Math.floor((total % 3600) / 60);
+        const s = total % 60;
+        if (h) return h + "h " + m + "m";
+        if (m) return m + "m " + s + "s";
+        return s + "s";
+      }
+
+      fetch("/api/stats?site=" + site)
+        .then((res) => res.json().then((body) => ({ ok: res.ok, body })))
+        .then((result) => {
+          if (!result.ok) throw new Error((result.body && result.body.error) || "unavailable");
+          const games = (result.body && result.body.games) || [];
+          status.textContent = games.length
+            ? site + " · " + games.length + (games.length === 1 ? " game" : " games")
+            : "No visits yet for " + site + ".";
+          if (!games.length) return;
+          games.forEach((game) => {
+            const tr = document.createElement("tr");
+            const name = document.createElement("td");
+            name.textContent = game.id;
+            const plays = document.createElement("td");
+            plays.className = "num";
+            plays.textContent = String(game.plays);
+            const total = document.createElement("td");
+            total.className = "num";
+            total.textContent = formatMs(game.totalMs);
+            const mid = document.createElement("td");
+            mid.className = "num";
+            mid.textContent = formatMs(game.medianMs);
+            tr.append(name, plays, total, mid);
+            rows.appendChild(tr);
+          });
+          table.hidden = false;
+          if (result.body.truncated) {
+            const extra = document.createElement("p");
+            extra.className = "muted";
+            extra.textContent = "Older visits past the read limit are not in these totals.";
+            table.after(extra);
+          }
+        })
+        .catch((err) => {
+          status.className = "err";
+          status.textContent = "Could not load totals (" + (err && err.message ? err.message : "error") + ").";
+        });
+    })();
+  </script>
+</body>
+</html>
