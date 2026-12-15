@@ -151,11 +151,11 @@
       <div id="sceneBg" class="scene-bg"></div>
       <div id="scenePlaced" class="scene-placed"></div>
       <button id="sceneSwitch" class="scene-switch" aria-label="Next scene">
-        <span class="scene-switch-icon">🔄</span>
+        <span class="scene-switch-icon" aria-hidden="true">🔄</span>
         <span class="scene-switch-label">Scene</span>
       </button>
       <button id="sceneClear" class="scene-clear" aria-label="Clear scene">
-        <span class="scene-clear-icon">🧽</span>
+        <span class="scene-clear-icon" aria-hidden="true">🧽</span>
         <span class="scene-clear-label">Clear</span>
       </button>
       <div id="sceneTray" class="scene-tray"></div>`;
