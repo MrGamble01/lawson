@@ -10533,12 +10533,12 @@ html.dark #dollhouseGame .dh-title,
 .at-top .at-modes { pointer-events: auto; }
 #animalTrainGame .home-btn {
   position: static;
-  width: auto;
-  min-width: 88px;
-  height: 56px;
-  min-height: 56px;
-  padding: 0 16px;
-  border-radius: 999px;
+  width: 64px;
+  min-width: 64px;
+  height: 64px;
+  min-height: 64px;
+  padding: 0;
+  border-radius: 18px;
   border: 3px solid #5c3a28;
   border-bottom-width: 6px;
   background: linear-gradient(180deg, #fffdf8, #ffe4b5);
@@ -10549,6 +10549,7 @@ html.dark #dollhouseGame .dh-title,
   line-height: 1;
   box-shadow: inset 0 2px 0 #fff, 0 4px 0 rgba(90, 45, 20, 0.18);
 }
+#animalTrainGame .home-btn svg { width: 42px; height: 42px; display: block; }
 #animalTrainGame .home-btn:active {
   transform: translateY(3px);
   border-bottom-width: 3px;
@@ -10801,8 +10802,8 @@ html.dark #dollhouseGame .dh-title,
   box-shadow: inset 0 2px 0 #fff, 0 4px 0 rgba(90, 45, 20, 0.16);
   touch-action: manipulation;
 }
-.at-whistle-icon { width: 42px; height: 42px; display: flex; }
-.at-whistle-icon svg { width: 42px; height: 42px; display: block; }
+.at-whistle-icon { width: 72px; height: 64px; display: flex; }
+.at-whistle-icon svg { width: 72px; height: 64px; display: block; }
 .at-whistle-word { line-height: 1; }
 .at-whistle.is-ready { background: linear-gradient(180deg, #fff3bf, #ff922b); }
 .at-whistle.is-tooting { transform: translateY(2px); }
