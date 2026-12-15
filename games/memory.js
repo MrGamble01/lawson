@@ -1,15 +1,15 @@
 // ---------- Memory Match (Concentration) ----------
-// Flip cards to find pairs. 12 cards in a 4×3 grid = 6 pairs per round.
-// Each round uses a themed set (animals, fruits, vehicles, etc.) and the
-// theme rotates each round so it doesn't get stale. High score = number
-// of boards cleared in the current session.
+// Flip cards to find pairs. The first board is two pairs; later boards
+// grow to three, then four. Each round uses a themed set (animals,
+// fruits, vehicles, etc.) and the theme rotates so it doesn't get stale.
+// High score = number of boards cleared in the current session.
 (function () {
   const L = window.Lawson;
 
-  // Four items per set = four pairs = eight cards. Twelve cards
-  // (six pairs) overtaxed working memory at 3; eight is the sweet
-  // spot — challenging enough to feel like a win, doable enough to
-  // not frustrate.
+// A set holds four pictures. The first board uses two of them (four
+// big cards) so the first match is a quick win. The next board uses
+// three, then the full four. Twelve cards overtaxed working memory
+// at 3; eight is the ceiling, not the opening.
   const SETS = [
     [
       { e: "🐶", n: "dog" }, { e: "🐱", n: "cat" }, { e: "🐮", n: "cow" },
@@ -170,7 +170,11 @@
     firstPick = null;
     lock = false;
     setIndex = (setIndex + 1) % SETS.length;
-    const cards = L.shuffled([...SETS[setIndex], ...SETS[setIndex]]);
+    const pairs = rounds < 1 ? 2 : rounds < 2 ? 3 : 4;
+    const items = SETS[setIndex].slice(0, pairs);
+    ["memory-board--2", "memory-board--3", "memory-board--4"].forEach((name) => board.classList.remove(name));
+    board.classList.add("memory-board--" + pairs);
+    const cards = L.shuffled([...items, ...items]);
     cards.forEach((it, i) => board.appendChild(makeCard(it, i)));
     // A short look at the pictures, then they turn over. `peek` is not
     // `flipped`, so a tap during the look still starts the round.

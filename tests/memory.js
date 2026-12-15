@@ -122,7 +122,7 @@ async function begin() {
   const look = lastLine();
   assert.match(look.text, /Look at the pictures/);
   assert.ok(!look.prompt, 'the look is a one-time line, not the repeating prompt');
-  assert.equal(board.children.length, 8, 'eight cards on the board');
+  assert.equal(board.children.length, 4, 'the first board is two pairs, four big cards');
   assert.ok(board.children.every((c) => c.classList.contains('peek') && !c.classList.contains('flipped')),
     'the look shows the pictures without marking them flipped');
   assert.ok(board.children.every((c) => c.ariaLabel === c.dataset.name), 'a shown picture says its name');
@@ -150,7 +150,7 @@ async function begin() {
   assert.equal(board.children[1].ariaLabel, 'Hidden card');
   await finishLine(lastLine());
 
-  const pairs = [[0, 4], [1, 5], [2, 6]];
+  const pairs = [[0, 2]];
   for (const [a, b] of pairs) {
     tap(a);
     assert.equal(board.children[a].ariaLabel, `${board.children[a].dataset.name}, flipped`, 'a waiting card says it is flipped');
@@ -163,10 +163,10 @@ async function begin() {
   }
 
   // Last pair: hold the name the way a late-starting iPad voice would.
+  tap(1);
   tap(3);
-  tap(7);
   const name = lastLine();
-  assert.equal(name.text, 'bee');
+  assert.equal(name.text, 'cat');
   assert.equal(name.done, false, 'last card name still in flight');
 
   // Old timers would have spoken the cheer at 320 + 350 = 670 ms,
@@ -195,7 +195,7 @@ async function begin() {
     await runUntil(clock.now + 320);
     await finishLine(lastLine());
   }
-  tap(3); tap(7);
+  tap(1); tap(3);
   const held = lastLine();
   await runUntil(clock.now + 400);
   memory.stop();
