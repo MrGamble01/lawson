@@ -1,6 +1,6 @@
 // ---------- Mail! ----------
 // A colored letter. Tap the mailbox that matches.
-// Three big mailboxes, one right answer.
+// The first two finds are two big mailboxes, then three.
 (function () {
   const L = window.Lawson;
   const NS = "http://www.w3.org/2000/svg";
@@ -80,7 +80,8 @@
     const pool = COLORS.filter((c) => c.name !== lastName);
     const next = pool[Math.floor(Math.random() * pool.length)];
     lastName = next.name;
-    const others = L.shuffled(COLORS.filter((c) => c !== next)).slice(0, 2);
+    const extra = score < 2 ? 1 : 2;
+    const others = L.shuffled(COLORS.filter((c) => c !== next)).slice(0, extra);
     return { target: next, choices: L.shuffled([next, ...others]) };
   }
 
@@ -102,6 +103,8 @@
 
     const choices = document.getElementById("mailChoices");
     choices.innerHTML = "";
+    if (round.choices.length < 3) choices.classList.add("mail-choices--easy");
+    else choices.classList.remove("mail-choices--easy");
     round.choices.forEach((color) => {
       const btn = document.createElement("button");
       btn.className = "mail-btn";
