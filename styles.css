@@ -1134,6 +1134,27 @@ button.dh-door.is-pop {
   letter-spacing: 1px;
   opacity: 0.95;
 }
+#activity .home-btn {
+  width: 72px;
+  min-width: 72px;
+  height: 72px;
+  padding: 0;
+  font-size: 40px;
+}
+#activity .home-btn .nav-word { font-size: 40px; }
+#activity .stage { padding-top: 96px; }
+#activity .big-caption {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+  font-size: 16px;
+}
 @keyframes pop {
   0%   { transform: scale(0.4); opacity: 0; }
   40%  { transform: scale(1.15); opacity: 1; }
