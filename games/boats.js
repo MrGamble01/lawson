@@ -1,6 +1,6 @@
 // ---------- Boats! ----------
 // A stretch of water is shown. Tap the boat that belongs there.
-// Three big boats, one right answer.
+// The first two finds are two big boats, then three.
 (function () {
   const L = window.Lawson;
 
@@ -36,7 +36,8 @@
     const pool = WATERS.filter((w) => w.name !== lastName);
     const next = pool[Math.floor(Math.random() * pool.length)];
     lastName = next.name;
-    const others = L.shuffled(WATERS.filter((w) => w !== next)).slice(0, 2);
+    const extra = score < 2 ? 1 : 2;
+    const others = L.shuffled(WATERS.filter((w) => w !== next)).slice(0, extra);
     return { target: next, choices: L.shuffled([next, ...others]) };
   }
 
@@ -55,6 +56,8 @@
 
     const choices = document.getElementById("boatsChoices");
     choices.innerHTML = "";
+    if (round.choices.length < 3) choices.classList.add("boats-choices--easy");
+    else choices.classList.remove("boats-choices--easy");
     round.choices.forEach((waterChoice) => {
       const btn = document.createElement("button");
       btn.className = "boat-btn";
