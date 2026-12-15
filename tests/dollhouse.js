@@ -135,6 +135,7 @@ const box = mailbox();
 assert.ok(box.classList.contains("next"), "the mailbox starts with the ring");
 box.tap();
 assert.equal(box.classList.contains("next"), false, "opening the mailbox clears the ring");
+assert.equal(box.dataset.open, "yes", "opening the mailbox lets the cat out");
 lawson.games.dollhouse.stop();
 
 console.log("PASS: dollhouse — home entry, the mailbox ring, sticker, and play-stats room modes");
