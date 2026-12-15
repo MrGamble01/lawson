@@ -83,6 +83,9 @@
     const q = document.createElement("span");
     q.className = "pattern-cell pattern-cell--q";
     q.textContent = "";
+    // An empty span may not carry a name. This slot is a picture of the
+    // missing beat, not a control.
+    q.setAttribute("role", "img");
     q.setAttribute("aria-label", "What comes next?");
     seqEl.appendChild(q);
 
