@@ -266,7 +266,8 @@
     icon.append(whistleArt());
     whistle.append(icon);
     const filled = seats.filter(Boolean).length;
-    const ready = mode === "color" && (seats[goal.car] || filled >= goal.count);
+    const goalMet = seats[goal.car] || filled >= goal.count;
+    const ready = mode === "color" ? goalMet : filled > 0;
     if (ready && phase === "load") whistle.classList.add("is-ready");
     if (phase === "ride") whistle.classList.add("is-tooting");
     whistle.hidden = phase === "again";

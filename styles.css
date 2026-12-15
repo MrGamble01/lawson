@@ -11710,7 +11710,18 @@ html.dark #dollhouseGame .dh-title,
 .at-whistle-icon { width: 72px; height: 64px; display: flex; }
 .at-whistle-icon svg { width: 72px; height: 64px; display: block; }
 .at-whistle-word { line-height: 1; }
-.at-whistle.is-ready { background: linear-gradient(180deg, #fff3bf, #ff922b); }
+.at-whistle.is-ready {
+  background: linear-gradient(180deg, #fff3bf, #ff922b);
+  animation: atWhistle 1.1s ease-in-out infinite;
+}
+@keyframes atWhistle {
+  0%, 100% { box-shadow: inset 0 2px 0 #fff, 0 4px 0 rgba(90, 45, 20, 0.16); }
+  50% { box-shadow: inset 0 2px 0 #fff, 0 4px 0 rgba(90, 45, 20, 0.16), 0 0 0 10px rgba(255, 212, 59, 0.95); }
+}
+.tutorial-overlay[data-tutorial="animaltrain"] {
+  top: 18%;
+  bottom: auto;
+}
 .at-whistle.is-tooting { transform: translateY(2px); }
 .at-whistle:active,
 .at-again:active { transform: translateY(3px); border-bottom-width: 3px; }
