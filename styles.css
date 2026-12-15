@@ -11840,6 +11840,12 @@ html.dark #dollhouseGame .dh-title,
   top: 22%;
   bottom: auto;
 }
+/* Balloons rise in from the bottom, so the first-visit hint lives under
+   the mode tabs instead of sitting on the balloons the kid is tapping. */
+.tutorial-overlay[data-tutorial="pop"] {
+  top: 248px;
+  bottom: auto;
+}
 .of-drift i,
 .of-burst i {
   position: absolute;
