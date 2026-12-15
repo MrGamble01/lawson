@@ -1,6 +1,7 @@
 // ---------- Blocks! ----------
 // A big shape on the table. Tap the block that matches.
-// Three big choices, one right answer. The Shapes flashcards stay separate.
+// The first two finds are two big choices, then three. The Shapes
+// flashcards stay separate.
 (function () {
   const L = window.Lawson;
   const NS = "http://www.w3.org/2000/svg";
@@ -78,7 +79,8 @@
     const pool = BLOCKS.filter((b) => b.name !== lastName);
     const next = pool[Math.floor(Math.random() * pool.length)];
     lastName = next.name;
-    const others = L.shuffled(BLOCKS.filter((b) => b !== next)).slice(0, 2);
+    const extra = score < 2 ? 1 : 2;
+    const others = L.shuffled(BLOCKS.filter((b) => b !== next)).slice(0, extra);
     return { target: next, choices: L.shuffled([next, ...others]) };
   }
 
@@ -100,6 +102,8 @@
 
     const choices = document.getElementById("blocksChoices");
     choices.innerHTML = "";
+    if (round.choices.length < 3) choices.classList.add("blocks-choices--easy");
+    else choices.classList.remove("blocks-choices--easy");
     round.choices.forEach((block) => {
       const btn = document.createElement("button");
       btn.className = "block-btn";
