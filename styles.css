@@ -5627,7 +5627,9 @@ html.reduce-motion .garden-cloud--3 { left: 46%; }
 .garden-pots {
   position: absolute;
   left: 50%;
-  bottom: 4%;
+  /* The watering can sits on the ground at the left. Leave it a lane
+     so it does not cover the pot a kid is about to tap. */
+  bottom: calc(clamp(14px, 4vw, 28px) + clamp(58px, 14vw, 88px) + 16px);
   transform: translateX(-50%);
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -5659,7 +5661,7 @@ html.reduce-motion .garden-cloud--3 { left: 46%; }
    as the pot and park the grid on the ground. */
 @media (max-height: 520px) {
   .garden-pots {
-    width: min(70vw, 420px);
+    width: min(58vw, 380px);
     bottom: 2%;
     gap: 6px;
   }
