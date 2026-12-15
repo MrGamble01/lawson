@@ -151,6 +151,11 @@
     const labelDots = () => dotEls.forEach((el, idx) => {
       const n = idx + 1;
       el.setAttribute("aria-label", n < nextDot ? `Dot ${n}, connected` : n === nextDot ? `Dot ${n}, next` : `Dot ${n}`);
+      // The next dot stays lit, so the kid can see where to tap
+      // without reading the number. add/remove, not toggle: the score
+      // harness's classList has no toggle.
+      if (n === nextDot) el.classList.add("is-next");
+      else el.classList.remove("is-next");
     });
     p.dots.forEach((d, i) => {
       const num = i + 1;

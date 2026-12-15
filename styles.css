@@ -3015,6 +3015,17 @@ button.dh-door.is-pop {
   touch-action: manipulation;
 }
 .dots-svg .dot { cursor: pointer; transition: transform 0.12s ease; }
+.dots-svg .dot.is-next circle {
+  fill: #fff3bf;
+  stroke-width: 7;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .dots-svg .dot.is-next circle { animation: dotNext 1.1s ease-in-out infinite; }
+}
+@keyframes dotNext {
+  0%, 100% { stroke-width: 5; }
+  50%      { stroke-width: 11; }
+}
 .dots-svg .dot.hint circle {
   animation: dotHint 0.7s ease;
 }
