@@ -827,7 +827,7 @@ const ACTIVITIES = {
     background: (c) => c.hex,
     label: () => "",
     speak: (c) => c.name,
-    display: (c) => ({ text: c.name, color: c.hex, caption: "" }),
+    display: (c) => ({ text: "", color: c.hex, caption: "" }),
   },
   shapes: {
     items: SHAPES,
