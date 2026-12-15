@@ -4138,6 +4138,12 @@ html.reduce-motion .train-cloud--3 { left: 34%; }
 }
 .music-song-btn:active { transform: translateY(2px); box-shadow: 0 2px 0 rgba(0, 0, 0, 0.2); }
 .music-song-btn.playing { background: #28803a; }
+.music-song-btn.is-done { animation: musicDone 0.6s var(--ease-spring); }
+@keyframes musicDone {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.18); }
+  100% { transform: scale(1); }
+}
 #musicGame .badge--best { left: 96px; }
 #musicGame .music-song-btn {
   width: 72px;

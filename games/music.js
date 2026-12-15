@@ -53,6 +53,7 @@
   // ====================================================================
   let songIdx = 0;
   let songTimers = [];
+  let doneTimer = null;
   let cancelStart = null;
   function clearStart() { if (cancelStart) cancelStart(); cancelStart = null; }
   let beatTotal = 0;
@@ -227,7 +228,21 @@
       }, t));
       t += beat * 1000;
     });
-    songTimers.push(setTimeout(stopSong, t + 200));
+    songTimers.push(setTimeout(() => finishSong(song), t + 200));
+  }
+
+  function finishSong(song) {
+    stopSong();
+    const btn = $("musicSong");
+    if (btn) {
+      btn.classList.add("is-done");
+      doneTimer = setTimeout(() => {
+        doneTimer = null;
+        btn.classList.remove("is-done");
+      }, 900);
+    }
+    L.happySound();
+    L.say(`${song.name}! ${L.cheer()}`);
   }
 
   function playSong() {
@@ -250,8 +265,14 @@
     clearStart();
     songTimers.forEach(clearTimeout);
     songTimers = [];
+    if (doneTimer) { clearTimeout(doneTimer); doneTimer = null; }
     const btn = $("musicSong");
-    if (btn) { btn.classList.remove("playing"); btn.setAttribute("aria-pressed", "false"); btn.setAttribute("aria-label", "Play song"); }
+    if (btn) {
+      btn.classList.remove("playing");
+      btn.classList.remove("is-done");
+      btn.setAttribute("aria-pressed", "false");
+      btn.setAttribute("aria-label", "Play song");
+    }
     if (L.noteMode) L.noteMode("Free play");
   }
 
