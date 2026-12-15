@@ -1950,6 +1950,15 @@ button.dh-door.is-pop {
   height: clamp(140px, 28vw, 240px);
   font-size: clamp(88px, 16vw, 160px);
 }
+/* Pictures still waiting for a tap keep a soft ring, so a row of
+   apples shows which ones are left. Counted ones swap to the tap bounce. */
+.count-item:not(.counted) {
+  animation: countPop 0.35s ease-out backwards, countGlow 1.3s ease-in-out 0.45s infinite;
+}
+@keyframes countGlow {
+  0%, 100% { box-shadow: 0 6px 0 rgba(0,0,0,0.12); }
+  50%      { box-shadow: 0 6px 0 rgba(0,0,0,0.12), 0 0 0 14px rgba(255, 212, 59, 0.95); }
+}
 .count-item:active { transform: scale(0.92); }
 .count-item.counted {
   background: #b2f2bb;
