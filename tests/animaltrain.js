@@ -141,8 +141,11 @@ assert.equal(said[0], "Tap the bear!");
 const bear = animals().find((node) => node.dataset.animal === "bear");
 assert.ok(bear.classList.contains("next"), "the bear starts with the ring");
 assert.equal(animals().filter((node) => node.classList.contains("next")).length, 1);
+const whistle = () => walk(ids.animalTrainDock).find((node) => node.classList && node.classList.contains("at-whistle"));
+assert.equal(whistle().classList.contains("is-ready"), false, "the whistle waits until a friend is aboard");
 bear.tap();
 assert.equal(animals().some((node) => node.classList.contains("next")), false, "boarding clears the ring");
+assert.ok(whistle().classList.contains("is-ready"), "the whistle lights after the first friend");
 lawson.games.animaltrain.stop();
 
 console.log("PASS: animal train — home entry, precache, the bear ring, and play-stats rides");
