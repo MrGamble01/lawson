@@ -98,6 +98,10 @@
       const btn = document.createElement("button");
       btn.className = "howmany-choice";
       btn.textContent = c;
+      // Dots under the digit, so a kid who cannot read the number can
+      // match the pictures they just counted. The digit stays the only
+      // text, which the tests and the screen reader name both use.
+      btn.setAttribute("data-pips", String(c));
       // Name matches the spoken number word; the digit stays on the face.
       btn.setAttribute("aria-label", NUMBER_WORDS[c] || String(c));
       L.onTap(btn, (e) => {
