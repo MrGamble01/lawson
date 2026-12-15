@@ -157,6 +157,61 @@ function median(values) {
   return Math.round((sorted[mid - 1] + sorted[mid]) / 2);
 }
 
+function freshCount() {
+  return { plays: 0, totalMs: 0 };
+}
+
+// Headline split: laptops count as desktop. Phones and tablets count as mobile.
+// Unknown stays in its own bucket so it is not filed as either.
+function freshSplit() {
+  return {
+    devices: {
+      desktop: freshCount(),
+      mobile: freshCount(),
+      unknown: freshCount(),
+    },
+    deviceClasses: {
+      phone: freshCount(),
+      tablet: freshCount(),
+      laptop: freshCount(),
+      desktop: freshCount(),
+      unknown: freshCount(),
+    },
+  };
+}
+
+function headlineKey(deviceClass) {
+  if (deviceClass === "laptop" || deviceClass === "desktop") return "desktop";
+  if (deviceClass === "phone" || deviceClass === "tablet") return "mobile";
+  return "unknown";
+}
+
+function addPlay(split, deviceClass, durationMs) {
+  const headline = split.devices[headlineKey(deviceClass)];
+  headline.plays += 1;
+  headline.totalMs += durationMs;
+  const raw = split.deviceClasses[deviceClass] || split.deviceClasses.unknown;
+  raw.plays += 1;
+  raw.totalMs += durationMs;
+}
+
+function addSplit(into, from) {
+  Object.keys(into.devices).forEach((key) => {
+    into.devices[key].plays += from.devices[key].plays;
+    into.devices[key].totalMs += from.devices[key].totalMs;
+  });
+  DEVICE_CLASSES.forEach((key) => {
+    into.deviceClasses[key].plays += from.deviceClasses[key].plays;
+    into.deviceClasses[key].totalMs += from.deviceClasses[key].totalMs;
+  });
+}
+
+function siteSplitFromGames(games) {
+  const split = freshSplit();
+  games.forEach((game) => addSplit(split, game));
+  return split;
+}
+
 // One visit can be written more than once as it grows. Keep the longest
 // active time so a retry does not count as a second play.
 function totalsFromPaths(site, pathnames) {
@@ -171,18 +226,21 @@ function totalsFromPaths(site, pathnames) {
   byEvent.forEach((row) => {
     let game = byGame.get(row.gameId);
     if (!game) {
-      game = { id: row.gameId, plays: 0, totalMs: 0, samples: [] };
+      game = { id: row.gameId, plays: 0, totalMs: 0, samples: [], split: freshSplit() };
       byGame.set(row.gameId, game);
     }
     game.plays += 1;
     game.totalMs += row.durationMs;
     game.samples.push(row.durationMs);
+    addPlay(game.split, row.deviceClass, row.durationMs);
   });
   const games = Array.from(byGame.values()).map((game) => ({
     id: game.id,
     plays: game.plays,
     totalMs: game.totalMs,
     medianMs: median(game.samples),
+    devices: game.split.devices,
+    deviceClasses: game.split.deviceClasses,
   }));
   games.sort((a, b) => b.totalMs - a.totalMs || b.plays - a.plays || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
   return games;
@@ -306,7 +364,8 @@ async function readTotals(site, io) {
   const blobs = listed.blobs || listed;
   const truncated = !!(listed && listed.truncated);
   const games = totalsFromPaths(site, (Array.isArray(blobs) ? blobs : []).map((blob) => blob.pathname || blob));
-  return { site, truncated, games };
+  const split = siteSplitFromGames(games);
+  return { site, truncated, devices: split.devices, deviceClasses: split.deviceClasses, games };
 }
 
 function querySite(req) {

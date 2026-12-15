@@ -19,16 +19,37 @@
     table { width: 100%; border-collapse: collapse; background: #fffaf3; }
     th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid #e4d5c3; }
     th { font-size: 14px; letter-spacing: 0.04em; text-transform: uppercase; }
-    td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+    td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
     .muted { color: #6d5848; font-size: 16px; }
     .err { color: #9b2c2c; }
+    .split { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 0 0 12px; }
+    .split article { background: #fffaf3; border: 1px solid #e4d5c3; padding: 12px 14px; }
+    .split h2 { margin: 0; font-size: 14px; letter-spacing: 0.04em; text-transform: uppercase; font-weight: normal; }
+    .split .count { margin: 4px 0 0; font-size: 28px; font-variant-numeric: tabular-nums; }
+    .split .sub { margin: 0; }
+    #classLine { margin: 0 0 16px; }
   </style>
 </head>
 <body>
   <main>
     <h1>Play totals</h1>
-    <p class="muted" id="note">Active time only. A locked screen is not counted. This page is not linked from the games.</p>
+    <p class="muted" id="note">Active time only. A locked screen is not counted. This page is not linked from the games. Desktop includes laptops. Mobile / tablet is phones and tablets.</p>
     <p id="status">Loading…</p>
+    <section id="split" hidden aria-label="Desktop and mobile">
+      <div class="split">
+        <article>
+          <h2>Desktop</h2>
+          <p class="count" id="deskVisits">0 visits</p>
+          <p class="muted sub" id="deskTime">0s</p>
+        </article>
+        <article>
+          <h2>Mobile / tablet</h2>
+          <p class="count" id="mobVisits">0 visits</p>
+          <p class="muted sub" id="mobTime">0s</p>
+        </article>
+      </div>
+      <p class="muted" id="classLine" hidden></p>
+    </section>
     <table hidden id="table">
       <thead>
         <tr>
@@ -36,6 +57,8 @@
           <th class="num" scope="col">Plays</th>
           <th class="num" scope="col">Total</th>
           <th class="num" scope="col">Median</th>
+          <th class="num" scope="col">Desktop</th>
+          <th class="num" scope="col">Mobile</th>
         </tr>
       </thead>
       <tbody id="rows"></tbody>
@@ -48,6 +71,8 @@
       const status = document.getElementById("status");
       const table = document.getElementById("table");
       const rows = document.getElementById("rows");
+      const split = document.getElementById("split");
+      const classLine = document.getElementById("classLine");
 
       function formatMs(ms) {
         const total = Math.max(0, Math.round(Number(ms) / 1000));
@@ -59,11 +84,42 @@
         return s + "s";
       }
 
+      function bucket(source, key) {
+        const found = source && source[key];
+        return {
+          plays: found && Number(found.plays) > 0 ? Number(found.plays) : 0,
+          totalMs: found && Number(found.totalMs) > 0 ? Number(found.totalMs) : 0,
+        };
+      }
+
+      function visits(n) {
+        return n + (n === 1 ? " visit" : " visits");
+      }
+
+      function fillBucket(playsEl, timeEl, count) {
+        playsEl.textContent = visits(count.plays);
+        timeEl.textContent = formatMs(count.totalMs);
+      }
+
       fetch("/api/stats?site=" + site)
         .then((res) => res.json().then((body) => ({ ok: res.ok, body })))
         .then((result) => {
           if (!result.ok) throw new Error((result.body && result.body.error) || "unavailable");
-          const games = (result.body && result.body.games) || [];
+          const body = result.body || {};
+          const games = body.games || [];
+          const devices = body.devices || {};
+          fillBucket(document.getElementById("deskVisits"), document.getElementById("deskTime"), bucket(devices, "desktop"));
+          fillBucket(document.getElementById("mobVisits"), document.getElementById("mobTime"), bucket(devices, "mobile"));
+          const classes = body.deviceClasses || {};
+          const parts = ["phone", "tablet", "laptop", "desktop", "unknown"].map((name) => {
+            const count = bucket(classes, name);
+            return count.plays ? name + " " + count.plays + " (" + formatMs(count.totalMs) + ")" : "";
+          }).filter(Boolean);
+          if (parts.length) {
+            classLine.textContent = parts.join(" · ");
+            classLine.hidden = false;
+          }
+          split.hidden = false;
           status.textContent = games.length
             ? site + " · " + games.length + (games.length === 1 ? " game" : " games")
             : "No visits yet for " + site + ".";
@@ -81,11 +137,19 @@
             const mid = document.createElement("td");
             mid.className = "num";
             mid.textContent = formatMs(game.medianMs);
-            tr.append(name, plays, total, mid);
+            const desk = document.createElement("td");
+            desk.className = "num";
+            const deskCount = bucket(game.devices, "desktop");
+            desk.textContent = deskCount.plays + " · " + formatMs(deskCount.totalMs);
+            const mob = document.createElement("td");
+            mob.className = "num";
+            const mobCount = bucket(game.devices, "mobile");
+            mob.textContent = mobCount.plays + " · " + formatMs(mobCount.totalMs);
+            tr.append(name, plays, total, mid, desk, mob);
             rows.appendChild(tr);
           });
           table.hidden = false;
-          if (result.body.truncated) {
+          if (body.truncated) {
             const extra = document.createElement("p");
             extra.className = "muted";
             extra.textContent = "Older visits past the read limit are not in these totals.";
