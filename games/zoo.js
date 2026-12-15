@@ -1,6 +1,6 @@
 // ---------- Zoo! ----------
 // A home is shown. Tap the animal that lives there.
-// Three big animals, one right answer.
+// The first two finds are two big animals, then three.
 (function () {
   const L = window.Lawson;
 
@@ -36,7 +36,8 @@
     const pool = HOMES.filter((h) => h.name !== lastName);
     const next = pool[Math.floor(Math.random() * pool.length)];
     lastName = next.name;
-    const others = L.shuffled(HOMES.filter((h) => h !== next)).slice(0, 2);
+    const extra = score < 2 ? 1 : 2;
+    const others = L.shuffled(HOMES.filter((h) => h !== next)).slice(0, extra);
     return { target: next, choices: L.shuffled([next, ...others]) };
   }
 
@@ -55,6 +56,8 @@
 
     const choices = document.getElementById("zooChoices");
     choices.innerHTML = "";
+    if (round.choices.length < 3) choices.classList.add("zoo-choices--easy");
+    else choices.classList.remove("zoo-choices--easy");
     round.choices.forEach((homeChoice) => {
       const btn = document.createElement("button");
       btn.className = "zoo-btn";
