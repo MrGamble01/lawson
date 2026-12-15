@@ -1368,7 +1368,9 @@ document.addEventListener("click", (e) => {
 
 document.querySelectorAll("[data-home]").forEach((btn) => {
   onTap(btn, goHome);
-  if (!btn.querySelector(".nav-word")) {
+  // Dollhouse already shows a house picture. A reading word on that
+  // button is the wrong control for a toddler; the name stays on aria-label.
+  if (!btn.querySelector(".nav-word") && !btn.closest("#dollhouseGame")) {
     const word = document.createElement("span");
     word.className = "nav-word";
     word.textContent = "Home";

@@ -1048,6 +1048,13 @@ button.dh-door.is-pop {
   transform: translateY(3px);
   box-shadow: 0 3px 0 rgba(0,0,0,0.18), 0 5px 12px rgba(0,0,0,0.15);
 }
+#dollhouseGame .home-btn {
+  width: 72px;
+  min-width: 72px;
+  height: 72px;
+  padding: 0;
+  font-size: 40px;
+}
 
 /* ---------- Activity stage ---------- */
 #activity { flex-direction: column; align-items: center; justify-content: center; }
@@ -9272,6 +9279,10 @@ html.dark #dollhouseGame .dh-room-name { color: #fff6ea; }
   border-color: #e599f7;
   box-shadow: inset 0 2px 0 #fff, 0 0 0 3px rgba(229, 153, 247, 0.35);
 }
+.dh-room .dh-swatch {
+  width: 40px;
+  height: 40px;
+}
 .dh-swatch {
   width: 28px;
   height: 28px;
@@ -10229,6 +10240,26 @@ html.dark #dollhouseGame .dh-title,
   color: #3a2418;
   box-shadow: inset 0 2px 0 #fff, 0 3px 0 rgba(90, 50, 30, 0.08);
 }
+/* Room controls are pictures a toddler can hit without reading. */
+#dollhouseGame .dh-room .dh-choice,
+#dollhouseGame .dh-room .dh-key,
+#dollhouseGame .dh-room .dh-back,
+#dollhouseGame .dh-room .dh-party,
+#dollhouseGame .dh-room .dh-mix,
+#dollhouseGame .dh-room .dh-roll,
+#dollhouseGame .dh-room .dh-whoops {
+  min-height: 64px;
+  min-width: 64px;
+}
+#dollhouseGame .dh-room .dh-back:active,
+#dollhouseGame .dh-room .dh-choice:active,
+#dollhouseGame .dh-room .dh-key:active,
+#dollhouseGame .dh-room .dh-party:active,
+#dollhouseGame .dh-room .dh-mix:active,
+#dollhouseGame .dh-room .dh-roll:active,
+#dollhouseGame .dh-room .dh-whoops:active {
+  transform: translateY(3px) scale(0.94);
+}
 #dollhouseGame .dh-choice .dh-emoji,
 #dollhouseGame .dh-key .dh-emoji {
   width: 36px;
@@ -10236,11 +10267,31 @@ html.dark #dollhouseGame .dh-title,
   background: transparent;
   box-shadow: none;
 }
+#dollhouseGame .dh-room .dh-choice .dh-emoji,
+#dollhouseGame .dh-room .dh-key .dh-emoji,
+#dollhouseGame .dh-room .dh-back .dh-emoji,
+#dollhouseGame .dh-room .dh-party .dh-emoji,
+#dollhouseGame .dh-room .dh-mix .dh-emoji,
+#dollhouseGame .dh-room .dh-roll .dh-emoji,
+#dollhouseGame .dh-room .dh-whoops .dh-emoji {
+  width: 48px;
+  height: 48px;
+}
 #dollhouseGame .dh-choice .dh-emoji svg,
 #dollhouseGame .dh-key .dh-emoji svg {
   width: 34px;
   height: 34px;
   animation: none;
+}
+#dollhouseGame .dh-room .dh-choice .dh-emoji svg,
+#dollhouseGame .dh-room .dh-key .dh-emoji svg,
+#dollhouseGame .dh-room .dh-back .dh-emoji svg,
+#dollhouseGame .dh-room .dh-party .dh-emoji svg,
+#dollhouseGame .dh-room .dh-mix .dh-emoji svg,
+#dollhouseGame .dh-room .dh-roll .dh-emoji svg,
+#dollhouseGame .dh-room .dh-whoops .dh-emoji svg {
+  width: 46px;
+  height: 46px;
 }
 #dollhouseGame .dh-word { font-size: 16px; color: #3a2418; }
 .dh-plate {
@@ -10342,19 +10393,25 @@ html.dark #dollhouseGame .dh-title,
   z-index: 3;
   pointer-events: none;
 }
-.dh-bubble {
+#dollhouseGame .dh-bubble {
   pointer-events: auto;
   position: absolute;
-  width: 52px;
-  height: 52px;
-  min-width: 52px;
-  min-height: 52px;
+  width: 72px;
+  height: 72px;
+  min-width: 72px;
+  min-height: 72px;
   padding: 0;
   border-radius: 50%;
+  border-bottom-width: 4px;
   background: radial-gradient(circle at 32% 28%, #fff 0%, rgba(224, 242, 254, 0.95) 46%, rgba(125, 211, 252, 0.72) 100%);
   color: #0c4a6e;
 }
-.dh-bubble .dh-word { font-size: 13px; color: #0c4a6e; }
+.dh-bubble .dh-emoji,
+.dh-bubble .dh-emoji svg {
+  width: 36px;
+  height: 36px;
+  animation: none;
+}
 .dh-bubble-1 { left: 6%; top: 28%; }
 .dh-bubble-2 { left: 40%; top: 2%; }
 .dh-bubble-3 { right: 4%; top: 24%; }
@@ -10390,6 +10447,11 @@ html.dark #dollhouseGame .dh-title,
 #dollhouseGame .dh-row-4 .dh-key:nth-child(4n + 2) { background: linear-gradient(180deg, #bbf7d0, #22c55e); }
 #dollhouseGame .dh-row-4 .dh-key:nth-child(4n + 3) { background: linear-gradient(180deg, #fde68a, #eab308); }
 #dollhouseGame .dh-row-4 .dh-key:nth-child(4n + 4) { background: linear-gradient(180deg, #fecaca, #ef4444); }
+#dollhouseGame .dh-row-3 .dh-key:nth-child(3n + 1) { background: linear-gradient(180deg, #fff3bf, #ffd43b); }
+#dollhouseGame .dh-row-3 .dh-key:nth-child(3n + 2) { background: linear-gradient(180deg, #ffe8cc, #ffa94d); }
+#dollhouseGame .dh-row-3 .dh-key:nth-child(3n + 3) { background: linear-gradient(180deg, #ffdeeb, #f783ac); }
+#dollhouseGame .dh-row-2 .dh-key:nth-child(2n + 1) { background: linear-gradient(180deg, #ffc9c9, #fa5252); }
+#dollhouseGame .dh-row-2 .dh-key:nth-child(2n + 2) { background: linear-gradient(180deg, #ffd8a8, #f76707); }
 #dollhouseStage[data-view="playroom"] .dh-road {
   position: absolute;
   left: 4%;
@@ -10447,6 +10509,36 @@ html.dark #dollhouseGame .dh-title,
   position: absolute;
   inset: 0;
   background: radial-gradient(circle at 70% 30%, rgba(255, 236, 180, 0.5), transparent 48%);
+}
+@media (max-height: 700px) {
+  #dollhouseGame .dh-room .dh-choice,
+  #dollhouseGame .dh-room .dh-key,
+  #dollhouseGame .dh-room .dh-back,
+  #dollhouseGame .dh-room .dh-party,
+  #dollhouseGame .dh-room .dh-mix,
+  #dollhouseGame .dh-room .dh-roll,
+  #dollhouseGame .dh-room .dh-whoops {
+    min-height: 48px;
+    min-width: 48px;
+  }
+  #dollhouseGame .dh-room .dh-choice .dh-emoji,
+  #dollhouseGame .dh-room .dh-key .dh-emoji,
+  #dollhouseGame .dh-room .dh-back .dh-emoji,
+  #dollhouseGame .dh-room .dh-party .dh-emoji,
+  #dollhouseGame .dh-room .dh-mix .dh-emoji,
+  #dollhouseGame .dh-room .dh-roll .dh-emoji,
+  #dollhouseGame .dh-room .dh-whoops .dh-emoji,
+  #dollhouseGame .dh-room .dh-choice .dh-emoji svg,
+  #dollhouseGame .dh-room .dh-key .dh-emoji svg,
+  #dollhouseGame .dh-room .dh-back .dh-emoji svg,
+  #dollhouseGame .dh-room .dh-party .dh-emoji svg,
+  #dollhouseGame .dh-room .dh-mix .dh-emoji svg,
+  #dollhouseGame .dh-room .dh-roll .dh-emoji svg,
+  #dollhouseGame .dh-room .dh-whoops .dh-emoji svg {
+    width: 36px;
+    height: 36px;
+  }
+  #dollhouseGame .dh-bubble { width: 56px; height: 56px; min-width: 56px; min-height: 56px; }
 }
 @media (max-width: 520px) {
   .dh-facade { height: 112px; }
