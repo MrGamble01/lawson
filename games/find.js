@@ -175,7 +175,10 @@
         el.textContent = item.e;
         el._findItem = item;
         el.setAttribute("aria-label", item.n);
-        el.style.fontSize = `clamp(48px, ${7 + Math.random() * 2}vw, 88px)`;
+        const shortWide = window.innerHeight <= 820 && window.innerWidth > 520;
+        el.style.fontSize = shortWide
+          ? `clamp(52px, ${5.4 + Math.random() * 1.4}vw, 68px)`
+          : `clamp(48px, ${7 + Math.random() * 2}vw, 88px)`;
         L.onTap(el, (e) => onTapItem(item, el, e));
         stage.appendChild(el);
         els.push(el);
@@ -192,7 +195,10 @@
         el._findItem = item;
         el.setAttribute("aria-label", item.glyph);
         el.style.background = GLYPH_COLORS[i % GLYPH_COLORS.length];
-        el.style.fontSize = `clamp(44px, ${6 + Math.random() * 2}vw, 76px)`;
+        const shortWide = window.innerHeight <= 820 && window.innerWidth > 520;
+        el.style.fontSize = shortWide
+          ? `clamp(48px, ${5 + Math.random() * 1.2}vw, 64px)`
+          : `clamp(44px, ${6 + Math.random() * 2}vw, 76px)`;
         L.onTap(el, (e) => onTapItem(item, el, e));
         stage.appendChild(el);
         els.push(el);

@@ -3575,7 +3575,10 @@ button.dh-door.is-pop {
   position: relative;
   width: 100%;
   flex: 1;
-  margin-top: 180px;
+  /* The picture prompt is 88px tall under the mode tabs. Starting the
+     hunt at 180px parked the top row under that prompt on iPad
+     landscape and laptop, so a cow or a pig hid behind the goal. */
+  margin-top: 228px;
   margin-bottom: 10px;
   max-width: 900px;
 }
@@ -3696,6 +3699,14 @@ button.dh-door.is-pop {
   display: flex;
   align-items: center;
   justify-content: center;
+}
+/* iPad mini landscape and other short wide screens: keep every picture
+   under the prompt, and keep neighboring pictures from stacking. */
+@media (max-height: 820px) and (min-width: 521px) {
+  #findGame .find-item {
+    min-width: 68px;
+    min-height: 68px;
+  }
 }
 @media (max-width: 520px) {
   #findGame .mode-tabs { justify-content: center; }
@@ -5635,7 +5646,9 @@ html.reduce-motion .garden-cloud--3 { left: 46%; }
   grid-template-columns: repeat(3, 1fr);
   gap: clamp(8px, 2.5vw, 22px);
   width: min(96vw, 720px);
-  z-index: 6;
+  /* Insects fly over the garden. A pot still has to win the tap, or a
+     bee sitting on the soil steals the plant. */
+  z-index: 8;
 }
 .garden-pot-wrap.next .garden-pot {
   border-radius: 18px;
@@ -5696,6 +5709,12 @@ html.reduce-motion .garden-cloud--3 { left: 46%; }
   /* Pull the beans down onto the soil. The pot paints under them (z-index). */
   margin-bottom: clamp(-52px, -6.5vw, -24px);
   animation: gardenSeedDrop 0.45s ease-out backwards;
+}
+/* On iPad the beans still sat on the rim. Drop them into the dirt. */
+@media (min-width: 521px) {
+  .garden-plant.stage-seeded {
+    margin-bottom: clamp(-78px, -8.8vw, -40px);
+  }
 }
 .garden-plant.stage-sprout  { height: clamp(50px, 13vw, 90px); animation: gardenStageGrow 0.55s cubic-bezier(.34, 1.56, .64, 1); }
 .garden-plant.stage-young   { height: clamp(80px, 22vw, 140px); animation: gardenStageGrow 0.55s cubic-bezier(.34, 1.56, .64, 1); }
@@ -5759,7 +5778,7 @@ html.reduce-motion .garden-cloud--3 { left: 46%; }
   position: absolute;
   bottom: clamp(14px, 4vw, 28px);
   left: clamp(8px, 3vw, 18px);
-  z-index: 8;
+  z-index: 9;
 }
 .garden-tool {
   background: rgba(255, 255, 255, 0.94);
@@ -5914,11 +5933,11 @@ html.reduce-motion .garden-cloud--3 { left: 46%; }
 /* Reduced motion parks every bee on the same spot, and every butterfly
    on the same spot, so the second one cannot be tapped. Spread them. */
 @media (prefers-reduced-motion: reduce) {
-  .garden-bee:nth-child(2) { left: 18%; top: 42%; }
-  .garden-butterfly:nth-child(4) { right: 22%; top: 40%; }
+  .garden-bee:nth-child(2) { left: 18%; top: 26%; }
+  .garden-butterfly:nth-child(4) { right: 22%; top: 22%; }
 }
-html.reduce-motion .garden-bee:nth-child(2) { left: 18%; top: 42%; }
-html.reduce-motion .garden-butterfly:nth-child(4) { right: 22%; top: 40%; }
+html.reduce-motion .garden-bee:nth-child(2) { left: 18%; top: 26%; }
+html.reduce-motion .garden-butterfly:nth-child(4) { right: 22%; top: 22%; }
 /* On a short wide screen that parked butterfly sits on the third pot,
    so a tap in the middle of the pot startles the butterfly. Keep it in
    the sky, clear of the sun and the pots. */
@@ -5941,6 +5960,52 @@ html.reduce-motion .garden-butterfly:nth-child(4) { right: 22%; top: 40%; }
 }
 @media (max-height: 520px) and (min-width: 521px) and (max-width: 760px) {
   html.reduce-motion .garden-cloud--2 { --y: 4%; }
+}
+/* iPad mini landscape is short: the top pots climb into the sky, so the
+   parked clouds, bees, and the first butterfly sit on the soil. Keep
+   the sky toys in the sky and give each pot its own tap. */
+@media (max-height: 820px) and (min-height: 521px) and (min-width: 521px) {
+  .garden-cloud--1 { --y: 2%; }
+  .garden-cloud--2 { --y: 3%; }
+  .garden-cloud--3 { --y: 1%; }
+  .garden-bee { top: 16%; }
+  .garden-butterfly { top: 10%; }
+}
+@media (max-height: 820px) and (min-height: 521px) and (min-width: 521px) and (prefers-reduced-motion: reduce) {
+  .garden-cloud--1 { left: 22%; --y: 2%; }
+  .garden-cloud--2 { left: 58%; --y: 3%; }
+  .garden-cloud--3 { left: 40%; --y: 1%; }
+  .garden-bee:nth-child(1) { top: 148px; left: 8px; }
+  .garden-bee:nth-child(2) { left: 76px; top: 148px; }
+  .garden-butterfly:nth-child(3) { top: 148px; right: 88px; }
+  .garden-butterfly:nth-child(4) { top: 148px; right: 16px; left: auto; }
+}
+@media (max-height: 820px) and (min-height: 521px) and (min-width: 521px) {
+  html.reduce-motion .garden-cloud--1 { left: 22%; --y: 2%; }
+  html.reduce-motion .garden-cloud--2 { left: 58%; --y: 3%; }
+  html.reduce-motion .garden-cloud--3 { left: 40%; --y: 1%; }
+  html.reduce-motion .garden-bee:nth-child(1) { top: 148px; left: 8px; }
+  html.reduce-motion .garden-bee:nth-child(2) { left: 76px; top: 148px; }
+  html.reduce-motion .garden-butterfly:nth-child(3) { top: 148px; right: 88px; }
+  html.reduce-motion .garden-butterfly:nth-child(4) { top: 148px; right: 16px; left: auto; }
+}
+/* Phone: the trophy sits under Home, and a bee parked at the left edge
+   used to hide behind it. Drop the bees into the open sky. */
+@media (max-width: 520px) {
+  .garden-bee { top: 34%; }
+  .garden-butterfly { top: 22%; }
+}
+@media (max-width: 520px) and (prefers-reduced-motion: reduce) {
+  .garden-bee:nth-child(1) { top: 34%; left: 6%; }
+  .garden-bee:nth-child(2) { left: 22%; top: 42%; }
+  .garden-butterfly:nth-child(3) { top: 24%; right: 8%; }
+  .garden-butterfly:nth-child(4) { right: 28%; top: 32%; }
+}
+@media (max-width: 520px) {
+  html.reduce-motion .garden-bee:nth-child(1) { top: 34%; left: 6%; }
+  html.reduce-motion .garden-bee:nth-child(2) { left: 22%; top: 42%; }
+  html.reduce-motion .garden-butterfly:nth-child(3) { top: 24%; right: 8%; }
+  html.reduce-motion .garden-butterfly:nth-child(4) { right: 28%; top: 32%; }
 }
 .garden-snail {
   width: clamp(44px, 11vw, 78px);
@@ -6390,7 +6455,24 @@ body[data-dino-phase="towel"] .dino-towel {
 #cookGame .cook-stage { margin-top: 84px; }
 @media (max-width: 520px) {
   #cookGame .cook-tool { width: 80px; height: 96px; }
-  #cookGame .cook-pan { left: 62%; }
+  /* The pan used to sit so far right that the handle ran off the phone. */
+  #cookGame .cook-pan {
+    left: 54%;
+    width: min(236px, 58vw);
+    height: min(168px, 42vw);
+  }
+}
+/* iPad mini: bigger tools and a pancake a finger can hit without hunting
+   the middle of the pan. */
+@media (min-width: 700px) and (max-width: 1100px) {
+  #cookGame .cook-tool {
+    width: 104px;
+    height: 124px;
+  }
+  #cookGame .cook-pancake {
+    width: 62%;
+    height: 52%;
+  }
 }
 
 .cook-pan {
