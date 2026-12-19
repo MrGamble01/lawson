@@ -13315,3 +13315,329 @@ body:has(#pokeraceKarts:not([hidden])) .tutorial-overlay[data-tutorial="pokerace
     font-size: 80px;
   }
 }
+
+/* How Many: the spoken question was invisible, iPad left small pictures
+   over a long empty stretch, and a landscape phone clipped the number
+   cards. Show the question, grow the pictures, and keep every card on
+   screen. */
+#howmanyGame .howmany-prompt {
+  position: static;
+  order: -1;
+  width: auto;
+  height: auto;
+  max-width: calc(100% - 24px);
+  padding: 0 16px;
+  margin: 0;
+  overflow: visible;
+  clip: auto;
+  white-space: normal;
+  border: 0;
+  font-size: clamp(28px, 5vw, 44px);
+  font-weight: bold;
+  text-align: center;
+  color: #1864ab;
+  text-shadow: 2px 2px 0 #fff;
+}
+#howmanyGame .howmany-layout {
+  justify-content: center;
+  gap: 28px;
+}
+#howmanyGame .howmany-stage {
+  flex: 0 1 auto;
+  max-width: min(920px, 96vw);
+}
+#howmanyGame .howmany-item {
+  font-size: clamp(64px, 12vw, 120px);
+}
+#howmanyGame .howmany-stage:has(.howmany-item:only-child) .howmany-item {
+  font-size: clamp(120px, 24vw, 200px);
+}
+#howmanyGame .howmany-stage:has(.howmany-item:nth-child(5)) .howmany-item {
+  font-size: clamp(56px, 10vw, 104px);
+}
+@media (min-width: 700px) and (max-width: 900px) and (min-height: 900px) {
+  #howmanyGame .howmany-layout { padding: 112px 20px 36px; gap: 36px; }
+  #howmanyGame .howmany-prompt { font-size: 42px; }
+  #howmanyGame .howmany-item { font-size: 128px; }
+  #howmanyGame .howmany-stage:has(.howmany-item:only-child) .howmany-item {
+    font-size: 220px;
+  }
+  #howmanyGame .howmany-stage:has(.howmany-item:nth-child(5)) .howmany-item {
+    font-size: 100px;
+  }
+  #howmanyGame .howmany-choice {
+    width: 176px;
+    height: 188px;
+    font-size: 76px;
+  }
+}
+@media (min-width: 900px) and (max-width: 1100px) and (max-height: 820px) and (min-height: 700px) {
+  #howmanyGame .howmany-layout { padding: 92px 20px 24px; gap: 32px; }
+  #howmanyGame .howmany-prompt { font-size: 36px; }
+  #howmanyGame .howmany-item { font-size: 112px; }
+  #howmanyGame .howmany-stage:has(.howmany-item:only-child) .howmany-item {
+    font-size: 188px;
+  }
+  #howmanyGame .howmany-stage:has(.howmany-item:nth-child(5)) .howmany-item {
+    font-size: 100px;
+  }
+  #howmanyGame .howmany-choice {
+    width: 168px;
+    height: 176px;
+    font-size: 72px;
+  }
+}
+@media (max-width: 430px) {
+  #howmanyGame .howmany-layout { padding: 96px 10px 16px; gap: 20px; }
+  #howmanyGame .howmany-prompt { font-size: 28px; }
+  #howmanyGame .howmany-item { font-size: 72px; }
+  #howmanyGame .howmany-stage:has(.howmany-item:only-child) .howmany-item {
+    font-size: 132px;
+  }
+  #howmanyGame .howmany-stage:has(.howmany-item:nth-child(5)) .howmany-item {
+    font-size: 64px;
+  }
+}
+@media (max-height: 520px) {
+  #howmanyGame { padding: 8px; }
+  #howmanyGame .howmany-layout {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-content: flex-start;
+    justify-content: center;
+    padding: 64px 12px 112px;
+    gap: 8px 16px;
+  }
+  #howmanyGame .howmany-prompt {
+    flex: 1 0 100%;
+    font-size: 22px;
+  }
+  #howmanyGame .howmany-stage {
+    flex: 1 1 46%;
+    max-width: 52%;
+    gap: 6px;
+  }
+  #howmanyGame .howmany-item { font-size: 64px; }
+  #howmanyGame .howmany-stage:has(.howmany-item:only-child) .howmany-item {
+    font-size: 108px;
+  }
+  #howmanyGame .howmany-stage:has(.howmany-item:nth-child(5)) .howmany-item {
+    font-size: 52px;
+  }
+  #howmanyGame .howmany-choices {
+    flex: 1 1 42%;
+    gap: 10px;
+  }
+  #howmanyGame .howmany-choice {
+    width: 92px;
+    height: 100px;
+    font-size: 40px;
+    border-width: 4px;
+    border-radius: 16px;
+  }
+  #howmanyGame .howmany-choice::after { height: 10px; background-size: 10px 10px; }
+  #howmanyGame .howmany-choice[data-pips="1"]::after { width: 10px; }
+  #howmanyGame .howmany-choice[data-pips="2"]::after { width: 20px; }
+  #howmanyGame .howmany-choice[data-pips="3"]::after { width: 30px; }
+  #howmanyGame .howmany-choice[data-pips="4"]::after { width: 40px; }
+  #howmanyGame .howmany-choice[data-pips="5"]::after { width: 50px; }
+}
+
+/* Sky: the window sat under the header on a landscape phone, the first
+   two weather cards clipped the bottom, and the first-visit hint covered
+   the pictures. Keep the window and every card on screen. */
+#skyGame .sky-prompt {
+  position: static;
+  width: auto;
+  height: auto;
+  max-width: calc(100% - 24px);
+  padding: 0 16px;
+  margin: 0;
+  overflow: visible;
+  clip: auto;
+  white-space: normal;
+  border: 0;
+  font-size: clamp(26px, 4.4vw, 40px);
+  font-weight: bold;
+  text-align: center;
+  color: #5c3d00;
+}
+#skyGame .sky-window,
+#skyGame .sky-btn { flex-shrink: 0; }
+#skyGame .sky-layout { padding-bottom: 168px; }
+@media (min-width: 700px) and (max-width: 900px) and (min-height: 900px) {
+  #skyGame .sky-layout { padding: 112px 20px 140px; gap: 24px; }
+  #skyGame .sky-prompt { font-size: 40px; }
+  #skyGame .sky-window { width: 280px; height: 240px; }
+  #skyGame .sky-btn {
+    width: 188px;
+    height: 188px;
+    min-width: 188px;
+    min-height: 188px;
+  }
+  #skyGame .sky-choices--easy .sky-btn {
+    width: 240px;
+    height: 240px;
+  }
+}
+@media (min-width: 900px) and (max-width: 1100px) and (max-height: 820px) and (min-height: 700px) {
+  #skyGame .sky-layout { padding: 92px 20px 140px; gap: 16px; }
+  #skyGame .sky-prompt { font-size: 34px; }
+  #skyGame .sky-window { width: 240px; height: 200px; }
+  #skyGame .sky-btn {
+    width: 168px;
+    height: 168px;
+    min-width: 168px;
+    min-height: 168px;
+  }
+  #skyGame .sky-choices--easy .sky-btn {
+    width: 200px;
+    height: 200px;
+  }
+}
+@media (max-height: 720px) {
+  .tutorial-overlay[data-tutorial="sky"] { visibility: hidden; }
+  #skyGame .sky-layout { padding-bottom: 20px; }
+}
+@media (max-height: 520px) {
+  #skyGame { padding: 8px; }
+  #skyGame .sky-layout {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-content: flex-start;
+    justify-content: center;
+    padding: 64px 12px 112px;
+    gap: 8px 16px;
+  }
+  #skyGame .sky-prompt {
+    flex: 1 0 100%;
+    font-size: 22px;
+  }
+  #skyGame .sky-window {
+    width: 132px;
+    height: 116px;
+    border-width: 8px;
+  }
+  #skyGame .sky-choices {
+    flex: 0 1 auto;
+    width: auto;
+    flex-wrap: nowrap;
+    gap: 10px;
+  }
+  #skyGame .sky-btn,
+  #skyGame .sky-choices--easy .sky-btn {
+    width: 112px;
+    height: 112px;
+    min-width: 112px;
+    min-height: 112px;
+  }
+}
+
+/* Picnic: a landscape phone squashed the friend into an oval and clipped
+   the snacks. The first-visit hint covered the cards. Keep the friend
+   round and every snack on screen. */
+#picnicGame .picnic-prompt {
+  position: static;
+  width: auto;
+  height: auto;
+  max-width: calc(100% - 24px);
+  padding: 0 16px;
+  margin: 0;
+  overflow: visible;
+  clip: auto;
+  white-space: normal;
+  border: 0;
+  font-size: clamp(26px, 4.4vw, 40px);
+  font-weight: bold;
+  text-align: center;
+  color: #5c3d00;
+}
+#picnicGame .picnic-guest,
+#picnicGame .picnic-btn { flex-shrink: 0; }
+#picnicGame .picnic-layout { padding-bottom: 168px; }
+@media (min-width: 700px) and (max-width: 900px) and (min-height: 900px) {
+  #picnicGame .picnic-layout { padding: 112px 20px 140px; gap: 24px; }
+  #picnicGame .picnic-prompt { font-size: 40px; }
+  #picnicGame .picnic-guest {
+    width: 248px;
+    height: 248px;
+    font-size: 148px;
+  }
+  #picnicGame .picnic-btn {
+    width: 188px;
+    height: 188px;
+    min-width: 188px;
+    min-height: 188px;
+    font-size: 88px;
+  }
+  #picnicGame .picnic-choices--easy .picnic-btn {
+    width: 240px;
+    height: 240px;
+    font-size: 120px;
+  }
+}
+@media (min-width: 900px) and (max-width: 1100px) and (max-height: 820px) and (min-height: 700px) {
+  #picnicGame .picnic-layout { padding: 92px 20px 140px; gap: 16px; }
+  #picnicGame .picnic-prompt { font-size: 34px; }
+  #picnicGame .picnic-guest {
+    width: 200px;
+    height: 200px;
+    font-size: 120px;
+  }
+  #picnicGame .picnic-btn {
+    width: 168px;
+    height: 168px;
+    min-width: 168px;
+    min-height: 168px;
+    font-size: 80px;
+  }
+  #picnicGame .picnic-choices--easy .picnic-btn {
+    width: 200px;
+    height: 200px;
+    font-size: 100px;
+  }
+}
+@media (max-height: 720px) {
+  .tutorial-overlay[data-tutorial="picnic"] { visibility: hidden; }
+  #picnicGame .picnic-layout { padding-bottom: 20px; }
+}
+@media (max-height: 520px) {
+  #picnicGame { padding: 8px; }
+  #picnicGame .picnic-layout {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-content: flex-start;
+    justify-content: center;
+    padding: 64px 12px 112px;
+    gap: 8px 16px;
+  }
+  #picnicGame .picnic-prompt {
+    flex: 1 0 100%;
+    font-size: 22px;
+  }
+  #picnicGame .picnic-guest {
+    width: 112px;
+    height: 112px;
+    font-size: 68px;
+  }
+  #picnicGame .picnic-choices {
+    flex: 0 1 auto;
+    width: auto;
+    flex-wrap: nowrap;
+    gap: 10px;
+  }
+  #picnicGame .picnic-btn,
+  #picnicGame .picnic-choices--easy .picnic-btn {
+    width: 112px;
+    height: 112px;
+    min-width: 112px;
+    min-height: 112px;
+    font-size: 56px;
+  }
+  body:has(#howmanyGame.active) .sticker-toast,
+  body:has(#skyGame.active) .sticker-toast,
+  body:has(#picnicGame.active) .sticker-toast {
+    padding: 6px 10px;
+    min-width: 0;
+  }
+}
