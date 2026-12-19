@@ -157,14 +157,27 @@
       if (n === nextDot) el.classList.add("is-next");
       else el.classList.remove("is-next");
     });
+    const paintR = easy ? 36 : 22;
+    const nearestGap = (index) => {
+      let best = Infinity;
+      p.dots.forEach((other, j) => {
+        if (j === index) return;
+        const dx = p.dots[index].x - other.x;
+        const dy = p.dots[index].y - other.y;
+        best = Math.min(best, Math.hypot(dx, dy));
+      });
+      return best;
+    };
     p.dots.forEach((d, i) => {
       const num = i + 1;
       const g = svgEl("g", { transform: `translate(${d.x},${d.y})`, class: "dot" });
       dotEls.push(g);
-      const circle = svgEl("circle", { r: easy ? "36" : "22", fill: "#fff", stroke: "#ff4081", "stroke-width": "4" });
-      /* Invisible disc so the dot's box is at least 44px on a phone,
-         without changing the painted circle. */
-      const hit = svgEl("circle", { r: "26", fill: "transparent", stroke: "none" });
+      const circle = svgEl("circle", { r: String(paintR), fill: "#fff", stroke: "#ff4081", "stroke-width": "4" });
+      /* Invisible disc so a tap on the painted ring still counts. Easy
+         dots used to paint r=36 over a r=26 hit, so the rim missed.
+         Extra pad stays inside half the gap to the next dot. */
+      const hitR = Math.max(paintR, Math.min(paintR + (easy ? 6 : 4), nearestGap(i) / 2));
+      const hit = svgEl("circle", { r: String(hitR), fill: "transparent", stroke: "none" });
       const label  = svgEl("text", {
         "text-anchor": "middle", "dominant-baseline": "central",
         "font-weight": "bold", "font-size": easy ? "32" : "22", fill: "#ff4081",
