@@ -13952,3 +13952,271 @@ body:has(#pokeraceKarts:not([hidden])) .tutorial-overlay[data-tutorial="pokerace
     min-width: 0;
   }
 }
+
+/* Mail: the spoken question was invisible, iPad left the letter under the
+   first-visit hint, and a landscape phone clipped the mailboxes. Show the
+   question, grow the cards, and keep every mailbox on screen. */
+#mailGame .mail-prompt {
+  position: static;
+  width: auto;
+  height: auto;
+  max-width: calc(100% - 24px);
+  padding: 0 16px;
+  margin: 0;
+  overflow: visible;
+  clip: auto;
+  white-space: normal;
+  border: 0;
+  font-size: clamp(26px, 4.4vw, 40px);
+  font-weight: bold;
+  text-align: center;
+  color: #5c3d00;
+}
+#mailGame .mail-letter,
+#mailGame .mail-btn { flex-shrink: 0; }
+#mailGame .mail-layout { padding-bottom: 168px; }
+@media (min-width: 700px) and (max-width: 900px) and (min-height: 900px) {
+  #mailGame .mail-layout { padding: 112px 20px 140px; gap: 24px; }
+  #mailGame .mail-prompt { font-size: 40px; }
+  #mailGame .mail-letter {
+    width: 248px;
+    height: 220px;
+  }
+  #mailGame .mail-btn {
+    width: 188px;
+    height: 188px;
+    min-width: 188px;
+    min-height: 188px;
+  }
+  #mailGame .mail-choices--easy .mail-btn {
+    width: 240px;
+    height: 240px;
+  }
+}
+@media (min-width: 900px) and (max-width: 1100px) and (max-height: 820px) and (min-height: 700px) {
+  #mailGame .mail-layout { padding: 92px 20px 140px; gap: 16px; }
+  #mailGame .mail-prompt { font-size: 34px; }
+  #mailGame .mail-letter {
+    width: 200px;
+    height: 176px;
+  }
+  #mailGame .mail-btn {
+    width: 168px;
+    height: 168px;
+    min-width: 168px;
+    min-height: 168px;
+  }
+  #mailGame .mail-choices--easy .mail-btn {
+    width: 200px;
+    height: 200px;
+  }
+}
+@media (max-height: 720px) {
+  .tutorial-overlay[data-tutorial="mail"] { visibility: hidden; }
+  #mailGame .mail-layout { padding-bottom: 20px; }
+}
+@media (max-height: 520px) {
+  #mailGame { padding: 8px; }
+  #mailGame .mail-layout {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-content: flex-start;
+    justify-content: center;
+    padding: 64px 12px 112px;
+    gap: 8px 16px;
+  }
+  #mailGame .mail-prompt {
+    flex: 1 0 100%;
+    font-size: 22px;
+  }
+  #mailGame .mail-letter {
+    width: 112px;
+    height: 100px;
+  }
+  #mailGame .mail-choices {
+    flex: 0 1 auto;
+    width: auto;
+    flex-wrap: nowrap;
+    gap: 10px;
+  }
+  #mailGame .mail-btn,
+  #mailGame .mail-choices--easy .mail-btn {
+    width: 112px;
+    height: 112px;
+    min-width: 112px;
+    min-height: 112px;
+  }
+}
+
+/* Kites: iPad left small cards over a long empty stretch, the first-visit
+   hint covered the sample, and a landscape phone sat the question on the
+   badges and clipped the kites. Grow the cards and keep every kite on
+   screen. */
+#kitesGame .kites-sample,
+#kitesGame .kites-btn { flex-shrink: 0; }
+#kitesGame .kites-layout { padding-bottom: 168px; }
+@media (min-width: 700px) and (max-width: 900px) and (min-height: 900px) {
+  #kitesGame .kites-layout { padding: 112px 20px 140px; gap: 24px; }
+  #kitesGame .kites-prompt { font-size: 40px; }
+  #kitesGame .kites-sample {
+    width: 248px;
+    height: 220px;
+  }
+  #kitesGame .kites-btn {
+    width: 188px;
+    height: 188px;
+    min-width: 188px;
+    min-height: 188px;
+  }
+}
+@media (min-width: 900px) and (max-width: 1100px) and (max-height: 820px) and (min-height: 700px) {
+  #kitesGame .kites-layout { padding: 92px 20px 140px; gap: 16px; }
+  #kitesGame .kites-prompt { font-size: 34px; }
+  #kitesGame .kites-sample {
+    width: 200px;
+    height: 176px;
+  }
+  #kitesGame .kites-btn {
+    width: 168px;
+    height: 168px;
+    min-width: 168px;
+    min-height: 168px;
+  }
+}
+@media (max-height: 720px) {
+  .tutorial-overlay[data-tutorial="kites"] { visibility: hidden; }
+  #kitesGame .kites-layout { padding-bottom: 20px; }
+}
+@media (max-height: 520px) {
+  #kitesGame { padding: 8px; }
+  #kitesGame .kites-layout {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-content: flex-start;
+    justify-content: center;
+    padding: 64px 12px 112px;
+    gap: 8px 16px;
+  }
+  #kitesGame .kites-prompt {
+    flex: 1 0 100%;
+    font-size: 22px;
+    min-height: 0;
+  }
+  #kitesGame .kites-sample {
+    width: 112px;
+    height: 100px;
+  }
+  #kitesGame .kites-choices {
+    flex: 0 1 auto;
+    width: auto;
+    flex-wrap: nowrap;
+    gap: 10px;
+  }
+  #kitesGame .kites-btn {
+    width: 112px;
+    height: 112px;
+    min-width: 112px;
+    min-height: 112px;
+  }
+}
+
+/* Balloons: the spoken question was invisible, iPad left the sample under
+   the first-visit hint, and a landscape phone clipped the balloons. Show
+   the question, grow the cards, and keep every balloon on screen. */
+#balloonsGame .balloons-prompt {
+  position: static;
+  width: auto;
+  height: auto;
+  max-width: calc(100% - 24px);
+  padding: 0 16px;
+  margin: 0;
+  overflow: visible;
+  clip: auto;
+  white-space: normal;
+  border: 0;
+  font-size: clamp(26px, 4.4vw, 40px);
+  font-weight: bold;
+  text-align: center;
+  color: #5c3d00;
+}
+#balloonsGame .balloons-sample,
+#balloonsGame .balloons-btn { flex-shrink: 0; }
+#balloonsGame .balloons-layout { padding-bottom: 168px; }
+@media (min-width: 700px) and (max-width: 900px) and (min-height: 900px) {
+  #balloonsGame .balloons-layout { padding: 112px 20px 140px; gap: 24px; }
+  #balloonsGame .balloons-prompt { font-size: 40px; }
+  #balloonsGame .balloons-sample {
+    width: 248px;
+    height: 220px;
+  }
+  #balloonsGame .balloons-btn {
+    width: 188px;
+    height: 188px;
+    min-width: 188px;
+    min-height: 188px;
+  }
+  #balloonsGame .balloons-choices--easy .balloons-btn {
+    width: 240px;
+    height: 240px;
+  }
+}
+@media (min-width: 900px) and (max-width: 1100px) and (max-height: 820px) and (min-height: 700px) {
+  #balloonsGame .balloons-layout { padding: 92px 20px 140px; gap: 16px; }
+  #balloonsGame .balloons-prompt { font-size: 34px; }
+  #balloonsGame .balloons-sample {
+    width: 200px;
+    height: 176px;
+  }
+  #balloonsGame .balloons-btn {
+    width: 168px;
+    height: 168px;
+    min-width: 168px;
+    min-height: 168px;
+  }
+  #balloonsGame .balloons-choices--easy .balloons-btn {
+    width: 200px;
+    height: 200px;
+  }
+}
+@media (max-height: 720px) {
+  .tutorial-overlay[data-tutorial="balloons"] { visibility: hidden; }
+  #balloonsGame .balloons-layout { padding-bottom: 20px; }
+}
+@media (max-height: 520px) {
+  #balloonsGame { padding: 8px; }
+  #balloonsGame .balloons-layout {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-content: flex-start;
+    justify-content: center;
+    padding: 64px 12px 112px;
+    gap: 8px 16px;
+  }
+  #balloonsGame .balloons-prompt {
+    flex: 1 0 100%;
+    font-size: 22px;
+  }
+  #balloonsGame .balloons-sample {
+    width: 112px;
+    height: 100px;
+  }
+  #balloonsGame .balloons-choices {
+    flex: 0 1 auto;
+    width: auto;
+    flex-wrap: nowrap;
+    gap: 10px;
+  }
+  #balloonsGame .balloons-btn,
+  #balloonsGame .balloons-choices--easy .balloons-btn {
+    width: 112px;
+    height: 112px;
+    min-width: 112px;
+    min-height: 112px;
+  }
+  body:has(#mailGame.active) .sticker-toast,
+  body:has(#kitesGame.active) .sticker-toast,
+  body:has(#balloonsGame.active) .sticker-toast {
+    padding: 6px 10px;
+    min-width: 0;
+  }
+}
