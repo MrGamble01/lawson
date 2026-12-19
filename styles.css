@@ -12491,3 +12491,110 @@ html.dark .hub-screen .tile .label { color: #f6efe4; }
 }
 .settings-field select { max-width: 100%; }
 .play-stats-card strong { font-size: clamp(18px, 4.4vw, 24px); }
+
+/* Coloring: the yellow page outline sat on the palette on a short
+   wide screen, and a landscape phone hid the paints entirely. Keep
+   the page above the swatches so a tap on the apple never picks a color. */
+@media (max-height: 820px) and (min-width: 700px) {
+  #colorGame .color-stage { margin-top: 72px; }
+  #colorGame .color-stage svg { max-height: min(50vh, 380px); }
+}
+@media (max-height: 520px) {
+  #colorGame { padding: 6px 10px 4px; }
+  #colorGame .color-stage {
+    margin-top: 54px;
+    min-height: 0;
+  }
+  #colorGame .color-stage svg {
+    max-height: calc(100% - 18px);
+    width: auto;
+    max-width: min(100%, 58vh);
+  }
+  #colorGame .color-palette {
+    flex-shrink: 0;
+    gap: 6px;
+    padding: 4px 8px;
+    margin-top: 6px;
+    margin-bottom: 0;
+  }
+  #colorGame .color-swatch {
+    width: 44px;
+    height: 44px;
+  }
+}
+
+/* Color Mix: five drops wrap on a phone, a landscape phone flattens
+   the bowl, and iPad landscape parks the bowl on the blue paint.
+   Keep every drop in one row and the bowl clear of the paints. */
+@media (max-width: 520px) {
+  #mixGame .mix-layout { padding: 72px 8px 12px; gap: 10px; }
+  #mixGame .mix-palette {
+    flex-wrap: nowrap;
+    gap: 8px;
+    width: 100%;
+  }
+  #mixGame .mix-drop {
+    width: 60px;
+    height: 60px;
+    flex: 0 0 60px;
+  }
+}
+@media (max-height: 520px) {
+  #mixGame { padding: 8px; }
+  #mixGame .mix-layout {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-content: center;
+    justify-content: center;
+    padding: 56px 10px 8px;
+    gap: 8px 14px;
+  }
+  #mixGame .mix-target-swatch {
+    width: 64px;
+    height: 64px;
+  }
+  #mixGame .mix-bowl {
+    width: 112px;
+    height: 112px;
+    border-width: 6px;
+  }
+  #mixGame .mix-palette {
+    flex: 1 1 100%;
+    flex-wrap: nowrap;
+    gap: 8px;
+  }
+  #mixGame .mix-drop {
+    width: 52px;
+    height: 52px;
+    flex: 0 0 52px;
+  }
+}
+@media (min-width: 700px) and (max-height: 820px) {
+  #mixGame .mix-layout { padding: 68px 16px 18px; gap: 12px; }
+  #mixGame .mix-bowl {
+    width: min(220px, 30vh);
+    height: min(220px, 30vh);
+  }
+}
+
+/* Piano: iPad keys can fill the open board, and a landscape phone
+   leaves the keys a short strip under the home button. */
+@media (min-width: 700px) and (max-width: 1100px) {
+  #pianoGame { padding: 12px; }
+  #pianoGame .piano-board {
+    width: min(100%, 960px);
+    height: min(68vh, 680px);
+    max-height: none;
+    margin-top: 88px;
+    margin-bottom: 12px;
+  }
+}
+@media (max-height: 520px) {
+  #pianoGame { padding: 8px; }
+  #pianoGame .piano-board {
+    height: calc(100% - 92px);
+    max-height: none;
+    margin-top: 84px;
+    margin-bottom: 4px;
+  }
+}
