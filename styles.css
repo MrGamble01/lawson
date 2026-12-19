@@ -3774,6 +3774,14 @@ button.dh-door.is-pop {
     height: 72px;
   }
 }
+/* iPad, laptop, and desktop: the score badge sits on the top-right sun.
+   Park the sun in the open sky just left of that badge. */
+@media (min-width: 521px) and (min-height: 521px) {
+  .train-sun {
+    top: 78px;
+    right: 156px;
+  }
+}
 @keyframes trainSunBob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
 @keyframes trainSunSpin { from { transform: rotate(0); } to { transform: rotate(360deg); } }
 .train-cloud {
@@ -3933,6 +3941,14 @@ html.reduce-motion .train-cloud--3 { left: 34%; }
   .train-car { width: 90px; }
   .train-station { width: 72px; }
   .train-stations { bottom: 32%; }
+}
+/* iPad, laptop, and desktop: the engine covers station 1, so a tap
+   on the house hits the train. Lift the stations onto the grass. */
+@media (min-width: 700px) {
+  .train-engine { width: 148px; }
+  .train-car { width: 108px; }
+  .train-station { width: 80px; }
+  .train-stations { bottom: 34%; }
 }
 @media (max-height: 520px) {
   .train-engine { width: 96px; }
@@ -4399,6 +4415,33 @@ html.reduce-motion .train-cloud--3 { left: 34%; }
    beside it. */
 @media (max-height: 740px) and (min-height: 521px) {
   .icecream-stand { width: 110px; bottom: 27%; }
+}
+/* iPad mini landscape is 768px tall, just above that shrink. The first
+   scoop sat on strawberry and mint, so those tubs never got the tap.
+   Drop a smaller cone into the open counter. */
+@media (max-height: 820px) and (min-width: 700px) and (min-height: 741px) {
+  .icecream-stand { width: 148px; bottom: 24%; }
+  .icecream-stack { height: 196px; bottom: 58%; }
+}
+/* iPad mini landscape after three scoops: the top scoop still kissed
+   strawberry and mint, and the cone sat on Eat. Drop the cone and
+   park Eat a little lower. */
+@media (min-width: 900px) and (max-width: 1100px) and (min-height: 741px) and (max-height: 820px) {
+  .icecream-stand { width: 140px; bottom: 23%; }
+  .icecream-stack { height: 184px; bottom: 56%; }
+  #icecreamGame .icecream-eat { bottom: 12%; }
+  #icecreamGame .icecream-toppings-tray { height: 80px; }
+}
+/* iPad portrait: three scoops used to climb onto strawberry and mint.
+   Drop the cone so the stack stays under the tubs. */
+@media (min-width: 700px) and (max-width: 1100px) and (min-height: 900px) {
+  .icecream-stand { bottom: 26%; }
+}
+/* Desktop around 900px tall: three scoops climbed onto strawberry
+   and mint, so those tubs never got the tap. */
+@media (min-width: 1101px) and (min-height: 821px) and (max-height: 980px) {
+  .icecream-stand { width: 168px; bottom: 24%; }
+  .icecream-stack { height: 220px; bottom: 58%; }
 }
 @media (max-height: 520px) {
   .icecream-stand { width: 92px; bottom: 74px; }
@@ -5120,16 +5163,40 @@ html.reduce-motion .farm-cloud--2 { left: 60%; }
   /* Lanes are inline, so a plain custom property cannot move them.
      The middle fish was under a duck. Swim the three across the open
      top of the water, above the ducks. */
-  .farm-pond-fish .farm-fish:nth-child(1) { top: 2% !important; left: 0 !important; }
-  .farm-pond-fish .farm-fish:nth-child(2) { top: 8% !important; left: 36% !important; }
+  .farm-pond-fish .farm-fish:nth-child(1) { top: 2% !important; left: 14% !important; }
+  .farm-pond-fish .farm-fish:nth-child(2) { top: 8% !important; left: 40% !important; }
   .farm-pond-fish .farm-fish:nth-child(3) { top: 2% !important; left: 70% !important; }
   /* The grass to the right of the tractor is clear of the pig, the
-     eggs, and the water. */
+     eggs, and the water. Three 60px chickens need a 200px row. */
   .farm-chickens {
     left: auto;
-    right: 3%;
-    width: 160px;
+    right: 1%;
+    width: 200px;
     bottom: calc(clamp(48px, 12vw, 78px) + 28px);
+  }
+}
+/* iPad mini portrait: 60px chicken boxes sat on the horse, and the
+   first fish sat under a duck. Park the chickens under the tree,
+   and swim the fish below the ducks. */
+@media (min-width: 700px) and (max-width: 900px) and (min-height: 901px) {
+  .farm-chickens {
+    left: auto;
+    right: 2%;
+    width: 200px;
+    bottom: 36%;
+  }
+  .farm-pond-fish .farm-fish:nth-child(1) { top: 36% !important; left: 2% !important; }
+  .farm-pond-fish .farm-fish:nth-child(2) { top: 50% !important; left: 34% !important; }
+  .farm-pond-fish .farm-fish:nth-child(3) { top: 36% !important; left: 66% !important; }
+}
+/* Laptop and desktop: the chickens stood on the tractor, so a tap on
+   a chicken drove the tractor. Park them on the grass above the pond. */
+@media (min-width: 1101px) {
+  .farm-chickens {
+    left: auto;
+    right: 8%;
+    width: 200px;
+    bottom: 30%;
   }
 }
 .farm-cow { bottom: calc(clamp(48px, 12vw, 78px) + 136px); }
@@ -7967,6 +8034,26 @@ button.story-hint {
   .farm-egg:nth-child(2) { left: 64px !important; }
   .farm-egg:nth-child(3) { left: 128px !important; }
   .farm-egg:nth-child(4) { left: 192px !important; }
+}
+/* iPad mini landscape: the egg row started left of the coop and sat
+   on the horse. Keep the three eggs on the coop floor. */
+@media (min-width: 900px) and (max-width: 1100px) and (max-height: 800px) and (min-height: 600px) {
+  .farm-coop { z-index: 8; }
+  .farm-eggs {
+    inset: auto 48% -2px -48%;
+    height: 64px;
+    z-index: 9;
+  }
+  .farm-egg {
+    z-index: 8;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .farm-egg svg { width: 34px; height: auto; }
+  .farm-egg:nth-child(1) { left: 0 !important; }
+  .farm-egg:nth-child(2) { left: 64px !important; }
+  .farm-egg:nth-child(3) { left: 128px !important; }
 }
 /* A phone already gives each egg a 44px box, and an iPad mini gives it
    60. In between, and on a laptop, the nest was using the painted egg
