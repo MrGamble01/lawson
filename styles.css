@@ -1900,7 +1900,6 @@ button.dh-door.is-pop {
 #howmanyGame .home-btn .nav-word { font-size: 40px; }
 #countGame .badge--best,
 #howmanyGame .badge--best { left: 96px; }
-#countGame .count-prompt,
 #howmanyGame .howmany-prompt {
   position: absolute;
   width: 1px;
@@ -1913,7 +1912,16 @@ button.dh-door.is-pop {
   border: 0;
   font-size: 16px;
 }
-#countGame .count-stage { margin-top: 96px; }
+#countGame .count-prompt {
+  margin-top: 88px;
+  padding: 0 16px;
+}
+#countGame .count-stage {
+  margin-top: 12px;
+  align-items: flex-start;
+  align-content: flex-start;
+  padding-top: 20px;
+}
 .count-stage {
   flex: 1;
   width: 100%;
@@ -9805,7 +9813,7 @@ button.story-hint {
 }
 .pokerace-steer .pokerace-boost { background: #ffd43b; }
 .pokerace-restart {
-  min-height: 48px;
+  min-height: 60px;
   background: transparent;
   color: #fffaf3;
   border-color: #c4a46a;
@@ -9833,7 +9841,7 @@ button.story-hint {
   color: #3a2a22;
   margin: 0;
 }
-.pokerace-done button { min-height: 56px; min-width: 160px; font-size: 22px; padding: 8px 14px; }
+.pokerace-done button { min-height: 60px; min-width: 160px; font-size: 22px; padding: 8px 14px; }
 
 /* ---------- Lawson's Dollhouse ---------- */
 #dollhouseGame {
@@ -12961,5 +12969,349 @@ html.dark .hub-screen .tile .label { color: #f6efe4; }
     height: 112px;
     min-width: 112px;
     min-height: 112px;
+  }
+}
+
+/* Who's That: iPad portrait left a small shadow over three thin rows.
+   A landscape phone clipped the third name. Keep the shadow and the
+   three names on screen, with portraits a finger can hit. The first-visit
+   hint sits under the names on a tall screen, and steps aside on a short one. */
+#pokequizGame .pokequiz-layout { padding-bottom: 132px; }
+#pokequizGame .pokequiz-silhouette { height: min(148px, 22vh); }
+@media (max-width: 699px) {
+  #pokequizGame .pokequiz-layout { padding: 64px 10px 188px; gap: 6px; }
+  #pokequizGame .pokequiz-stage { padding: 8px 10px 10px; }
+  #pokequizGame .pokequiz-silhouette { height: 96px; }
+  #pokequizGame .pokequiz-btn { min-height: 76px; padding: 6px 10px; }
+  #pokequizGame .pokequiz-mini { width: 56px; height: 56px; flex-basis: 56px; }
+  #pokequizGame .poke-note { display: none; }
+  .tutorial-overlay[data-tutorial="pokequiz"] { bottom: 14px; }
+  .tutorial-overlay[data-tutorial="pokequiz"] .tutorial-pill,
+  .tutorial-overlay[data-tutorial="pokerace"] .tutorial-pill {
+    width: min(94vw, 420px);
+    max-width: 94vw;
+    border-radius: 24px;
+    padding: 10px 14px;
+  }
+  .tutorial-overlay[data-tutorial="pokequiz"] .tutorial-text,
+  .tutorial-overlay[data-tutorial="pokerace"] .tutorial-text {
+    font-size: 16px;
+  }
+}
+@media (max-height: 720px) {
+  .tutorial-overlay[data-tutorial="pokequiz"] { visibility: hidden; }
+  #pokequizGame .pokequiz-layout { padding-bottom: 16px; }
+}
+@media (min-width: 700px) and (max-width: 900px) and (min-height: 900px) {
+  #pokequizGame .pokequiz-layout {
+    justify-content: center;
+    gap: 18px;
+    padding: 108px 20px 128px;
+    max-width: 640px;
+  }
+  #pokequizGame .pokequiz-stage {
+    width: min(420px, 78vw);
+    padding: 18px 18px 20px;
+  }
+  #pokequizGame .pokequiz-silhouette {
+    width: min(280px, 52vw);
+    height: 200px;
+  }
+  #pokequizGame .pokequiz-choices { width: min(520px, 100%); gap: 14px; }
+  #pokequizGame .pokequiz-btn { min-height: 88px; padding: 10px 16px; }
+  #pokequizGame .pokequiz-mini { width: 72px; height: 72px; flex-basis: 72px; }
+}
+@media (min-width: 900px) and (max-width: 1100px) and (max-height: 820px) and (min-height: 700px) {
+  #pokequizGame .pokequiz-layout {
+    display: grid;
+    grid-template-columns: minmax(280px, 1fr) minmax(320px, 1fr);
+    grid-template-rows: auto auto 1fr auto;
+    align-items: center;
+    justify-items: center;
+    column-gap: 24px;
+    row-gap: 10px;
+    max-width: 960px;
+    padding: 88px 24px 16px;
+  }
+  #pokequizGame .pokequiz-prompt { grid-column: 1 / -1; }
+  #pokequizGame .pokequiz-round { grid-column: 1 / -1; }
+  #pokequizGame .pokequiz-stage {
+    grid-column: 1;
+    grid-row: 3;
+    width: min(380px, 100%);
+  }
+  #pokequizGame .pokequiz-silhouette {
+    width: min(240px, 100%);
+    height: 168px;
+  }
+  #pokequizGame .pokequiz-choices {
+    grid-column: 2;
+    grid-row: 3;
+    width: 100%;
+    gap: 12px;
+  }
+  #pokequizGame .pokequiz-btn { min-height: 84px; }
+  #pokequizGame .pokequiz-mini { width: 64px; height: 64px; flex-basis: 64px; }
+  #pokequizGame .pokequiz-again { grid-column: 1 / -1; }
+  #pokequizGame .poke-note { grid-column: 1 / -1; }
+  #pokequizGame .pokequiz-layout { padding-bottom: 108px; }
+}
+@media (max-height: 520px) {
+  #pokequizGame { padding: 6px; }
+  #pokequizGame .pokequiz-layout {
+    display: grid;
+    grid-template-columns: minmax(200px, 0.9fr) minmax(240px, 1.1fr);
+    grid-template-rows: auto 1fr auto;
+    align-items: center;
+    justify-items: center;
+    column-gap: 12px;
+    row-gap: 6px;
+    max-width: 100%;
+    padding: 70px 8px 6px;
+  }
+  #pokequizGame .pokequiz-prompt {
+    grid-column: 1 / -1;
+    font-size: 22px;
+    min-height: 0;
+  }
+  #pokequizGame .pokequiz-round { display: none; }
+  #pokequizGame .pokequiz-stage {
+    grid-column: 1;
+    grid-row: 2;
+    width: 100%;
+    padding: 6px 8px 8px;
+  }
+  #pokequizGame .pokequiz-kicker { font-size: 13px; }
+  #pokequizGame .pokequiz-silhouette {
+    width: min(160px, 100%);
+    height: 96px;
+    min-height: 0;
+  }
+  #pokequizGame .pokequiz-choices {
+    grid-column: 2;
+    grid-row: 2;
+    width: 100%;
+    gap: 6px;
+  }
+  #pokequizGame .pokequiz-btn { min-height: 60px; padding: 4px 8px; }
+  #pokequizGame .pokequiz-mini { width: 48px; height: 48px; flex-basis: 48px; }
+  #pokequizGame .pokequiz-name { font-size: 18px; }
+  #pokequizGame .pokequiz-again { grid-column: 1 / -1; min-height: 60px; }
+  #pokequizGame .poke-note { display: none; }
+  #pokequizGame .pokequiz-layout { padding-bottom: 8px; }
+}
+
+/* Food Karts: a landscape phone hid drivers 5–8 and parked the race
+   controls under the fold. The first-visit hint sat on Restart. Keep
+   every driver, kart, and steer button on screen. */
+.tutorial-overlay[data-tutorial="pokerace"] {
+  top: 78px;
+  bottom: auto;
+}
+body:has(#pokeraceDrivers:not([hidden])) .tutorial-overlay[data-tutorial="pokerace"],
+body:has(#pokeraceKarts:not([hidden])) .tutorial-overlay[data-tutorial="pokerace"] {
+  top: auto;
+  bottom: 20px;
+}
+@media (max-width: 699px) {
+  body:has(#pokeraceControls:not([hidden])) #pokeraceGame .pokerace-layout {
+    padding-bottom: 132px;
+  }
+  body:has(#pokeraceControls:not([hidden])) #pokeraceGame .pokerace-stage {
+    height: min(280px, 36vh);
+    min-height: 220px;
+  }
+  body:has(#pokeraceControls:not([hidden])) #pokeraceGame .poke-note {
+    display: none;
+  }
+  body:has(#pokeraceControls:not([hidden])) .tutorial-overlay[data-tutorial="pokerace"] {
+    top: auto;
+    bottom: 12px;
+  }
+  body:has(#pokeraceControls:not([hidden])) .tutorial-overlay[data-tutorial="pokerace"] .tutorial-pill {
+    max-width: min(88vw, 340px);
+  }
+}
+@media (max-height: 720px) {
+  .tutorial-overlay[data-tutorial="pokerace"] {
+    visibility: hidden;
+  }
+}
+@media (min-width: 700px) and (max-width: 900px) and (min-height: 900px) {
+  #pokeraceGame .pokerace-layout {
+    justify-content: center;
+    gap: 16px;
+    padding: 108px 16px 24px;
+    max-width: 720px;
+  }
+  #pokeraceGame .pokerace-pick { min-height: 104px; }
+  #pokeraceGame .pokerace-mini { width: 72px; height: 72px; flex-basis: 72px; }
+  #pokeraceGame .pokerace-kart { min-height: 196px; }
+  #pokeraceGame .pokerace-kart-preview { width: 168px; height: 132px; }
+  #pokeraceGame .pokerace-stage {
+    width: min(640px, 100%);
+    height: min(420px, 42vh);
+  }
+  #pokeraceGame .pokerace-dock { width: min(640px, 100%); }
+  #pokeraceGame .pokerace-steer button { min-height: 84px; font-size: 24px; }
+}
+@media (min-width: 900px) and (max-width: 1100px) and (max-height: 820px) and (min-height: 700px) {
+  #pokeraceGame .pokerace-layout {
+    justify-content: center;
+    padding: 84px 16px 12px;
+    max-width: 920px;
+  }
+  #pokeraceGame .pokerace-pick {
+    flex: 1 1 200px;
+    max-width: 220px;
+    min-height: 88px;
+  }
+  #pokeraceGame .pokerace-stage {
+    width: min(720px, 100%);
+    height: min(340px, 44vh);
+  }
+  #pokeraceGame .pokerace-dock,
+  #pokeraceGame .pokerace-meter { width: min(720px, 100%); }
+  #pokeraceGame .pokerace-steer button { min-height: 76px; }
+}
+@media (max-height: 520px) {
+  #pokeraceGame { padding: 4px 8px; }
+  #pokeraceGame .pokerace-layout {
+    padding: 62px 6px 4px;
+    gap: 6px;
+    max-width: 100%;
+  }
+  #pokeraceGame .pokerace-prompt { font-size: 20px; min-height: 0; }
+  #pokeraceGame #pokeraceDrivers.pokerace-picks {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px;
+  }
+  #pokeraceGame .pokerace-pick {
+    flex: none;
+    max-width: none;
+    min-width: 0;
+    width: auto;
+    min-height: 60px;
+    padding: 4px 6px;
+    gap: 6px;
+  }
+  #pokeraceGame .pokerace-mini { width: 40px; height: 40px; flex-basis: 40px; }
+  #pokeraceGame .pokerace-pick > span:not(.pokerace-mini) {
+    font-size: 14px;
+    line-height: 1.1;
+  }
+  #pokeraceGame #pokeraceKarts.pokerace-picks {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+  #pokeraceGame .pokerace-kart {
+    min-height: 120px;
+    max-width: none;
+    padding: 6px;
+  }
+  #pokeraceGame .pokerace-kart-preview { width: 110px; height: 84px; }
+  #pokeraceGame .pokerace-stage {
+    width: min(520px, 62vw);
+    height: 148px;
+    min-height: 0;
+    border-radius: 18px;
+  }
+  #pokeraceGame .pokerace-player {
+    width: 112px;
+    height: 94px;
+  }
+  #pokeraceGame .pokerace-rider { width: 52px; height: 52px; margin-left: -26px; }
+  #pokeraceGame .pokerace-dock {
+    width: min(520px, 62vw);
+    padding: 6px;
+    gap: 6px;
+  }
+  #pokeraceGame .pokerace-steer button { min-height: 60px; font-size: 18px; }
+  #pokeraceGame .pokerace-restart { min-height: 60px; }
+  body:has(#pokeraceControls:not([hidden])) .tutorial-overlay[data-tutorial="pokerace"] {
+    visibility: hidden;
+  }
+  #pokeraceGame .pokerace-layout:has(#pokeraceStage:not([hidden])) {
+    display: grid;
+    grid-template-columns: minmax(280px, 1.2fr) minmax(240px, 0.8fr);
+    grid-template-rows: auto auto 1fr;
+    align-items: center;
+    column-gap: 10px;
+  }
+  #pokeraceGame .pokerace-layout:has(#pokeraceStage:not([hidden])) .pokerace-prompt {
+    grid-column: 1 / -1;
+  }
+  #pokeraceGame .pokerace-layout:has(#pokeraceStage:not([hidden])) .pokerace-meter {
+    grid-column: 1;
+    width: 100%;
+  }
+  #pokeraceGame .pokerace-layout:has(#pokeraceStage:not([hidden])) .pokerace-stage {
+    grid-column: 1;
+    width: 100%;
+  }
+  #pokeraceGame .pokerace-layout:has(#pokeraceStage:not([hidden])) .pokerace-dock {
+    grid-column: 2;
+    grid-row: 2 / 4;
+    width: 100%;
+  }
+  #pokeraceGame .poke-note { display: none; }
+}
+
+/* Count: the spoken prompt was invisible, iPad left one small picture
+   in a tall field, and a landscape phone clipped the picture. Show the
+   prompt and keep every picture on screen. */
+@media (min-width: 700px) and (max-width: 900px) and (min-height: 900px) {
+  #countGame .count-prompt { margin-top: 108px; font-size: 42px; }
+  #countGame .count-stage { gap: 22px; padding: 16px 20px 28px; }
+  #countGame .count-item {
+    width: 168px;
+    height: 168px;
+    font-size: 96px;
+  }
+  #countGame .count-stage:has(.count-item:only-child) .count-item {
+    width: 240px;
+    height: 240px;
+    font-size: 148px;
+  }
+}
+@media (min-width: 900px) and (max-width: 1100px) and (max-height: 820px) and (min-height: 700px) {
+  #countGame .count-prompt { margin-top: 84px; }
+  #countGame .count-item {
+    width: 148px;
+    height: 148px;
+    font-size: 88px;
+  }
+  #countGame .count-stage:has(.count-item:only-child) .count-item {
+    width: 220px;
+    height: 220px;
+    font-size: 132px;
+  }
+}
+@media (max-height: 520px) {
+  #countGame { padding: 8px; }
+  #countGame .count-prompt {
+    margin-top: 68px;
+    font-size: 24px;
+  }
+  #countGame .count-stage {
+    margin-top: 4px;
+    gap: 10px;
+    padding: 8px 8px 8px;
+    align-items: flex-start;
+    align-content: flex-start;
+  }
+  #countGame .count-item {
+    width: 88px;
+    height: 88px;
+    font-size: 52px;
+    border-width: 4px;
+    border-radius: 18px;
+  }
+  #countGame .count-stage:has(.count-item:only-child) .count-item {
+    width: 132px;
+    height: 132px;
+    font-size: 80px;
   }
 }
