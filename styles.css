@@ -12598,3 +12598,91 @@ html.dark .hub-screen .tile .label { color: #f6efe4; }
     margin-bottom: 4px;
   }
 }
+
+/* Doodle: iPad portrait wraps the eraser under the rainbow, and a
+   landscape phone parks the draw hint on the paints. Keep every brush
+   on one row and the hint in the open canvas. */
+@media (min-width: 700px) and (max-width: 900px) and (min-height: 900px) {
+  #doodleGame .doodle-brushes {
+    gap: 6px;
+    right: 80px;
+  }
+  #doodleGame .doodle-brush {
+    width: 60px;
+    height: 60px;
+  }
+  #doodleGame .doodle-brush.active { transform: scale(1.08); }
+}
+@media (max-height: 520px) {
+  #doodleGame .doodle-hint { top: 78%; }
+  #doodleGame .doodle-brushes,
+  #doodleGame .doodle-sizes { top: 86px; }
+}
+
+/* Music Studio: a landscape phone clips the drums under the header
+   and the bells under the bottom edge, and Song drops off the screen. */
+@media (max-height: 520px) {
+  #musicGame {
+    padding: 86px 8px 6px;
+    gap: 4px;
+    justify-content: flex-start;
+  }
+  #musicGame .music-stage {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 4px 8px;
+    align-items: center;
+  }
+  #musicGame .music-row--drums,
+  #musicGame .music-row--xylo { grid-column: 1 / -1; }
+  #musicGame .music-row { padding: 4px 6px; border-radius: 14px; }
+  #musicGame .music-row-label { display: none; }
+  #musicGame .music-drums { gap: 8px; }
+  #musicGame .music-drum,
+  #musicGame .music-bell {
+    width: 48px;
+    height: 48px;
+  }
+  #musicGame .music-xylo { height: 56px; }
+  #musicGame .music-xylo-bar { min-height: 44px; }
+  #musicGame .music-song-btn {
+    width: 52px;
+    height: 52px;
+    min-width: 52px;
+    min-height: 52px;
+    margin: 0;
+    font-size: 26px;
+  }
+}
+
+/* Listen: a landscape phone parks the ear on the header and drops
+   the pictures off the bottom. Sit the ear beside the choices. */
+@media (max-height: 520px) {
+  #listenGame { padding: 8px; }
+  #listenGame .listen-layout {
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: center;
+    padding: 78px 10px 8px;
+    gap: 12px;
+  }
+  #listenGame .listen-prompt {
+    font-size: 72px;
+    padding: 4px 8px;
+    flex: 0 0 auto;
+  }
+  #listenGame .listen-choices {
+    flex: 1 1 auto;
+    gap: 10px;
+    flex-wrap: nowrap;
+  }
+  #listenGame .listen-choice,
+  #listenGame .listen-choices--easy .listen-choice {
+    width: 108px;
+    height: 108px;
+    font-size: 60px;
+    border-width: 5px;
+    border-radius: 20px;
+  }
+}
