@@ -12686,3 +12686,149 @@ html.dark .hub-screen .tile .label { color: #f6efe4; }
     border-radius: 20px;
   }
 }
+
+/* Match: iPad portrait parks the choices far below the picture.
+   A landscape phone drops those choices off the bottom. Sit the
+   picture beside the choices so every tap stays on screen. */
+@media (min-width: 700px) and (max-width: 900px) and (min-height: 900px) {
+  #matchGame .match-layout {
+    justify-content: center;
+    gap: 32px;
+    padding: 112px 20px 36px;
+  }
+  #matchGame .match-target-item {
+    font-size: 148px;
+    padding: 12px 28px;
+  }
+  #matchGame .match-choice {
+    width: 176px;
+    height: 176px;
+    font-size: 104px;
+  }
+}
+@media (min-width: 700px) and (max-height: 820px) {
+  #matchGame .match-layout {
+    justify-content: center;
+    gap: 16px;
+    padding: 88px 16px 16px;
+  }
+  #matchGame .match-target-item { font-size: min(150px, 22vh); }
+  #matchGame .match-choice {
+    width: min(188px, 24vh);
+    height: min(188px, 24vh);
+    font-size: min(112px, 14vh);
+  }
+}
+@media (max-height: 520px) {
+  #matchGame { padding: 8px; }
+  #matchGame .match-layout {
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: center;
+    padding: 78px 10px 8px;
+    gap: 12px;
+  }
+  #matchGame .match-target-item {
+    font-size: 72px;
+    padding: 6px 14px;
+    border-width: 5px;
+    border-radius: 20px;
+  }
+  #matchGame .match-choices {
+    flex: 0 0 auto;
+    flex-wrap: nowrap;
+    gap: 10px;
+  }
+  #matchGame .match-choice {
+    flex: 0 0 108px;
+    width: 108px;
+    height: 108px;
+    font-size: 60px;
+    border-width: 5px;
+    border-radius: 20px;
+  }
+}
+
+/* Memory: a landscape phone hangs the second row of cards off the
+   bottom, and later boards climb under the header. Keep every card
+   on screen and at least a finger wide. */
+@media (min-width: 700px) and (max-width: 1100px) and (min-height: 900px) {
+  #memoryGame .memory-board { margin-top: 108px; }
+  #memoryGame .memory-board--2 { max-width: 560px; }
+  #memoryGame .memory-board--2 .memory-card { min-height: 60px; }
+}
+@media (max-height: 520px) {
+  #memoryGame { padding: 6px 10px; }
+  #memoryGame .memory-board {
+    margin-top: 78px;
+    gap: 8px;
+    padding: 4px;
+  }
+  #memoryGame .memory-board--2 {
+    grid-template-columns: repeat(4, 1fr);
+    width: min(600px, 92vw);
+    max-width: min(600px, 92vw);
+  }
+  #memoryGame .memory-board--3 {
+    grid-template-columns: repeat(6, 1fr);
+    width: min(780px, 94vw);
+    max-width: min(780px, 94vw);
+  }
+  #memoryGame .memory-board--4 {
+    grid-template-columns: repeat(4, 1fr);
+    width: min(460px, 78vw);
+    max-width: min(460px, 78vw);
+  }
+  #memoryGame .memory-face { font-size: 44px; border-radius: 14px; }
+  #memoryGame .memory-board--2 .memory-face { font-size: 56px; }
+  #memoryGame .memory-board--3 .memory-face { font-size: 48px; }
+}
+
+/* Pattern: iPad portrait leaves a long empty stretch under the row.
+   A landscape phone clips the choices. Keep the row and the three
+   pictures together on screen. */
+@media (min-width: 700px) and (max-width: 900px) and (min-height: 900px) {
+  #patternGame .pattern-layout {
+    justify-content: center;
+    gap: 32px;
+    padding: 112px 16px 36px;
+  }
+  #patternGame .pattern-choice {
+    width: 168px;
+    height: 168px;
+    font-size: 96px;
+  }
+}
+@media (max-height: 520px) {
+  #patternGame { padding: 8px; }
+  #patternGame .pattern-layout {
+    justify-content: center;
+    align-content: center;
+    padding: 76px 10px 8px;
+    gap: 10px;
+  }
+  #patternGame .pattern-seq {
+    padding: 6px 10px;
+    gap: 6px;
+    border-width: 4px;
+    border-radius: 16px;
+  }
+  #patternGame .pattern-cell,
+  #patternGame .pattern-seq--easy .pattern-cell {
+    width: 52px;
+    height: 52px;
+    font-size: 34px;
+  }
+  #patternGame .pattern-choices {
+    flex-wrap: nowrap;
+    gap: 10px;
+  }
+  #patternGame .pattern-choice {
+    width: 104px;
+    height: 104px;
+    font-size: 58px;
+    border-width: 5px;
+    border-radius: 18px;
+  }
+}
