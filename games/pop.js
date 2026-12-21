@@ -192,7 +192,7 @@
       b.dataset.lane = String(lane);
       b.style.left = lane + "%";
       b.classList.add("balloon--still");
-      b.style.top = (12 + Math.random() * 55) + "%";
+      b.dataset.still = "1";
     } else {
       // Spread balloons out sideways so two never launch on top of each
       // other (they are tap targets, and a toddler should be able to pick
@@ -274,6 +274,24 @@
     });
 
     area.appendChild(b);
+    // Keep a still balloon fully inside the playfield. A short screen
+    // used to park the knot under the streak badge or off the bottom.
+    if (b.dataset.still) {
+      const areaH = area.clientHeight || 0;
+      const areaW = area.clientWidth || 0;
+      const balloonH = b.offsetHeight || 0;
+      const balloonW = b.offsetWidth || 0;
+      if (areaH > 8 && balloonH > 0 && areaW > 8 && balloonW > 0) {
+        const maxTop = Math.max(0, areaH - balloonH);
+        const leftPct = parseFloat(b.style.left) || 0;
+        const maxLeft = Math.max(0, areaW - balloonW);
+        const leftPx = Math.min(maxLeft, Math.max(0, (leftPct / 100) * areaW - balloonW / 2));
+        b.style.left = Math.round(leftPx) + "px";
+        b.style.top = Math.round(Math.random() * maxTop) + "px";
+      } else {
+        b.style.top = (12 + Math.random() * 55) + "%";
+      }
+    }
 
     // Floated off the top. Cleared on stop so a leftover balloon cannot
     // score or spawn another one after the kid has left.
