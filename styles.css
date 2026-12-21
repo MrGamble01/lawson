@@ -14909,3 +14909,252 @@ body:has(#pokeraceKarts:not([hidden])) .tutorial-overlay[data-tutorial="pokerace
     font-size: 46px;
   }
 }
+
+/* Blocks, Sticker Scene, and Stickers: the spoken shape was invisible,
+   iPad left small cards, a landscape phone clipped Blocks and hid the
+   sticker book, and Scene's tray sat under the first-visit hint. Show
+   the question, grow the iPad taps, and keep every control on screen. */
+#blocksGame .blocks-prompt {
+  position: static;
+  width: auto;
+  height: auto;
+  max-width: calc(100% - 24px);
+  padding: 0 16px;
+  margin: 0;
+  overflow: visible;
+  clip: auto;
+  white-space: normal;
+  border: 0;
+  font-size: clamp(26px, 4.4vw, 40px);
+  font-weight: bold;
+  text-align: center;
+  color: #5c3d00;
+}
+#blocksGame .blocks-sample,
+#blocksGame .block-btn { flex-shrink: 0; }
+#blocksGame .blocks-layout { padding-bottom: 168px; }
+#sceneGame .scene-switch,
+#sceneGame .scene-clear {
+  top: 10px;
+  width: 72px;
+  height: 72px;
+  min-width: 72px;
+  min-height: 72px;
+}
+#sceneGame .scene-clear { left: 96px; }
+.tutorial-overlay[data-tutorial="scene"] { bottom: 140px; }
+.tutorial-overlay[data-tutorial="blocks"] { bottom: 20px; }
+@media (min-width: 700px) and (max-width: 900px) and (min-height: 900px) {
+  #blocksGame .blocks-layout { padding: 112px 20px 140px; gap: 24px; }
+  #blocksGame .blocks-prompt { font-size: 40px; }
+  #blocksGame .blocks-sample {
+    width: 248px;
+    height: 248px;
+  }
+  #blocksGame .block-btn {
+    width: 188px;
+    height: 188px;
+    min-width: 188px;
+    min-height: 188px;
+  }
+  #blocksGame .blocks-choices--easy .block-btn {
+    width: 240px;
+    height: 240px;
+    min-width: 240px;
+    min-height: 240px;
+  }
+  #sceneGame .scene-switch,
+  #sceneGame .scene-clear {
+    width: 76px;
+    height: 76px;
+    min-width: 76px;
+    min-height: 76px;
+    font-size: 34px;
+  }
+  #sceneGame .scene-tray { height: 148px; }
+  #sceneGame .scene-placed { inset: 0 0 148px 0; }
+  #sceneGame .scene-sticker-source {
+    width: 96px;
+    height: 96px;
+    font-size: 56px;
+    border-radius: 20px;
+  }
+  #sceneGame .scene-tray-inner { gap: 12px; padding: 18px 16px; }
+  .tutorial-overlay[data-tutorial="scene"] { bottom: 164px; }
+  #stickersGame .stickers-header { margin-top: 96px; }
+  #stickersGame .stickers-header h2::before { font-size: 64px; }
+  #stickersGame .stickers-count {
+    min-height: 60px;
+    font-size: 32px;
+    padding: 8px 20px;
+  }
+  #stickersGame .stickers-progress { height: 22px; }
+  #stickersGame .sticker-grid {
+    grid-template-columns: repeat(auto-fill, minmax(148px, 1fr));
+    gap: 16px;
+  }
+  #stickersGame .sticker-card {
+    min-width: 148px;
+    min-height: 148px;
+    padding: 16px 12px;
+  }
+  #stickersGame .sticker-card-emoji { font-size: 84px; }
+  #stickersGame .sticker-empty { padding: 28px 24px; }
+  #stickersGame .sticker-empty-icon {
+    width: 140px;
+    height: 196px;
+  }
+}
+@media (min-width: 900px) and (max-width: 1100px) and (max-height: 820px) and (min-height: 700px) {
+  #blocksGame .blocks-layout { padding: 92px 20px 140px; gap: 16px; }
+  #blocksGame .blocks-prompt { font-size: 34px; }
+  #blocksGame .blocks-sample {
+    width: 200px;
+    height: 200px;
+  }
+  #blocksGame .block-btn {
+    width: 168px;
+    height: 168px;
+    min-width: 168px;
+    min-height: 168px;
+  }
+  #blocksGame .blocks-choices--easy .block-btn {
+    width: 200px;
+    height: 200px;
+    min-width: 200px;
+    min-height: 200px;
+  }
+  #sceneGame .scene-switch,
+  #sceneGame .scene-clear {
+    width: 72px;
+    height: 72px;
+    min-width: 72px;
+    min-height: 72px;
+    font-size: 32px;
+  }
+  #sceneGame .scene-tray { height: 132px; }
+  #sceneGame .scene-placed { inset: 0 0 132px 0; }
+  #sceneGame .scene-sticker-source {
+    width: 88px;
+    height: 88px;
+    font-size: 50px;
+  }
+  #sceneGame .scene-tray-inner { padding: 16px; }
+  .tutorial-overlay[data-tutorial="scene"] { bottom: 148px; }
+  #stickersGame .stickers-header { margin-top: 88px; margin-bottom: 8px; }
+  #stickersGame .stickers-progress { height: 20px; margin-bottom: 10px; }
+  #stickersGame .sticker-empty {
+    padding: 12px 20px;
+    gap: 6px;
+    margin: 4px 4px 10px;
+  }
+  #stickersGame .sticker-empty-icon {
+    width: 88px;
+    height: 120px;
+  }
+  #stickersGame .sticker-grid {
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 12px;
+  }
+  #stickersGame .sticker-card {
+    min-height: 128px;
+  }
+  #stickersGame .sticker-card-emoji { font-size: 72px; }
+}
+@media (max-height: 720px) {
+  .tutorial-overlay[data-tutorial="blocks"],
+  .tutorial-overlay[data-tutorial="scene"] { visibility: hidden; }
+  #blocksGame .blocks-layout { padding-bottom: 20px; }
+}
+@media (max-width: 520px) {
+  #blocksGame .blocks-layout { padding: 88px 12px 140px; gap: 16px; }
+  #blocksGame .blocks-prompt { font-size: 28px; }
+}
+@media (max-height: 520px) {
+  #blocksGame { padding: 8px; }
+  #blocksGame .blocks-layout {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-content: flex-start;
+    justify-content: center;
+    padding: 64px 12px 16px;
+    gap: 8px 16px;
+  }
+  #blocksGame .blocks-prompt {
+    flex: 1 0 100%;
+    font-size: 22px;
+  }
+  #blocksGame .blocks-sample {
+    width: 112px;
+    height: 112px;
+  }
+  #blocksGame .blocks-choices {
+    flex: 0 1 auto;
+    width: auto;
+    flex-wrap: nowrap;
+    gap: 10px;
+  }
+  #blocksGame .block-btn,
+  #blocksGame .blocks-choices--easy .block-btn {
+    width: 112px;
+    height: 112px;
+    min-width: 112px;
+    min-height: 112px;
+  }
+  #sceneGame .scene-switch,
+  #sceneGame .scene-clear {
+    top: 8px;
+    width: 60px;
+    height: 60px;
+    min-width: 60px;
+    min-height: 60px;
+    font-size: 26px;
+  }
+  #sceneGame .scene-clear { left: 94px; }
+  #sceneGame .scene-tray { height: 96px; }
+  #sceneGame .scene-placed { inset: 0 0 96px 0; }
+  #sceneGame .scene-sticker-source {
+    width: 72px;
+    height: 72px;
+    font-size: 40px;
+  }
+  #sceneGame .scene-tray-inner { padding: 10px 12px; gap: 8px; }
+  #stickersGame { padding: 8px; }
+  #stickersGame .stickers-header {
+    margin-top: 64px;
+    margin-bottom: 6px;
+    gap: 10px;
+  }
+  #stickersGame .stickers-header h2::before { font-size: 36px; }
+  #stickersGame .stickers-count {
+    min-height: 44px;
+    font-size: 20px;
+    padding: 4px 12px;
+  }
+  #stickersGame .stickers-progress {
+    height: 12px;
+    margin-bottom: 8px;
+  }
+  #stickersGame .sticker-empty { display: none; }
+  #stickersGame .sticker-grid {
+    grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+    gap: 8px;
+  }
+  #stickersGame .sticker-card {
+    min-height: 88px;
+    padding: 8px;
+  }
+  #stickersGame .sticker-card-emoji { font-size: 48px; }
+  body:has(#blocksGame.active) .sticker-toast,
+  body:has(#sceneGame.active) .sticker-toast,
+  body:has(#stickersGame.active) .sticker-toast {
+    padding: 6px 10px;
+    min-width: 0;
+  }
+}
+@media (min-width: 1101px) {
+  #blocksGame .blocks-layout {
+    justify-content: flex-start;
+    padding: 100px 20px 28px;
+  }
+}
