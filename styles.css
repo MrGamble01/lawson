@@ -12424,8 +12424,9 @@ html.dark #dollhouseGame .dh-title,
 }
 
 /* iPad mini landscape is wide and short, so the dino's square face
-   (capped at 460px) plus the bath tools ran 12px past the screen. */
-@media (max-height: 820px) and (min-width: 700px) {
+   (capped at 460px) plus the bath tools ran 12px past the screen.
+   Landscape phones stay out of this rule: 46vh crushed the towel. */
+@media (max-height: 820px) and (min-height: 521px) and (min-width: 700px) {
   .dino-stage {
     width: min(72vw, 46vh, 380px);
     margin-top: 52px;
@@ -14662,4 +14663,249 @@ body:has(#pokeraceKarts:not([hidden])) .tutorial-overlay[data-tutorial="pokerace
 @media (max-height: 520px) and (min-width: 700px) {
   .dh-door { min-height: 52px; }
   .dh-doors { grid-auto-rows: minmax(52px, 1fr); }
+}
+
+/* Pop, Whack, and Baby Dino: iPad balloons, holes, and bath tools grow
+   for a finger. A landscape phone keeps Home off the holes, keeps the
+   towel a full tap, and parks balloons below the mode tabs. */
+#dinoGame .dino-bath-tool {
+  min-width: 60px;
+  min-height: 60px;
+  flex-shrink: 0;
+}
+@media (min-width: 700px) and (max-width: 900px) and (min-height: 900px) {
+  #popGame .mode-tabs { top: 96px; }
+  #popGame .mode-tab {
+    width: 76px;
+    height: 76px;
+    min-width: 76px;
+    min-height: 76px;
+    font-size: 38px;
+  }
+  #popGame .target-banner {
+    top: 184px;
+    min-width: 108px;
+    min-height: 108px;
+  }
+  #popGame .target-banner::before { font-size: 72px; }
+  #popGame .pop-area {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 188px;
+    bottom: 72px;
+    width: auto;
+    height: auto;
+  }
+  #popGame:has(#popPrompt:not([hidden])) .pop-area { top: 304px; }
+  #popGame .balloon {
+    width: clamp(128px, 18vw, 176px);
+    height: clamp(180px, 25vw, 246px);
+  }
+  #popGame .balloon--goal {
+    width: clamp(164px, 24vw, 220px);
+    height: clamp(230px, 34vw, 308px);
+  }
+  #whackGame .whack-grid {
+    margin-top: 100px;
+    max-width: 760px;
+    gap: 24px;
+    padding: 8px 12px 20px;
+  }
+  #whackGame .whack-critter { font-size: clamp(72px, 12vw, 120px); }
+  #whackGame .whack-critter--easy { font-size: clamp(120px, 22vw, 180px); }
+  #dinoGame .dino-stage {
+    width: min(78vw, 540px);
+    margin-top: 72px;
+    gap: 16px;
+  }
+  #dinoGame .dino-bath-tool {
+    width: 112px;
+    height: 112px;
+    font-size: 64px;
+  }
+  #dinoGame .dino-shower { width: 112px; }
+  #dinoGame .dino-shower-head { font-size: 80px; }
+}
+@media (min-width: 900px) and (max-width: 1100px) and (max-height: 820px) and (min-height: 700px) {
+  #popGame .mode-tabs { top: 92px; }
+  #popGame .mode-tab {
+    width: 72px;
+    height: 72px;
+    min-width: 72px;
+    min-height: 72px;
+    font-size: 36px;
+  }
+  #popGame .target-banner {
+    top: 172px;
+    min-width: 100px;
+    min-height: 100px;
+  }
+  #popGame .pop-area {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 176px;
+    bottom: 84px;
+    width: auto;
+    height: auto;
+  }
+  #popGame:has(#popPrompt:not([hidden])) .pop-area { top: 284px; }
+  #popGame .balloon {
+    width: clamp(112px, 14vw, 156px);
+    height: clamp(156px, 20vw, 218px);
+  }
+  #popGame .balloon--goal {
+    width: clamp(140px, 17vw, 184px);
+    height: clamp(196px, 24vw, 258px);
+  }
+  #whackGame .whack-grid {
+    margin-top: 96px;
+    max-width: 980px;
+    gap: 24px;
+    padding: 4px 16px 12px;
+  }
+  #dinoGame .dino-stage {
+    width: min(52vh, 430px);
+    margin-top: 64px;
+    gap: 10px;
+  }
+  #dinoGame .dino-bath-tool {
+    width: 84px;
+    height: 84px;
+    font-size: 46px;
+  }
+  #dinoGame .dino-shower { width: 96px; }
+  #dinoGame .dino-shower-head { font-size: 68px; }
+}
+@media (max-height: 720px) {
+  .tutorial-overlay[data-tutorial="whack"],
+  .tutorial-overlay[data-tutorial="dino"] { visibility: hidden; }
+}
+@media (max-width: 520px) {
+  #popGame .pop-area {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 236px;
+    bottom: 68px;
+    width: auto;
+    height: auto;
+  }
+  #popGame:has(#popPrompt:not([hidden])) .pop-area { top: 264px; }
+}
+@media (max-height: 520px) {
+  #popGame { padding: 0; }
+  #popGame .mode-tabs {
+    top: 78px;
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
+    width: auto;
+  }
+  #popGame .mode-tab {
+    width: 56px;
+    height: 56px;
+    min-width: 56px;
+    min-height: 56px;
+    font-size: 28px;
+  }
+  #popGame .target-banner {
+    top: 138px;
+    min-width: 64px;
+    min-height: 64px;
+    padding: 4px 10px;
+  }
+  #popGame .target-banner::before { font-size: 40px; }
+  #popGame .pop-area {
+    position: absolute;
+    left: 0;
+    right: 88px;
+    top: 140px;
+    bottom: 4px;
+    width: auto;
+    height: auto;
+  }
+  #popGame:has(#popPrompt:not([hidden])) .pop-area { top: 200px; }
+  #popGame .balloon {
+    width: 60px;
+    height: 84px;
+  }
+  #popGame .balloon--goal {
+    width: 68px;
+    height: 88px;
+  }
+  #popGame .badge--streak {
+    right: 8px;
+    bottom: 8px;
+  }
+  .tutorial-overlay[data-tutorial="pop"] { top: 142px; }
+  #whackGame {
+    padding: 4px;
+    justify-content: flex-end;
+  }
+  #whackGame .whack-grid {
+    margin-top: 0;
+    gap: 8px;
+    padding: 86px 8px 6px;
+    max-width: none;
+    height: 100%;
+    align-content: stretch;
+  }
+  #whackGame .whack-hole { aspect-ratio: auto; min-height: 0; }
+  #whackGame .whack-critter { font-size: 52px; }
+  #whackGame .whack-critter--easy { font-size: 60px; }
+  #whackGame .home-btn,
+  #whackGame .badge,
+  #whackGame .badge--best {
+    z-index: 12;
+  }
+  .tutorial-overlay[data-tutorial="whack"] { visibility: hidden; }
+  #dinoGame {
+    justify-content: flex-end;
+    padding: 4px 8px 8px;
+  }
+  #dinoGame .dino-stage {
+    width: min(42vw, 168px);
+    margin-top: 0;
+    gap: 4px;
+  }
+  #dinoGame .dino-bath-tool {
+    width: 60px;
+    height: 60px;
+    min-width: 60px;
+    font-size: 32px;
+    padding: 4px;
+  }
+  #dinoGame .dino-shower {
+    top: 0;
+    width: 72px;
+  }
+  #dinoGame .dino-shower-head { font-size: 44px; }
+  #dinoGame .dino-shower-hose { height: 16px; }
+  .tutorial-overlay[data-tutorial="dino"] { visibility: hidden; }
+}
+@media (min-width: 1101px) {
+  #popGame .pop-area {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 140px;
+    bottom: 76px;
+    width: auto;
+    height: auto;
+  }
+  #popGame:has(#popPrompt:not([hidden])) .pop-area { top: 228px; }
+}
+@media (min-width: 1101px) and (max-height: 860px) and (min-height: 700px) {
+  #dinoGame .dino-stage {
+    width: min(50vh, 420px);
+    margin-top: 60px;
+    gap: 10px;
+  }
+  #dinoGame .dino-bath-tool {
+    width: 84px;
+    height: 84px;
+    font-size: 46px;
+  }
 }
