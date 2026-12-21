@@ -14220,3 +14220,268 @@ body:has(#pokeraceKarts:not([hidden])) .tutorial-overlay[data-tutorial="pokerace
     min-width: 0;
   }
 }
+
+/* Cupcakes: the spoken question was invisible, iPad left the sample under
+   the first-visit hint, and a landscape phone clipped the cupcakes. Show
+   the question, grow the cards, and keep every cupcake on screen. */
+#cupcakesGame .cupcakes-prompt {
+  position: static;
+  width: auto;
+  height: auto;
+  max-width: calc(100% - 24px);
+  padding: 0 16px;
+  margin: 0;
+  overflow: visible;
+  clip: auto;
+  white-space: normal;
+  border: 0;
+  font-size: clamp(26px, 4.4vw, 40px);
+  font-weight: bold;
+  text-align: center;
+  color: #5c3d00;
+}
+#cupcakesGame .cupcakes-sample,
+#cupcakesGame .cupcakes-btn { flex-shrink: 0; }
+#cupcakesGame .cupcakes-layout { padding-bottom: 168px; }
+@media (min-width: 700px) and (max-width: 900px) and (min-height: 900px) {
+  #cupcakesGame .cupcakes-layout { padding: 112px 20px 140px; gap: 24px; }
+  #cupcakesGame .cupcakes-prompt { font-size: 40px; }
+  #cupcakesGame .cupcakes-sample {
+    width: 248px;
+    height: 220px;
+  }
+  #cupcakesGame .cupcakes-btn {
+    width: 188px;
+    height: 188px;
+    min-width: 188px;
+    min-height: 188px;
+  }
+  #cupcakesGame .cupcakes-choices--easy .cupcakes-btn {
+    width: 240px;
+    height: 240px;
+  }
+}
+@media (min-width: 900px) and (max-width: 1100px) and (max-height: 820px) and (min-height: 700px) {
+  #cupcakesGame .cupcakes-layout { padding: 92px 20px 140px; gap: 16px; }
+  #cupcakesGame .cupcakes-prompt { font-size: 34px; }
+  #cupcakesGame .cupcakes-sample {
+    width: 200px;
+    height: 176px;
+  }
+  #cupcakesGame .cupcakes-btn {
+    width: 168px;
+    height: 168px;
+    min-width: 168px;
+    min-height: 168px;
+  }
+  #cupcakesGame .cupcakes-choices--easy .cupcakes-btn {
+    width: 200px;
+    height: 200px;
+  }
+}
+@media (max-height: 720px) {
+  .tutorial-overlay[data-tutorial="cupcakes"] { visibility: hidden; }
+  #cupcakesGame .cupcakes-layout { padding-bottom: 20px; }
+}
+@media (max-height: 520px) {
+  #cupcakesGame { padding: 8px; }
+  #cupcakesGame .cupcakes-layout {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 56px 12px 16px;
+    gap: 6px;
+  }
+  #cupcakesGame .cupcakes-prompt {
+    font-size: 22px;
+  }
+  #cupcakesGame .cupcakes-sample {
+    width: 96px;
+    height: 84px;
+  }
+  #cupcakesGame .cupcakes-choices {
+    flex-wrap: nowrap;
+    gap: 10px;
+  }
+  #cupcakesGame .cupcakes-btn,
+  #cupcakesGame .cupcakes-choices--easy .cupcakes-btn {
+    width: 112px;
+    height: 112px;
+    min-width: 112px;
+    min-height: 112px;
+  }
+  body:has(#cupcakesGame.active) .sticker-toast {
+    padding: 6px 10px;
+    min-width: 0;
+  }
+  body:has(#cupcakesGame.active) .sticker-toasts,
+  body:has(#storyGame.active) .sticker-toasts,
+  body:has(#peekabooGame.active) .sticker-toasts {
+    top: 58px;
+    bottom: auto;
+  }
+}
+
+/* Story: iPad hint buttons grow for a finger. A landscape phone collapsed
+   the scene under the words, so the duck and wave were clipped. Keep every
+   character on screen and the two hint buttons clear of the bubble. Three
+   friends on one page sit closer, so those pages use a slightly smaller
+   glyph and the tap boxes stay apart. */
+#storyGame .story-character {
+  min-width: 60px;
+  min-height: 60px;
+}
+#storyGame .story-stage { min-height: 0; }
+@media (max-width: 430px) {
+  #storyGame .story-stage:has(.story-character:nth-child(3)) .story-character {
+    font-size: 56px;
+  }
+}
+@media (max-width: 380px) {
+  #storyGame .story-stage:has(.story-character:nth-child(3)) .story-character {
+    font-size: 52px;
+  }
+}
+@media (min-width: 700px) and (max-width: 900px) and (min-height: 900px) {
+  #storyGame .story-stage { margin-top: 108px; }
+  #storyGame .story-character { font-size: 188px; }
+  #storyGame .story-stage:has(.story-character:nth-child(3)) .story-character {
+    font-size: 112px;
+  }
+  #storyGame button.story-hint {
+    width: 76px;
+    height: 76px;
+    min-width: 76px;
+    min-height: 76px;
+    font-size: 36px;
+  }
+  #storyGame .story-text { font-size: 32px; }
+  #storyGame .story-bubble { padding: 20px 24px 16px; }
+}
+@media (min-width: 900px) and (max-width: 1100px) and (max-height: 820px) and (min-height: 700px) {
+  #storyGame .story-stage { margin-top: 92px; }
+  #storyGame .story-character { font-size: 168px; }
+  #storyGame .story-stage:has(.story-character:nth-child(3)) .story-character {
+    font-size: 148px;
+  }
+  #storyGame button.story-hint {
+    width: 72px;
+    height: 72px;
+    min-width: 72px;
+    min-height: 72px;
+    font-size: 34px;
+  }
+  #storyGame .story-text { font-size: 28px; }
+}
+@media (max-height: 520px) {
+  #storyGame { padding: 8px; }
+  #storyGame .home-btn {
+    width: 60px;
+    min-width: 60px;
+    height: 60px;
+  }
+  #storyGame .home-btn .nav-word { font-size: 32px; }
+  #storyGame .story-counter {
+    top: 8px;
+    right: 10px;
+    padding: 4px 12px;
+  }
+  #storyGame .story-stage { margin-top: 64px; }
+  #storyGame .story-character { font-size: 72px; }
+  #storyGame .story-bubble {
+    padding: 8px 14px 8px;
+    margin: 4px 0 0;
+    border-width: 4px;
+  }
+  #storyGame .story-text { font-size: 18px; line-height: 1.25; }
+  #storyGame .story-hints { margin-top: 4px; gap: 10px; }
+  #storyGame button.story-hint {
+    width: 60px;
+    height: 60px;
+    min-width: 60px;
+    min-height: 60px;
+    font-size: 28px;
+  }
+  body:has(#storyGame.active) .sticker-toast {
+    padding: 6px 10px;
+    min-width: 0;
+  }
+}
+
+/* Peekaboo: iPad left small blankets over a long empty stretch, the
+   first-visit hint covered the blankets on a phone, and a landscape phone
+   sat the friend on the badges. Grow the blankets and keep every blanket
+   on screen. */
+#peekabooGame .peek-prompt,
+#peekabooGame .peek-blanket { flex-shrink: 0; }
+#peekabooGame .peek-layout { padding-bottom: 168px; }
+@media (min-width: 700px) and (max-width: 900px) and (min-height: 900px) {
+  #peekabooGame .peek-layout { padding: 112px 20px 140px; gap: 28px; }
+  #peekabooGame .peek-prompt {
+    min-height: 128px;
+    min-width: 128px;
+    padding: 12px 22px;
+  }
+  #peekabooGame .peek-who { font-size: 112px; }
+  #peekabooGame .peek-blanket {
+    width: 220px;
+    height: 260px;
+    min-width: 220px;
+    min-height: 260px;
+  }
+  #peekabooGame .peek-blankets:has(.peek-blanket:nth-child(2):last-child) .peek-blanket {
+    width: 260px;
+    min-width: 260px;
+  }
+  #peekabooGame .peek-friend { font-size: 104px; }
+}
+@media (min-width: 900px) and (max-width: 1100px) and (max-height: 820px) and (min-height: 700px) {
+  #peekabooGame .peek-layout { padding: 92px 20px 140px; gap: 18px; }
+  #peekabooGame .peek-prompt {
+    min-height: 112px;
+    min-width: 112px;
+  }
+  #peekabooGame .peek-who { font-size: 96px; }
+  #peekabooGame .peek-blanket {
+    width: 200px;
+    height: 220px;
+    min-width: 200px;
+    min-height: 220px;
+  }
+  #peekabooGame .peek-blankets:has(.peek-blanket:nth-child(2):last-child) .peek-blanket {
+    width: 230px;
+    min-width: 230px;
+  }
+  #peekabooGame .peek-friend { font-size: 92px; }
+}
+@media (max-height: 720px) {
+  .tutorial-overlay[data-tutorial="peekaboo"] { visibility: hidden; }
+  #peekabooGame .peek-layout { padding-bottom: 20px; }
+}
+@media (max-height: 520px) {
+  #peekabooGame { padding: 8px; }
+  #peekabooGame .peek-layout {
+    padding: 64px 12px 16px;
+    gap: 8px;
+  }
+  #peekabooGame .peek-prompt {
+    min-height: 72px;
+    min-width: 72px;
+    padding: 4px 12px;
+  }
+  #peekabooGame .peek-who { font-size: 52px; }
+  #peekabooGame .peek-blankets { gap: 12px; }
+  #peekabooGame .peek-blanket,
+  #peekabooGame .peek-blankets:has(.peek-blanket:nth-child(2):last-child) .peek-blanket {
+    width: 132px;
+    height: 120px;
+    min-width: 120px;
+    min-height: 120px;
+  }
+  #peekabooGame .peek-friend { font-size: 48px; top: 0; }
+  body:has(#peekabooGame.active) .sticker-toast {
+    padding: 6px 10px;
+    min-width: 0;
+  }
+}
