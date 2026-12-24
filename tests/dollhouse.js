@@ -32,6 +32,12 @@ assert.match(game, /played today/);
 assert.match(game, /dh-today/);
 assert.match(game, /prefersReducedMotion/);
 assert.match(game, /motionOff\(\)/);
+assert.match(game, /plateCake/);
+assert.match(game, /dh-cake-art/);
+assert.match(game, /dh-car/);
+const art = fs.readFileSync(path.join(root, "lib/dollhouse-art.js"), "utf8");
+assert.match(art, /function plateCake/);
+assert.match(art, /plateCake: plateCake/);
 for (const id of ["kitchen", "craft", "music", "bathroom", "garden", "playroom", "bedroom"]) {
   assert.ok(game.includes(id + ":"), "room cue for " + id);
 }
