@@ -9994,7 +9994,15 @@ html.dark #dollhouseGame {
   padding: 6px 18px;
   box-shadow: inset 0 2px 0 rgba(255,255,255,0.65), 0 4px 0 rgba(90,40,20,0.12);
 }
-.dh-kicker { font-size: clamp(18px, 4vw, 26px); }
+.dh-kicker {
+  font-size: clamp(18px, 4vw, 26px);
+  align-self: center;
+  padding: 4px 14px;
+  border-radius: 999px;
+  background: rgba(255, 250, 243, 0.94);
+  color: #5c2e12;
+  box-shadow: 0 2px 0 rgba(90, 40, 20, 0.12);
+}
 .dh-head {
   flex: 0 0 auto;
   min-width: 0;
@@ -10010,7 +10018,7 @@ html.dark #dollhouseGame {
 .dh-head .dh-emoji svg { width: 44px; height: 44px; }
 .dh-room-name { font-size: clamp(18px, 4.2vw, 28px); text-align: left; color: #3a2a22; }
 html.dark #dollhouseGame .dh-title { color: #5c2e12; }
-html.dark #dollhouseGame .dh-kicker,
+html.dark #dollhouseGame .dh-kicker { color: #5c2e12; }
 html.dark #dollhouseGame .dh-room-name { color: #fff6ea; }
 #dollhouseGame button {
   font-family: inherit;
@@ -10075,7 +10083,7 @@ html.dark #dollhouseGame .dh-room-name { color: #fff6ea; }
   background:
     radial-gradient(circle at 50% 30%, #fff 0%, #fff6ea 70%);
 }
-.dh-hero .dh-emoji svg { width: min(42vw, 220px); height: auto; }
+.dh-hero .dh-emoji svg { width: min(48vw, 240px); height: auto; }
 .dh-hero[data-open="yes"] .dh-emoji:last-child svg {
   width: min(50vw, 260px);
   animation: dhPop 0.45s var(--ease-spring);
@@ -10098,7 +10106,7 @@ html.dark #dollhouseGame .dh-room-name { color: #fff6ea; }
   gap: 10px;
 }
 .dh-ear { min-height: 96px; height: 100%; }
-.dh-ear .dh-emoji svg { width: min(28vw, 120px); height: auto; }
+.dh-ear .dh-emoji svg { width: min(34vw, 156px); height: auto; }
 .dh-skip,
 .dh-back,
 .dh-party,
@@ -10472,9 +10480,10 @@ html.dark #dollhouseGame .dh-room-name { color: #fff6ea; }
 .dh-body > .dh-row-2:first-child { flex: 1 1 auto; min-height: 0; }
 .dh-flower { height: 100%; min-height: 64px; }
 #dollhouseStage[data-view="garden"] .dh-flower {
-  background: linear-gradient(180deg, #ebfbee, #b2f2bb);
-  border-color: #2b8a3e;
-  border-radius: 18px 18px 42% 42%;
+  position: relative;
+  background: linear-gradient(180deg, #fffdf8, #ffe7c4);
+  border-color: #6b4a38;
+  border-radius: 18px;
 }
 #dollhouseStage[data-view="garden"] .dh-flower .dh-emoji { flex: 1; width: 100%; height: 72%; min-height: 0; }
 #dollhouseStage[data-view="garden"] .dh-flower .dh-emoji svg { width: 100%; height: 100%; max-width: none; max-height: none; }
@@ -11065,28 +11074,36 @@ html.dark .place-hero-pill .place-label {
 .dh-paint-img { display: none; }
 #dollhouseStage[data-view="kitchen"] .dh-paint {
   background-image: url("assets/art/room-kitchen.webp");
-  background-size: auto 140%;
-  background-position: 46% 96%;
+  bottom: 42%;
+  background-size: cover;
+  background-position: 78% 100%;
 }
 #dollhouseStage[data-view="garden"] .dh-paint {
   background-image: url("assets/art/room-garden.webp");
-  background-size: auto 128%;
-  background-position: 62% 58%;
+  bottom: 16%;
+  background-size: cover;
+  background-position: 6% 36%;
+}
+#dollhouseStage[data-view="garden"] .dh-body {
+  background: linear-gradient(180deg, transparent 0%, transparent 74%, rgba(255, 244, 224, 0.9) 92%);
 }
 #dollhouseStage[data-view="playroom"] .dh-paint {
   background-image: url("assets/art/room-playroom.webp");
-  background-size: auto 132%;
-  background-position: 48% 78%;
+  bottom: 28%;
+  background-size: cover;
+  background-position: 50% 78%;
 }
 #dollhouseStage[data-view="music"] .dh-paint {
   background-image: url("assets/art/room-music.webp");
-  background-size: auto 146%;
-  background-position: 50% 38%;
+  bottom: 46%;
+  background-size: cover;
+  background-position: 50% 18%;
 }
 #dollhouseStage[data-view="bedroom"] .dh-paint {
   background-image: url("assets/art/room-bedroom.webp");
-  background-size: auto 150%;
-  background-position: 54% 44%;
+  bottom: 40%;
+  background-size: cover;
+  background-position: 36% 62%;
 }
 #dollhouseStage[data-view="bathroom"] .dh-paint {
   background-image: url("assets/art/room-bathroom.webp");
@@ -11095,8 +11112,9 @@ html.dark .place-hero-pill .place-label {
 }
 #dollhouseStage[data-view="craft"] .dh-paint {
   background-image: url("assets/art/room-craft.webp");
-  background-size: auto 148%;
-  background-position: 48% 40%;
+  bottom: 42%;
+  background-size: cover;
+  background-position: 58% 72%;
 }
 #dollhouseStage[data-view="mail"] .dh-paint,
 #dollhouseStage[data-view="ears"] .dh-paint,
@@ -11113,10 +11131,10 @@ html.dark .place-hero-pill .place-label {
 .dh-face,
 .dh-ears,
 .dh-kicker,
-.dh-title,
 .dh-doors,
 .dh-hub-extra,
 .dh-facade { position: relative; z-index: 2; }
+.dh-title { position: relative; z-index: 3; }
 #dollhouseStage .dh-doors {
   background: rgba(255, 248, 238, 0.78);
   border: 3px solid rgba(92, 58, 40, 0.28);
@@ -11154,6 +11172,31 @@ html.dark .place-hero-pill .place-label {
 #dollhouseStage[data-view="mail"] .dh-view,
 #dollhouseStage[data-view="ears"] .dh-view,
 #dollhouseStage[data-view="pandy"] .dh-view { padding-top: 72px; }
+#dollhouseStage[data-view="mail"] .dh-paint,
+#dollhouseStage[data-view="ears"] .dh-paint,
+#dollhouseStage[data-view="pandy"] .dh-paint {
+  background-position: center 42%;
+}
+/* The hello cards used to fill the screen and hide the house. Keep them
+   big enough to tap, and leave the facade showing above and around them. */
+#dollhouseStage[data-view="mail"] .dh-hero,
+#dollhouseStage[data-view="pandy"] .dh-hero {
+  flex: 0 1 auto;
+  min-height: min(38vh, 320px);
+  max-height: min(46vh, 400px);
+  margin: auto 8px 8px;
+  background: rgba(255, 250, 243, 0.94);
+}
+#dollhouseStage[data-view="ears"] .dh-face { margin-top: 4px; }
+#dollhouseStage[data-view="ears"] .dh-ears {
+  flex: 0 1 auto;
+  min-height: min(36vh, 280px);
+  max-height: min(42vh, 340px);
+  margin: 8px 0 auto;
+}
+#dollhouseStage[data-view="ears"] .dh-ear {
+  background: rgba(255, 250, 243, 0.94);
+}
 .dh-facade {
   flex: 0 0 auto;
   height: clamp(128px, 24vh, 230px);
@@ -11171,6 +11214,10 @@ html.dark .place-hero-pill .place-label {
   display: block;
 }
 .dh-hub { padding-top: 68px; }
+.dh-hub .dh-facade,
+.dh-hub .dh-title,
+.dh-hub .dh-hub-extra { flex: 0 0 auto; }
+.dh-hub .dh-title { margin: 0 0 4px; }
 .dh-door,
 .dh-door[data-room] {
   background: #fffaf4;
@@ -11318,10 +11365,11 @@ html.dark #dollhouseGame .dh-title,
 .dh-plate {
   position: absolute;
   z-index: 2;
-  left: 62%;
-  top: 36%;
-  width: 30%;
-  height: 24%;
+  left: 52%;
+  top: auto;
+  bottom: 52%;
+  width: 40%;
+  height: 34%;
   display: flex;
   flex-direction: column-reverse;
   align-items: center;
@@ -11329,9 +11377,47 @@ html.dark #dollhouseGame .dh-title,
   gap: 0;
   pointer-events: none;
   background: transparent;
+  overflow: visible;
 }
-.dh-plate .dh-emoji { width: 72%; height: 36%; margin-top: -4%; }
-.dh-plate .dh-emoji svg { width: 100%; height: 100%; max-height: none; animation: none; }
+/* Cake layers stay square. The sticker art sits in a padded 80×80 box, so
+   the plate scales the drawing up until the cake fills the painted plate. */
+.dh-plate .dh-emoji {
+  width: auto;
+  height: min(58%, 176px);
+  max-width: 92%;
+  aspect-ratio: 1 / 1;
+  margin-top: -34%;
+  flex: 0 0 auto;
+  min-width: 0;
+  min-height: 0;
+}
+.dh-plate .dh-emoji svg {
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  animation: none;
+  transform: scale(1.52);
+  transform-origin: 50% 78%;
+}
+/* One composed dessert sits on the painted plate. Stacked glyphs used to
+   overlap into a blob because each picture already fills its own box. */
+.dh-plate:has(.dh-cake-art) {
+  flex-direction: column;
+  justify-content: flex-end;
+}
+.dh-plate .dh-emoji.dh-cake-art {
+  width: min(92%, 220px);
+  height: min(92%, 220px);
+  max-width: 92%;
+  margin-top: 0;
+  aspect-ratio: 1 / 1;
+}
+.dh-plate .dh-emoji.dh-cake-art svg {
+  width: 100%;
+  height: 100%;
+  transform: none;
+  transform-origin: center center;
+}
 .dh-plate.is-party::after {
   content: "✦";
   position: absolute;
@@ -11342,10 +11428,11 @@ html.dark #dollhouseGame .dh-title,
 }
 #dollhouseStage[data-view="craft"] .dh-paper {
   position: absolute;
-  left: 26%;
-  right: 10%;
-  top: 50%;
-  height: 13%;
+  left: 42%;
+  right: 18%;
+  top: auto;
+  bottom: 50%;
+  height: 14%;
   min-height: 0;
   flex: none;
   z-index: 2;
@@ -11355,37 +11442,110 @@ html.dark #dollhouseGame .dh-title,
   pointer-events: none;
 }
 #dollhouseStage[data-view="craft"] .dh-paper::before { display: none; }
-/* On a shorter screen the buttons cover the box, so lift the picture
-   until the cardboard sits above them and park the marks on that flap. */
-@media (max-height: 900px) {
+/* Keep the cardboard flap above the paint dock so marks land on the box. */
+@media (max-width: 520px) {
+  #dollhouseStage[data-view="kitchen"] .dh-paint { background-position: 64% 86%; }
+  #dollhouseStage[data-view="kitchen"] .dh-plate { left: 50%; bottom: 50%; width: 42%; height: 34%; }
+  #dollhouseStage[data-view="craft"] .dh-paper {
+    left: 36%;
+    right: 16%;
+    bottom: 54%;
+    height: 14%;
+  }
+  #dollhouseStage[data-view="bedroom"] .dh-paint { background-position: 22% 58%; }
+  #dollhouseStage[data-view="garden"] .dh-paint { background-position: 0% 32%; }
+  #dollhouseStage[data-view="garden"] .dh-body > .dh-choices.dh-row-2 {
+    left: 46%;
+    right: 3%;
+    top: 60%;
+  }
+}
+@media (max-height: 820px) and (min-width: 700px) {
+  #dollhouseStage[data-view="kitchen"] .dh-paint {
+    bottom: 48%;
+    background-size: cover;
+    background-position: 72% 74%;
+  }
+  #dollhouseStage[data-view="kitchen"] .dh-plate {
+    left: 54%;
+    bottom: 56%;
+    width: 36%;
+    height: 36%;
+  }
+  #dollhouseStage[data-view="kitchen"] .dh-plate .dh-emoji {
+    width: auto;
+    height: min(58%, 156px);
+    max-width: 92%;
+    margin-top: -34%;
+  }
+  #dollhouseStage[data-view="kitchen"] .dh-plate .dh-emoji.dh-cake-art {
+    width: min(92%, 200px);
+    height: min(92%, 200px);
+    margin-top: 0;
+  }
   #dollhouseStage[data-view="craft"] .dh-paint {
-    background-position: 50% 78%;
+    bottom: 54%;
+    background-position: 58% 64%;
   }
   #dollhouseStage[data-view="craft"] .dh-paper {
-    top: auto;
-    height: 88px;
-    min-height: 0;
-    bottom: 322px;
+    left: 40%;
+    right: 20%;
+    bottom: 58%;
+    height: 14%;
   }
-}
-@media (max-height: 900px) and (min-width: 700px) {
-  #dollhouseStage[data-view="craft"] .dh-paper {
-    left: 42%;
-    right: 4%;
+  #dollhouseStage[data-view="bedroom"] .dh-paint {
+    bottom: 50%;
+    background-position: 34% 54%;
   }
-}
-@media (max-width: 520px) and (max-height: 700px) {
-  #dollhouseStage[data-view="craft"] .dh-paper {
-    height: 80px;
-    bottom: 236px;
+  #dollhouseStage[data-view="garden"] .dh-paint {
+    bottom: 20%;
+    background-position: 4% 42%;
+  }
+  #dollhouseStage[data-view="garden"] .dh-body > .dh-choices.dh-row-2 {
+    left: 44%;
+    top: 34%;
+  }
+  #dollhouseStage[data-view="playroom"] .dh-paint {
+    bottom: 38%;
+    background-position: 50% 74%;
+  }
+  #dollhouseStage[data-view="playroom"] .dh-road {
+    bottom: 96px;
+    height: 220px;
+  }
+  #dollhouseStage[data-view="playroom"] .dh-lane .dh-emoji,
+  #dollhouseStage[data-view="playroom"] .dh-lane .dh-emoji svg {
+    width: 140px;
+    height: 92px;
+    max-width: 140px;
+  }
+  #dollhouseStage[data-view="music"] .dh-paint {
+    bottom: 60%;
+    background-position: 50% 28%;
+  }
+  #dollhouseStage[data-view="music"] .dh-pips { margin: 2px 0 4px; }
+  .dh-hub { padding-top: 52px; }
+  .dh-facade { height: clamp(148px, 26vh, 196px); margin: 2px 2px 4px; }
+  .dh-facade-img { object-position: center 36%; }
+  /* Short rooms put the centered title on the kitten's face. Park it beside Home. */
+  #dollhouseGame .dh-room .dh-head {
+    top: 12px;
+    left: 92px;
+    right: auto;
+    transform: none;
+    max-width: calc(100% - 108px);
+  }
+  #dollhouseStage[data-view="mail"] .dh-hero,
+  #dollhouseStage[data-view="pandy"] .dh-hero {
+    min-height: min(34vh, 240px);
+    max-height: min(40vh, 280px);
   }
 }
 @media (max-height: 520px) {
   #dollhouseStage[data-view="craft"] .dh-paper {
-    left: 58%;
-    right: 4%;
-    top: 48%;
-    bottom: auto;
+    left: 42%;
+    right: 16%;
+    bottom: 58%;
     height: 16%;
   }
 }
@@ -11401,10 +11561,23 @@ html.dark #dollhouseGame .dh-title,
 .dh-bfly, .dh-spark { display: none; }
 #dollhouseStage[data-view="garden"] .dh-body > .dh-choices.dh-row-2 {
   position: absolute;
-  left: 16%;
+  left: 44%;
   right: 4%;
-  top: 44%;
+  top: 42%;
   z-index: 3;
+}
+@media (max-width: 520px) {
+  #dollhouseStage[data-view="garden"] .dh-body > .dh-choices.dh-row-2 {
+    left: 46%;
+    right: 3%;
+    top: 60%;
+  }
+}
+@media (max-height: 820px) and (min-width: 700px) {
+  #dollhouseStage[data-view="garden"] .dh-body > .dh-choices.dh-row-2 {
+    left: 44%;
+    top: 34%;
+  }
 }
 .dh-room .dh-body > .dh-row-2:first-child,
 .dh-room .dh-body > .dh-choices {
@@ -11413,31 +11586,48 @@ html.dark #dollhouseGame .dh-title,
   min-height: 0;
 }
 #dollhouseStage[data-view="garden"] .dh-flower {
+  position: relative;
   height: auto;
-  min-height: 48px;
+  min-height: 64px;
   background: linear-gradient(180deg, #fffdf8, #ffe7c4);
+  border-radius: 18px;
+}
+/* The water drop used to stack under the flower and stretch that button. */
+#dollhouseStage[data-view="garden"] .dh-flower .dh-emoji + .dh-emoji {
+  position: absolute;
+  right: 8px;
+  bottom: 6px;
+  width: 28px;
+  height: 28px;
+  min-height: 0;
+}
+#dollhouseStage[data-view="garden"] .dh-flower .dh-emoji + .dh-emoji svg {
+  width: 26px;
+  height: 26px;
+  max-width: 26px;
+  max-height: 26px;
 }
 #dollhouseStage[data-view="garden"] .dh-flower .dh-emoji {
   flex: 0 0 auto;
-  width: 36px;
-  height: 36px;
+  width: 64px;
+  height: 64px;
   min-height: 0;
 }
 #dollhouseStage[data-view="garden"] .dh-flower .dh-emoji svg {
-  width: 34px;
-  height: 34px;
-  max-width: 34px;
-  max-height: 34px;
+  width: 62px;
+  height: 62px;
+  max-width: 62px;
+  max-height: 62px;
 }
 #dollhouseStage[data-view="bathroom"] .dh-tub {
   position: absolute;
-  left: 18%;
-  right: 16%;
-  top: 38%;
-  height: 22%;
+  left: 22%;
+  right: 18%;
+  top: 50%;
+  height: 16%;
   border-radius: 46%;
   background: linear-gradient(160deg, var(--wash, transparent));
-  opacity: 0.62;
+  opacity: 0.4;
   pointer-events: none;
   z-index: 1;
 }
@@ -11470,16 +11660,16 @@ html.dark #dollhouseGame .dh-title,
   animation: none;
 }
 .dh-bubble-1 { left: 6%; top: 28%; }
-.dh-bubble-2 { left: 40%; top: 2%; }
+.dh-bubble-2 { left: 38%; top: 20%; }
 .dh-bubble-3 { right: 4%; top: 24%; }
 .dh-bubble.is-popped { opacity: 0.2; }
 .dh-tub.is-splash { box-shadow: inset 0 0 0 6px rgba(255, 255, 255, 0.65); }
 .dh-notes {
   position: absolute;
-  left: 8%;
-  right: 8%;
-  top: 22%;
-  height: 18%;
+  left: 4%;
+  right: 4%;
+  top: 10%;
+  height: 16%;
   min-height: 0;
   flex: none;
   pointer-events: none;
@@ -11492,9 +11682,10 @@ html.dark #dollhouseGame .dh-title,
   color: #5b21b6;
   text-shadow: 0 2px 0 #fff;
 }
-.dh-note:nth-child(1) { left: 8%; top: 10%; }
-.dh-note:nth-child(2) { left: 46%; top: 0; color: #be185d; }
-.dh-note:nth-child(3) { right: 10%; top: 18%; color: #b45309; }
+/* Park the notes beside Catnip so they do not sit on the face. */
+.dh-note:nth-child(1) { left: 4%; top: 42%; }
+.dh-note:nth-child(2) { right: 6%; left: auto; top: 8%; color: #be185d; }
+.dh-note:nth-child(3) { right: 4%; top: 58%; color: #b45309; }
 #dollhouseGame .dh-row-5 .dh-key:nth-child(5n + 1) { background: linear-gradient(180deg, #fecaca, #fb7185); }
 #dollhouseGame .dh-row-5 .dh-key:nth-child(5n + 2) { background: linear-gradient(180deg, #fde68a, #f59e0b); }
 #dollhouseGame .dh-row-5 .dh-key:nth-child(5n + 3) { background: linear-gradient(180deg, #bbf7d0, #34d399); }
@@ -11514,8 +11705,8 @@ html.dark #dollhouseGame .dh-title,
   left: 4%;
   right: 4%;
   top: auto;
-  bottom: 136px;
-  height: 124px;
+  bottom: 100px;
+  height: 220px;
   background: transparent;
   box-shadow: none;
   padding: 0;
@@ -11529,8 +11720,30 @@ html.dark #dollhouseGame .dh-title,
   padding: 0;
   justify-content: flex-end;
 }
-#dollhouseStage[data-view="playroom"] .dh-lane .dh-emoji { flex: 0 0 auto; width: 88px; height: 56px; }
-#dollhouseStage[data-view="playroom"] .dh-lane .dh-emoji svg { width: 88px; height: 56px; max-width: 88px; }
+#dollhouseStage[data-view="playroom"] .dh-lane .dh-emoji { flex: 0 0 auto; width: 132px; height: 88px; }
+#dollhouseStage[data-view="playroom"] .dh-lane .dh-emoji svg { width: 132px; height: 88px; max-width: 132px; }
+#dollhouseStage[data-view="playroom"] .dh-car,
+#dollhouseStage[data-view="playroom"] .dh-car svg {
+  width: 148px;
+  height: 100px;
+  max-width: 148px;
+}
+#dollhouseStage[data-view="playroom"] .dh-lane .dh-choice .dh-emoji,
+#dollhouseStage[data-view="playroom"] .dh-lane .dh-choice .dh-emoji svg {
+  width: 52px;
+  height: 52px;
+  max-width: 52px;
+}
+@media (min-width: 1101px) {
+  #dollhouseStage[data-view="playroom"] .dh-lane .dh-emoji,
+  #dollhouseStage[data-view="playroom"] .dh-lane .dh-emoji svg,
+  #dollhouseStage[data-view="playroom"] .dh-car,
+  #dollhouseStage[data-view="playroom"] .dh-car svg {
+    width: 176px;
+    height: 116px;
+    max-width: 176px;
+  }
+}
 #dollhouseStage[data-view="bedroom"] .dh-pillow {
   position: absolute;
   left: 12%;
@@ -11597,20 +11810,19 @@ html.dark #dollhouseGame .dh-title,
   }
   #dollhouseGame .dh-bubble { width: 56px; height: 56px; min-width: 56px; min-height: 56px; }
 }
-@media (max-height: 820px) and (min-width: 700px) {
-  .dh-plate {
-    left: 68%;
-    top: 18%;
-    width: 24%;
-    height: 28%;
-  }
-  .dh-plate .dh-emoji { width: 70%; height: 34%; margin-top: -6%; }
-}
 @media (max-width: 520px) {
   .dh-facade { height: 112px; }
-  .dh-plate { left: 55%; top: 16%; width: 40%; height: 30%; }
-  .dh-plate .dh-emoji { width: 70%; height: 34%; margin-top: -6%; }
-  .dh-room .dh-head { max-width: calc(100% - 24px); }
+  .dh-hub { padding-top: 56px; }
+  .dh-plate { left: 50%; width: 42%; height: 34%; }
+  .dh-plate .dh-emoji { width: auto; height: min(56%, 132px); max-width: 92%; margin-top: -34%; }
+  .dh-plate .dh-emoji.dh-cake-art { width: min(92%, 168px); height: min(92%, 168px); margin-top: 0; }
+  .dh-room .dh-head {
+    top: 12px;
+    left: 88px;
+    right: auto;
+    transform: none;
+    max-width: calc(100% - 100px);
+  }
   .dh-room .dh-room-name { font-size: 16px; }
 }
 /* A landscape phone leaves the doors a thin strip. The first row sticks
@@ -14500,6 +14712,32 @@ body:has(#pokeraceKarts:not([hidden])) .tutorial-overlay[data-tutorial="pokerace
     min-width: 0;
   }
 }
+/* Dollhouse rooms keep Back and Whoopsies on the bottom edge, so a
+   sticker toast parked there covers the way home. Park it under the top bar. */
+body:has(#dollhouseGame.active) .sticker-toasts {
+  top: calc(env(safe-area-inset-top, 0px) + 62px);
+  bottom: auto;
+}
+@media (max-height: 820px) and (min-width: 700px) {
+  /* Landscape titles sit beside Home, so the toast parks under that row. */
+  body:has(#dollhouseGame.active) .sticker-toasts {
+    top: calc(env(safe-area-inset-top, 0px) + 78px);
+  }
+}
+@media (max-width: 520px) {
+  /* Room titles sit beside Home, so the toast parks under that row. */
+  body:has(#dollhouseGame.active) .sticker-toasts {
+    top: calc(env(safe-area-inset-top, 0px) + 78px);
+  }
+  body:has(#dollhouseGame.active) .sticker-toast {
+    min-width: 0;
+    max-width: calc(100vw - 24px);
+    padding: 6px 10px;
+    gap: 8px;
+  }
+  body:has(#dollhouseGame.active) .sticker-toast-title { font-size: 14px; }
+  body:has(#dollhouseGame.active) .sticker-toast-desc { font-size: 12px; }
+}
 
 /* Dollhouse, Animal Train, and Ocean Friends: iPad rooms and docks grow
    for a finger, a landscape phone keeps Home off the first tap, and the
@@ -14530,12 +14768,46 @@ body:has(#pokeraceKarts:not([hidden])) .tutorial-overlay[data-tutorial="pokerace
     width: 52px;
     height: 52px;
   }
-  #dollhouseStage[data-view="garden"] .dh-flower { min-height: 80px; }
-  #dollhouseStage[data-view="playroom"] .dh-lane .dh-emoji,
-  #dollhouseStage[data-view="playroom"] .dh-lane .dh-emoji svg {
-    width: 112px;
+  #dollhouseStage[data-view="garden"] .dh-flower { min-height: 88px; }
+  #dollhouseStage[data-view="garden"] .dh-flower .dh-emoji,
+  #dollhouseStage[data-view="garden"] .dh-flower .dh-emoji svg {
+    width: 72px;
     height: 72px;
-    max-width: 112px;
+    max-width: 72px;
+    max-height: 72px;
+  }
+  #dollhouseStage[data-view="craft"] .dh-paint {
+    bottom: 40%;
+    background-position: 58% 68%;
+  }
+  #dollhouseStage[data-view="craft"] .dh-paper {
+    left: 42%;
+    right: 16%;
+    bottom: 46%;
+    height: 13%;
+  }
+  #dollhouseStage[data-view="kitchen"] .dh-plate { bottom: 52%; left: 50%; width: 42%; height: 36%; }
+  #dollhouseStage[data-view="kitchen"] .dh-plate .dh-emoji { width: auto; height: min(58%, 176px); max-width: 92%; margin-top: -34%; }
+  #dollhouseStage[data-view="kitchen"] .dh-plate .dh-emoji.dh-cake-art { width: min(94%, 230px); height: min(94%, 230px); margin-top: 0; }
+  #dollhouseStage[data-view="music"] .dh-paint { bottom: 50%; background-position: 50% 14%; }
+  #dollhouseStage[data-view="music"] .dh-notes { top: 8%; }
+  #dollhouseStage[data-view="bedroom"] .dh-paint { background-position: 34% 60%; }
+  #dollhouseStage[data-view="garden"] .dh-paint { bottom: 16%; background-position: 4% 34%; }
+  #dollhouseStage[data-view="playroom"] .dh-paint { bottom: 30%; background-position: 50% 80%; }
+  #dollhouseStage[data-view="playroom"] .dh-road { bottom: 108px; height: 236px; }
+  #dollhouseStage[data-view="playroom"] .dh-lane .dh-emoji,
+  #dollhouseStage[data-view="playroom"] .dh-lane .dh-emoji svg,
+  #dollhouseStage[data-view="playroom"] .dh-car,
+  #dollhouseStage[data-view="playroom"] .dh-car svg {
+    width: 188px;
+    height: 124px;
+    max-width: 188px;
+  }
+  #dollhouseStage[data-view="playroom"] .dh-lane .dh-choice .dh-emoji,
+  #dollhouseStage[data-view="playroom"] .dh-lane .dh-choice .dh-emoji svg {
+    width: 56px;
+    height: 56px;
+    max-width: 56px;
   }
   #dollhouseGame .dh-bubble { width: 84px; height: 84px; min-width: 84px; min-height: 84px; }
   #animalTrainGame .at-animal { height: 108px; }
@@ -14559,12 +14831,71 @@ body:has(#pokeraceKarts:not([hidden])) .tutorial-overlay[data-tutorial="pokerace
   #dollhouseGame .dh-room .dh-whoops {
     min-height: 72px;
   }
-  #dollhouseStage[data-view="garden"] .dh-flower { min-height: 72px; }
+  #dollhouseStage[data-view="garden"] .dh-flower { min-height: 80px; }
+  #dollhouseStage[data-view="garden"] .dh-flower .dh-emoji,
+  #dollhouseStage[data-view="garden"] .dh-flower .dh-emoji svg {
+    width: 64px;
+    height: 64px;
+    max-width: 64px;
+    max-height: 64px;
+  }
+  #dollhouseStage[data-view="craft"] .dh-paint {
+    bottom: 54%;
+    background-position: 58% 64%;
+  }
+  #dollhouseStage[data-view="craft"] .dh-paper {
+    left: 40%;
+    right: 20%;
+    bottom: 58%;
+    height: 13%;
+  }
+  #dollhouseStage[data-view="kitchen"] .dh-paint {
+    bottom: 50%;
+    background-size: cover;
+    background-position: 70% 72%;
+  }
+  #dollhouseStage[data-view="kitchen"] .dh-plate { left: 52%; bottom: 56%; width: 40%; height: 40%; }
+  #dollhouseStage[data-view="kitchen"] .dh-plate .dh-emoji { width: auto; height: min(58%, 156px); max-width: 92%; margin-top: -34%; }
+  #dollhouseStage[data-view="kitchen"] .dh-plate .dh-emoji.dh-cake-art { width: min(94%, 210px); height: min(94%, 210px); margin-top: 0; }
+  #dollhouseGame .dh-bubble-3 { right: 20%; top: 16%; }
+  #dollhouseStage[data-view="music"] .dh-paint { bottom: 60%; background-position: 50% 28%; }
+  #dollhouseStage[data-view="music"] .dh-notes { top: 6%; height: 18%; }
+  #dollhouseStage[data-view="music"] .dh-pips { margin: 2px 0 4px; }
+  .dh-hub { padding-top: 48px; }
+  .dh-facade { height: clamp(148px, 26vh, 196px); margin: 2px 2px 4px; }
+  .dh-facade-img { object-position: center 36%; }
+  #dollhouseGame .dh-room .dh-head {
+    top: 12px;
+    left: 92px;
+    right: auto;
+    transform: none;
+    max-width: calc(100% - 108px);
+  }
+  #dollhouseStage[data-view="mail"] .dh-view,
+  #dollhouseStage[data-view="ears"] .dh-view,
+  #dollhouseStage[data-view="pandy"] .dh-view { padding-top: 56px; }
+  #dollhouseStage[data-view="bedroom"] .dh-paint { bottom: 52%; background-position: 32% 50%; }
+  #dollhouseStage[data-view="garden"] .dh-paint { bottom: 20%; background-position: 2% 40%; }
+  #dollhouseStage[data-view="playroom"] .dh-paint { bottom: 40%; background-position: 50% 76%; }
+  #dollhouseStage[data-view="playroom"] .dh-road { bottom: 96px; height: 220px; }
   #dollhouseStage[data-view="playroom"] .dh-lane .dh-emoji,
-  #dollhouseStage[data-view="playroom"] .dh-lane .dh-emoji svg {
-    width: 104px;
-    height: 68px;
-    max-width: 104px;
+  #dollhouseStage[data-view="playroom"] .dh-lane .dh-emoji svg,
+  #dollhouseStage[data-view="playroom"] .dh-car,
+  #dollhouseStage[data-view="playroom"] .dh-car svg {
+    width: 168px;
+    height: 110px;
+    max-width: 168px;
+  }
+  #dollhouseStage[data-view="playroom"] .dh-lane .dh-choice .dh-emoji,
+  #dollhouseStage[data-view="playroom"] .dh-lane .dh-choice .dh-emoji svg {
+    width: 52px;
+    height: 52px;
+    max-width: 52px;
+  }
+  #dollhouseStage[data-view="mail"] .dh-hero,
+  #dollhouseStage[data-view="pandy"] .dh-hero {
+    min-height: min(32vh, 220px);
+    max-height: min(38vh, 260px);
   }
   #animalTrainGame .at-animal { height: 100px; }
   #animalTrainGame .at-animal svg { width: 76px; height: 76px; }
@@ -14635,8 +14966,8 @@ body:has(#pokeraceKarts:not([hidden])) .tutorial-overlay[data-tutorial="pokerace
   #dollhouseStage[data-view="garden"] .dh-flower { min-height: 44px; }
   #dollhouseStage[data-view="bathroom"] .dh-bubble-field { display: none; }
   #dollhouseStage[data-view="playroom"] .dh-road {
-    bottom: 108px;
-    height: 72px;
+    bottom: 88px;
+    height: 156px;
   }
   #animalTrainGame .at-train {
     bottom: 4%;

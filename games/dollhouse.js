@@ -532,10 +532,20 @@
       const cake = el("div", "dh-cake dh-plate");
       cake.setAttribute("aria-hidden", "true");
       const pools = { base: bases, frost: frosts, top: tops };
-      ["base", "frost", "top"].forEach((field) => {
-        const item = pools[field].find((entry) => entry.id === picked[field]);
-        if (item) cake.append(emoji(item.emoji));
-      });
+      if (picked.base || picked.frost || picked.top) {
+        const artApi = window.LawsonDollArt;
+        if (artApi && artApi.plateCake) {
+          const art = el("span", "dh-emoji dh-cake-art");
+          art.setAttribute("aria-hidden", "true");
+          art.append(artApi.plateCake(picked));
+          cake.append(art);
+        } else {
+          ["base", "frost", "top"].forEach((field) => {
+            const item = pools[field].find((entry) => entry.id === picked[field]);
+            if (item) cake.append(emoji(item.emoji));
+          });
+        }
+      }
       if (picked.base || picked.frost || picked.top) cake.classList.add("is-wiggle");
       const burst = tap("Sprinkle party", "dh-party", party);
       burst.append(emoji("🎉"));
@@ -890,7 +900,11 @@
         const here = item.lane === lane;
         const column = el("div", "dh-lane" + (here ? " is-here" : ""));
         if (here && moved) column.classList.add("is-wiggle");
-        if (here) column.append(emoji("🚙"));
+        if (here) {
+          const car = emoji("🚙");
+          car.classList.add("dh-car");
+          column.append(car);
+        }
         if (!got[item.id]) {
           const button = tap(item.label, "dh-choice", (btn) => collect(item, btn));
           button.append(emoji(item.emoji));
