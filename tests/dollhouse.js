@@ -51,8 +51,10 @@ assert.match(css, /prefers-reduced-motion: reduce/);
 assert.match(css, /#dollhouseStage\[data-view="kitchen"\] \.dh-plate \{\n    bottom: 62%;/);
 assert.match(css, /#dollhouseStage\[data-view="music"\] \.dh-room \.dh-key/);
 assert.match(css, /#dollhouseStage\[data-view="music"\] \.dh-paint \{\n    bottom: 52%;/);
-assert.match(css, /min-height: 52px/);
-assert.match(css, /height: 52px/);
+assert.match(css, /#dollhouseStage\[data-view="music"\] \.dh-room \.dh-key,\n  #dollhouseStage\[data-view="music"\] \.dh-room \.dh-back \{\n    min-height: 60px;/);
+assert.match(game, /Array\.isArray\(parsed\)/);
+assert.match(game, /cancelSpeech/);
+assert.match(game, /popped\[index\]/);
 const art = fs.readFileSync(path.join(root, "lib/dollhouse-art.js"), "utf8");
 assert.match(art, /function plateCake/);
 assert.match(art, /plateCake: plateCake/);
@@ -127,6 +129,15 @@ function domNode(tag) {
     append(...nodes) { children.push(...nodes); },
     appendChild(child) { children.push(child); return child; },
     replaceChildren(...nodes) { children.length = 0; children.push(...nodes); },
+    querySelector(sel) {
+      const found = [];
+      const visit = (node) => {
+        if (sel.startsWith(".") && node.classList && node.classList.contains(sel.slice(1))) found.push(node);
+        (node.children || []).forEach(visit);
+      };
+      children.forEach(visit);
+      return found[0] || null;
+    },
     querySelectorAll() { return []; },
   };
 }
@@ -162,4 +173,75 @@ assert.equal(box.classList.contains("next"), false, "opening the mailbox clears 
 assert.equal(box.dataset.open, "yes", "opening the mailbox lets the cat out");
 lawson.games.dollhouse.stop();
 
-console.log("PASS: dollhouse — home entry, the mailbox ring, sticker, and play-stats room modes");
+function bootSave(raw, setItem) {
+  const store = { value: raw };
+  const host = domNode("div");
+  const spoken = [];
+  const api = {
+    games: {},
+    onTap(node, fn) { node.tap = fn; },
+    say(text) { spoken.push(text); },
+    happySound() {}, beep() {}, haptic() {}, noteMode() {},
+    afterSpeech: () => () => {},
+    cancelSpeech() { spoken.push("[cancel]"); },
+    earnSticker() { spoken.push("[sticker]"); },
+    sparkleAt() {},
+  };
+  vm.runInNewContext(game, {
+    window: { Lawson: api },
+    document: {
+      getElementById: (id) => (id === "dollhouseStage" ? host : null),
+      createElement: domNode,
+      body: { appendChild() {} },
+    },
+    localStorage: {
+      getItem: () => store.value,
+      setItem: setItem || ((key, value) => { store.value = String(value); }),
+    },
+  });
+  return { api, host, store, spoken };
+}
+
+{
+  const corrupt = bootSave("{nope");
+  corrupt.api.games.dollhouse.start();
+  assert.equal(corrupt.host.dataset.view, "mail", "corrupt JSON still opens the hello");
+  corrupt.api.games.dollhouse.stop();
+}
+{
+  const empty = bootSave("[]");
+  empty.api.games.dollhouse.start();
+  assert.equal(empty.host.dataset.view, "mail", "an array save is treated as empty");
+  const skip = walk(empty.host).find((node) => node.classList && node.classList.contains("dh-skip"));
+  skip.tap();
+  const saved = JSON.parse(empty.store.value);
+  assert.equal(saved.seen, true, "skipping hello rewrites a corrupt array save");
+  empty.api.games.dollhouse.stop();
+  empty.api.games.dollhouse.start();
+  assert.equal(empty.host.dataset.view, "hub", "the rewritten save restores the hub");
+  empty.api.games.dollhouse.stop();
+}
+{
+  const partial = bootSave(JSON.stringify({ seen: true, rooms: "kitchen", extra: 1 }));
+  partial.api.games.dollhouse.start();
+  assert.equal(partial.host.dataset.view, "hub", "a partial save still opens the hub");
+  const cat = walk(partial.host).find((node) => node.dataset && node.dataset.dh === "catrat");
+  cat.tap();
+  const saved = JSON.parse(partial.store.value);
+  assert.equal(saved.extra, 1, "unknown save fields stay put");
+  assert.deepEqual(saved.rooms, [], "a non-array rooms field is cleaned");
+  partial.api.games.dollhouse.stop();
+}
+{
+  const quota = bootSave(JSON.stringify({ seen: true }), () => {
+    throw new Error("QuotaExceededError");
+  });
+  quota.api.games.dollhouse.start();
+  assert.equal(quota.host.dataset.view, "hub");
+  const cat = walk(quota.host).find((node) => node.dataset && node.dataset.dh === "catrat");
+  assert.doesNotThrow(() => cat.tap());
+  quota.api.games.dollhouse.stop();
+  assert.ok(quota.spoken.includes("[cancel]"), "leaving the dollhouse cancels leftover speech");
+}
+
+console.log("PASS: dollhouse — home entry, the mailbox ring, sticker, save restore, and play-stats room modes");

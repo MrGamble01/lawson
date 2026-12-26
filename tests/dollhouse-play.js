@@ -348,6 +348,148 @@ async function tour(page, name, viewport) {
   await page.locator("#menu.screen.active").waitFor();
 }
 
+async function controlsFit(page, label) {
+  const report = await page.evaluate(() => {
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
+    const bad = [];
+    document.querySelectorAll("#dollhouseStage button").forEach((el) => {
+      if (el.hidden || el.closest("[hidden]")) return;
+      const rect = el.getBoundingClientRect();
+      if (rect.width < 2 || rect.height < 2) return;
+      const name = el.getAttribute("aria-label") || "button";
+      if (rect.left < -2 || rect.right > vw + 2 || rect.top < -2 || rect.bottom > vh + 2) {
+        bad.push(name + " offscreen");
+      }
+      if (Math.round(rect.width) < 60 || Math.round(rect.height) < 60) {
+        bad.push(name + " is " + Math.round(rect.width) + "x" + Math.round(rect.height));
+      }
+    });
+    return bad;
+  });
+  if (report.length) throw new Error(label + ": " + report.join(" | "));
+}
+
+async function reliability(browser) {
+  const page = await browser.newPage({
+    viewport: { width: 744, height: 1133 },
+    hasTouch: true,
+    isMobile: true,
+  });
+  const errors = [];
+  page.on("pageerror", (err) => errors.push(err.message));
+  await page.addInitScript(() => {
+    localStorage.setItem("lawson:dollhouse", "[]");
+    localStorage.setItem("lawson:tutSeen:dollhouse", "1");
+  });
+  await page.goto(INDEX);
+  await page.evaluate(() => {
+    document.getElementById("splash")?.remove();
+    document.querySelector(".welcome-toast")?.remove();
+    window.Lawson.setVoiceMuted(true);
+    window.Lawson.setSoundMuted(true);
+  });
+  await page.locator("[data-go='dollhouse']").click();
+  await page.locator("#dollhouseStage button[aria-label='Skip to the dollhouse']").click();
+  await page.locator("#dollhouseStage[data-view='hub']").waitFor();
+  const rewritten = await page.evaluate(() => JSON.parse(localStorage.getItem("lawson:dollhouse") || "{}"));
+  if (!rewritten.seen) throw new Error("skipping hello must rewrite a corrupt array save");
+
+  await page.evaluate(() => {
+    const orig = localStorage.setItem.bind(localStorage);
+    localStorage.setItem = function (key, value) {
+      if (key === "lawson:dollhouse") {
+        const err = new Error("quota");
+        err.name = "QuotaExceededError";
+        throw err;
+      }
+      return orig(key, value);
+    };
+  });
+  await page.locator("#dollhouseStage button[aria-label=\"CatRat's treasure\"]").click();
+  if (await page.locator("[data-dh='catrat']").getAttribute("data-found") !== "yes") {
+    throw new Error("CatRat still works when dollhouse saves hit quota");
+  }
+
+  await page.reload();
+  await page.evaluate(() => {
+    document.getElementById("splash")?.remove();
+    window.Lawson.setVoiceMuted(true);
+    window.Lawson.setSoundMuted(true);
+    localStorage.setItem("lawson:dollhouse", JSON.stringify({ seen: true, rooms: ["kitchen"], catrat: true }));
+  });
+  await page.locator("[data-go='dollhouse']").click();
+  await page.locator("#dollhouseStage[data-view='hub']").waitFor();
+  await page.waitForTimeout(500);
+  await controlsFit(page, "ipad-mini portrait hub");
+
+  await page.locator("#dollhouseStage button[data-room='bathroom']").click();
+  await page.locator("#dollhouseStage button[aria-label='Pop a bubble']").click();
+  await page.locator("#dollhouseStage button[aria-label='Pink bottle']").click();
+  const stillPopped = await page.locator("#dollhouseStage button[aria-label='Pop a bubble']").evaluate((el) => el.classList.contains("is-popped"));
+  if (!stillPopped) throw new Error("pouring a bottle must not restore a popped bubble");
+
+  await page.locator("#dollhouseStage button[aria-label='Back to Dollhouse']").click();
+  await page.locator("#dollhouseStage button[data-room='kitchen']").click();
+  await page.locator("#dollhouseStage button[aria-label='Cake']").click();
+  const cake = page.locator("#dollhouseStage button[aria-label='Cupcake']");
+  await cake.evaluate((btn) => {
+    const rect = btn.getBoundingClientRect();
+    const touch = new window.Touch({ identifier: 7, target: btn, clientX: rect.left + 12, clientY: rect.top + 12 });
+    btn.dispatchEvent(new TouchEvent("touchstart", { bubbles: true, cancelable: true, touches: [touch], changedTouches: [touch] }));
+    btn.dispatchEvent(new TouchEvent("touchcancel", { bubbles: true, cancelable: true, touches: [], changedTouches: [touch] }));
+    btn.dispatchEvent(new PointerEvent("pointercancel", { bubbles: true, cancelable: true, pointerId: 7, pointerType: "touch" }));
+    btn.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true, detail: 1 }));
+  });
+  const cupcakeOn = await cake.evaluate((el) => el.classList.contains("is-on"));
+  if (cupcakeOn) throw new Error("a cancelled pointer must not choose Cupcake");
+  const cakeOn = await page.locator("#dollhouseStage button[aria-label='Cake']").evaluate((el) => el.classList.contains("is-on"));
+  if (!cakeOn) throw new Error("Cake should stay selected after a cancelled Cupcake tap");
+
+  await page.setViewportSize({ width: 1133, height: 744 });
+  await page.waitForTimeout(500);
+  if (await page.locator("#dollhouseStage").getAttribute("data-view") !== "kitchen") {
+    throw new Error("rotating must keep the kitchen open");
+  }
+  const cakeStill = await page.locator("#dollhouseStage button[aria-label='Cake']").evaluate((el) => el.classList.contains("is-on"));
+  if (!cakeStill) throw new Error("rotating must keep the chosen cake");
+  await controlsFit(page, "ipad-mini landscape kitchen after rotate");
+  await fits(page, "ipad-mini landscape kitchen after rotate");
+
+  await page.locator("#dollhouseStage button[aria-label='Back to Dollhouse']").click();
+  await page.locator("#dollhouseStage button[data-room='music']").click();
+  await page.waitForTimeout(500);
+  await controlsFit(page, "ipad-mini landscape music");
+  await page.locator("#dollhouseStage button[aria-label='Piano key 1']").click();
+  await page.setViewportSize({ width: 744, height: 1133 });
+  await page.waitForTimeout(500);
+  const pips = await page.locator("#dollhouseStage .dh-pip.is-on").count();
+  if (pips !== 1) throw new Error("rotating must keep the music hit, got " + pips);
+  await controlsFit(page, "ipad-mini portrait music after rotate");
+
+  await page.locator("#dollhouseStage button[aria-label='Back to Dollhouse']").click();
+  for (const room of ROOMS) {
+    await page.locator("#dollhouseStage button[data-room='" + room + "']").click();
+    await page.locator("#dollhouseStage[data-view='" + room + "']").waitFor();
+    await page.locator("#dollhouseStage button[aria-label='Back to Dollhouse']").click();
+    await page.locator("#dollhouseStage[data-view='hub']").waitFor();
+  }
+  await page.waitForTimeout(500);
+  await controlsFit(page, "ipad-mini portrait hub after rapid rooms");
+
+  await page.locator("#dollhouseStage button[data-room='music']").click();
+  for (const key of ["Piano key 1", "Bell 1", "Drum 1", "Beat pad 1"]) {
+    await page.locator("#dollhouseStage button[aria-label='" + key + "']").click();
+  }
+  await page.locator("#dollhouseGame .home-btn").click();
+  await page.locator("#menu.screen.active").waitFor();
+  const earned = await page.evaluate(() => (localStorage.getItem("lawson:stickers") || "").includes("gabbyCat"));
+  if (!earned) throw new Error("finishing a room must earn Gabby Cat even if Home comes immediately");
+
+  if (errors.length) throw new Error("reliability console errors: " + errors.join(" | "));
+  await page.close();
+}
+
 async function main() {
   fs.mkdirSync(SHOTS, { recursive: true });
   const browser = await chromium.launch();
@@ -362,8 +504,9 @@ async function main() {
   await page.setViewportSize(phone);
   await fits(page, "phone menu again");
   if (errors.length) throw new Error("console errors: " + errors.join(" | "));
+  await reliability(browser);
   await browser.close();
-  console.log("PASS: dollhouse play — rooms, sticker, play stats, six viewports");
+  console.log("PASS: dollhouse play — rooms, sticker, play stats, six viewports, save and rotate");
 }
 
 main().catch((err) => { console.error(err); process.exit(1); });
