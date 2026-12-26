@@ -129,7 +129,10 @@ self.addEventListener("fetch", (e) => {
     // throws, which would silently turn every refresh into a cache hit.
     const refresh = fetch(url.href, { cache: "no-cache", credentials: "same-origin" })
       .then((res) => {
-        if (cacheable(res)) cache.put(req, res.clone());
+        // Quota errors must not reject the refresh: a full cache still
+        // has to serve the live response, and an unhandled rejection
+        // would surface as a worker error on the iPad.
+        if (cacheable(res)) cache.put(req, res.clone()).catch(() => {});
         return res;
       })
       .catch(() => null);

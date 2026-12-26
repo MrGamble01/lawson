@@ -47,6 +47,10 @@ for (const must of ['./', './index.html', './manifest.json', './icon.svg']) {
   if (!assets.has(must)) problems.push(`sw.js ASSETS is missing ${must}`);
 }
 
+if (!/cache\.put\([\s\S]*?\)\.catch\(/.test(sw)) {
+  problems.push('sw.js: cache.put must swallow quota errors so a full cache cannot break a refresh');
+}
+
 if (problems.length) {
   console.error('FAIL: service worker assets:\n  ' + problems.join('\n  '));
   process.exit(1);

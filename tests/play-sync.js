@@ -114,4 +114,30 @@ function harness(protocol) {
   assert.equal(h.posts.length, 0);
 }
 
+{
+  const store = new Map();
+  const context = vm.createContext({
+    clock: Date.parse("2026-12-15T12:00:00Z"),
+    localStorage: {
+      getItem: (key) => (store.has(key) ? store.get(key) : null),
+      setItem: (key, value) => store.set(key, String(value)),
+      removeItem: (key) => store.delete(key),
+    },
+    location: { protocol: "https:" },
+    screen: { width: 744, height: 1133 },
+    navigator: { sendBeacon: () => { throw new Error("beacon boom"); } },
+    crypto: { randomUUID: () => "11111111-1111-4111-8111-111111111111" },
+    fetch: () => { throw new Error("fetch boom"); },
+    Blob: function Blob() {},
+    window: { matchMedia: () => ({ matches: true }), innerWidth: 744, innerHeight: 1133 },
+    Date, Math, JSON, Number, Object, String, Array, Promise, Map,
+  });
+  vm.runInContext(playlog, context);
+  vm.runInContext(sync, context);
+  vm.runInContext("LawsonPlay._setNow(() => clock)", context);
+  context.LawsonPlay.enter("dollhouse", "Kitchen");
+  context.clock += 5000;
+  assert.doesNotThrow(() => context.LawsonPlay.leave());
+}
+
 console.log("PASS: play sync — active time only, one row per visit, quiet off the web");

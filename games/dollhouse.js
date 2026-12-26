@@ -34,14 +34,28 @@
   function note(mode) {
     try { if (L.noteMode) L.noteMode(mode); } catch (_) {}
   }
+  function knownRoom(id) {
+    return ROOMS.some((room) => room.id === id);
+  }
   function load() {
     try {
-      const data = JSON.parse(localStorage.getItem(KEY) || "{}");
-      return data && typeof data === "object" ? data : {};
+      const parsed = JSON.parse(localStorage.getItem(KEY) || "{}");
+      // Arrays are objects, but JSON.stringify drops named fields on them,
+      // so a corrupt "[]" save must not be treated as progress.
+      if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) return {};
+      const data = {};
+      Object.keys(parsed).forEach((key) => { data[key] = parsed[key]; });
+      if (data.rooms != null) {
+        data.rooms = Array.isArray(data.rooms) ? data.rooms.filter((id) => knownRoom(id)) : [];
+      }
+      return data;
     } catch (_) { return {}; }
   }
   function save(data) {
-    try { localStorage.setItem(KEY, JSON.stringify(data)); } catch (_) {}
+    try {
+      const payload = data && typeof data === "object" && !Array.isArray(data) ? data : {};
+      localStorage.setItem(KEY, JSON.stringify(payload));
+    } catch (_) {}
   }
   function doneSet() {
     const rooms = load().rooms;
@@ -63,6 +77,9 @@
     popLabel = "";
     popKind = "";
     clearPending();
+  }
+  function hush() {
+    try { if (L.cancelSpeech) L.cancelSpeech(); } catch (_) {}
   }
   function arm(fn, opts) {
     const here = gen;
@@ -244,13 +261,15 @@
     if (celebrated) return;
     celebrated = true;
     const room = ROOMS.find((item) => item.id === id);
-    const here = gen;
     const data = load();
     data.seen = true;
     const rooms = Array.isArray(data.rooms) ? data.rooms.slice() : [];
     if (!rooms.includes(id)) rooms.push(id);
     data.rooms = rooms;
     save(data);
+    // Earn as soon as the room is finished. Waiting for the cheer used to
+    // drop the sticker when Home cancelled speech and stop() moved gen on.
+    if (L.earnSticker) L.earnSticker("gabbyCat");
     const host = document.getElementById("dollhouseStage");
     const still = motionOff();
     if (host) {
@@ -273,10 +292,7 @@
       }
     }
     L.happySound();
-    Promise.resolve(L.say(room.done)).then(() => {
-      if (gen !== here) return;
-      if (L.earnSticker) L.earnSticker("gabbyCat");
-    });
+    L.say(room.done);
   }
   function skipButton() {
     const button = tap("Skip to the dollhouse", "dh-skip dh-secondary", skipIntro);
@@ -715,6 +731,7 @@
       { id: "gold", label: "Gold bottle", say: "Gold", color: "#ffd43b", emoji: "🧴" },
     ];
     let poured = {};
+    let popped = {};
     function pour(id, button) {
       const item = bottles.find((entry) => entry.id === id);
       if (poured[id]) {
@@ -774,11 +791,12 @@
       row.append(squeak);
       const bubbles = el("div", "dh-bubble-field");
       ["Pop a bubble", "Pop another bubble", "Pop a soap bubble"].forEach((label, index) => {
-        const bubble = tap(label, "dh-bubble dh-bubble-" + (index + 1), (btn) => {
-          if (btn.classList.contains("is-popped")) {
+        const bubble = tap(label, "dh-bubble dh-bubble-" + (index + 1) + (popped[index] ? " is-popped" : ""), (btn) => {
+          if (popped[index]) {
             delight(btn, { wiggle: true });
             return;
           }
+          popped[index] = true;
           btn.classList.add("is-popped");
           cue("bathroom");
           delight(btn, { sparkle: true });
@@ -786,13 +804,14 @@
           if (tubNode) tubNode.classList.add("is-splash");
         });
         bubble.append(emoji("🫧"));
+        bubble.setAttribute("aria-pressed", popped[index] ? "true" : "false");
         bubbles.append(bubble);
       });
       body.append(tub, bubbles, row, mixBtn);
       view.append(backdrop("bathroom"), roomHead(room), body, backButton());
       mount(room.id, view);
     }
-    return { reset() { poured = {}; }, render };
+    return { reset() { poured = {}; popped = {}; }, render };
   }
 
   function makeGarden() {
@@ -1051,7 +1070,10 @@
     if (load().seen) openHub({ greet: true });
     else openMail();
   }
-  function stop() { cleanup(); }
+  function stop() {
+    cleanup();
+    hush();
+  }
 
   L.games.dollhouse = { screen: "dollhouseGame", start, stop };
 })();

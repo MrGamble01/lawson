@@ -424,6 +424,10 @@ function onTap(el, fn) {
     start = null;
     _dropPointerClickUntil = Date.now() + 400;
   });
+  el.addEventListener("pointercancel", () => {
+    start = null;
+    _dropPointerClickUntil = Date.now() + 400;
+  });
   el.addEventListener("touchend", (e) => {
     const t = e.changedTouches && e.changedTouches[0];
     const origin = start;

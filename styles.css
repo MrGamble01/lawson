@@ -15683,9 +15683,9 @@ html.reduce-motion #dollhouseGame .dh-car.is-lift {
   }
   #dollhouseStage[data-view="music"] .dh-room .dh-key,
   #dollhouseStage[data-view="music"] .dh-room .dh-back {
-    min-height: 52px;
-    height: 52px;
-    min-width: 44px;
+    min-height: 60px;
+    height: 60px;
+    min-width: 60px;
     padding-top: 1px;
     padding-bottom: 1px;
   }
