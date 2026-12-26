@@ -310,5 +310,16 @@ const tapSun = () => {
   garden.stop();
   assert.equal(drops().length, 0, 'stop() takes the drops off the page');
 
+  const css = fs.readFileSync(path.join(__dirname, '../styles.css'), 'utf8');
+  assert.match(css, /#gardenGame \.garden-tool:active/);
+  assert.match(css, /#gardenGame \.garden-sun:active/);
+  assert.match(css, /#gardenGame \.garden-tools/);
+  assert.match(css, /#gardenGame \.badge/);
+  assert.match(css, /font-variant-numeric: tabular-nums/);
+  assert.match(css, /scale\(0\.96\)/);
+  assert.match(css, /#gardenGame \.garden-sun \{\n    top: 88px;\n    right: 168px;/);
+  assert.match(css, /\.garden-butterfly \{ top: 32%; \}/);
+  assert.match(css, /min-width: 1101px\) and \(max-width: 1200px\) and \(max-height: 800px\)/);
+
   console.log('PASS: garden sun — Sunshine! is heard before Sunshine power!; a later tap or stop() cancels the waiter');
 })().catch((e) => { console.error(e); process.exit(1); });

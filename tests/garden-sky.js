@@ -66,6 +66,23 @@ function checkStyles(css, file) {
   return problems;
 }
 
+function checkPolish(css, file) {
+  const problems = [];
+  const label = file || "styles.css";
+  // iPad mini portrait parks the sun under the score and the right-edge
+  // butterfly below it, so Sunshine still receives the tap.
+  if (!/#gardenGame \.garden-sun \{\n    top: 88px;\n    right: 16px;/.test(css)) {
+    problems.push(`${label}: portrait iPad sun is not parked under the score`);
+  }
+  if (!/\.garden-butterfly \{ top: 32%; \}/.test(css)) {
+    problems.push(`${label}: portrait iPad butterfly is not parked below the sun`);
+  }
+  if (!/html\.reduce-motion \.garden-butterfly:nth-child\(3\) \{ top: 32%; right: 4%; \}/.test(css)) {
+    problems.push(`${label}: Less motion does not park the right-edge butterfly below the sun`);
+  }
+  return problems;
+}
+
 function selfTest() {
   const hiddenClouds = `
     stage.innerHTML = \`
@@ -139,7 +156,7 @@ if (require.main === module) {
     }
     const src = fs.readFileSync(GARDEN, "utf8");
     const css = fs.readFileSync(STYLES, "utf8");
-    const problems = check(src, "games/garden.js").concat(checkStyles(css, "styles.css"));
+    const problems = check(src, "games/garden.js").concat(checkStyles(css, "styles.css")).concat(checkPolish(css, "styles.css"));
     if (problems.length) {
       console.error("FAIL: Garden sky:\n" + problems.map((p) => "  " + p).join("\n"));
       process.exit(1);
@@ -151,4 +168,4 @@ if (require.main === module) {
   }
 }
 
-module.exports = { check, checkStyles };
+module.exports = { check, checkStyles, checkPolish };

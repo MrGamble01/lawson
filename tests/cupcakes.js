@@ -142,5 +142,14 @@ game.stop();
 runUntil(clock.now + 2000);
 assert.equal(spoken.filter((s) => s.startsWith("prompt:")).length, prompts, "leaving cancels the question");
 
+const css = fs.readFileSync(path.join(__dirname, "../styles.css"), "utf8");
+assert.match(css, /#cupcakesGame \.cupcakes-btn:active/);
+assert.match(css, /#cupcakesGame \.cupcakes-choices/);
+assert.match(css, /#cupcakesGame \.badge/);
+assert.match(css, /font-variant-numeric: tabular-nums/);
+assert.match(css, /scale\(0\.96\)/);
+assert.match(css, /#cupcakesGame \.cupcakes-btn,\n  #picnicGame \.picnic-btn,\n  #zooGame \.zoo-btn \{\n    width: 168px;/);
+assert.match(css, /min-width: 1101px\) and \(max-width: 1200px\) and \(max-height: 800px\)/);
+
 console.log("PASS: cupcakes — miss then match, one score, stop cancels the prompt");
 require("./picture-clues");

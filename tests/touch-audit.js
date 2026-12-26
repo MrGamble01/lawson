@@ -482,11 +482,112 @@ async function main() {
   await miniLand.page.locator("#dollhouseStage[data-view='hub']").waitFor();
   const miniDoll = await measure(miniLand.page);
   miniDoll.forEach((problem) => failures.push("ipad-mini-1133 dollhouse: " + problem));
+  await openGame(miniLand.page, "cupcakes");
+  const miniCupcakes = await miniLand.page.evaluate(() => {
+    const btn = document.querySelector("#cupcakesChoices .cupcakes-btn");
+    return (!btn || btn.getBoundingClientRect().width < 160) ? ["a choice stayed phone-sized"] : [];
+  });
+  miniCupcakes.forEach((miss) => failures.push("ipad-mini-1133 cupcakes: " + miss));
+  await openGame(miniLand.page, "picnic");
+  const miniPicnic = await miniLand.page.evaluate(() => {
+    const btn = document.querySelector("#picnicChoices .picnic-btn");
+    return (!btn || btn.getBoundingClientRect().width < 160) ? ["a choice stayed phone-sized"] : [];
+  });
+  miniPicnic.forEach((miss) => failures.push("ipad-mini-1133 picnic: " + miss));
+  await openGame(miniLand.page, "zoo");
+  const miniZoo = await miniLand.page.evaluate(() => {
+    const btn = document.querySelector("#zooChoices .zoo-btn");
+    return (!btn || btn.getBoundingClientRect().width < 160) ? ["a choice stayed phone-sized"] : [];
+  });
+  miniZoo.forEach((miss) => failures.push("ipad-mini-1133 zoo: " + miss));
+  await openGame(miniLand.page, "icecream");
+  const miniIce = await miniLand.page.evaluate(() => {
+    const misses = [];
+    document.querySelectorAll(".icecream-tub, .icecream-topping-source").forEach((el) => {
+      const rect = el.getBoundingClientRect();
+      const name = el.getAttribute("aria-label") || "scoop";
+      if (rect.width < 60 || rect.height < 60) misses.push(name + " is " + Math.round(rect.width) + "×" + Math.round(rect.height));
+      const hit = document.elementFromPoint(rect.left + rect.width / 2, rect.top + rect.height / 2);
+      if (!(hit && (el.contains(hit) || hit.closest("button") === el))) misses.push(name + " does not receive a tap");
+    });
+    return misses;
+  });
+  miniIce.forEach((miss) => failures.push("ipad-mini-1133 icecream: " + miss));
+  await miniLand.page.evaluate(() => {
+    ["vanilla", "chocolate", "strawberry"].forEach((flavor) => {
+      const tub = [...document.querySelectorAll(".icecream-tub")].find((el) => el.dataset.flavor === flavor);
+      if (tub) tub.click();
+    });
+  });
+  await sleep(80);
+  const miniIceStack = await miniLand.page.evaluate(() => {
+    const misses = [];
+    document.querySelectorAll(".icecream-tub, .icecream-topping-source").forEach((el) => {
+      const rect = el.getBoundingClientRect();
+      const name = el.getAttribute("aria-label") || "scoop";
+      const hit = document.elementFromPoint(rect.left + rect.width / 2, rect.top + rect.height / 2);
+      if (!(hit && (el.contains(hit) || hit.closest("button") === el))) misses.push(name + " sits under a scoop");
+    });
+    return misses;
+  });
+  miniIceStack.forEach((miss) => failures.push("ipad-mini-1133 icecream: " + miss));
+  await openGame(miniLand.page, "garden");
+  const miniGarden = await miniLand.page.evaluate(() => {
+    const misses = [];
+    const sun = document.getElementById("gardenSun");
+    const rect = sun.getBoundingClientRect();
+    const hit = document.elementFromPoint(rect.left + rect.width / 2, rect.top + rect.height / 2);
+    if (!(hit && (hit === sun || sun.contains(hit)))) misses.push("the sun does not receive a tap");
+    document.querySelectorAll(".garden-cloud, .garden-bee, .garden-butterfly, .garden-tool, .garden-pot-wrap").forEach((el) => {
+      const box = el.getBoundingClientRect();
+      const name = el.getAttribute("aria-label") || "garden control";
+      if (box.width < 8 || box.bottom < 8 || box.top > window.innerHeight - 8) return;
+      if (Math.round(box.width) < 60 || Math.round(box.height) < 60) {
+        misses.push(name + " is " + Math.round(box.width) + "×" + Math.round(box.height));
+      }
+      const node = document.elementFromPoint(box.left + box.width / 2, box.top + box.height / 2);
+      if (!(node && (el.contains(node) || node.closest("button") === el))) misses.push(name + " does not receive a tap");
+    });
+    return misses.slice(0, 8);
+  });
+  miniGarden.forEach((miss) => failures.push("ipad-mini-1133 garden: " + miss));
+  await openGame(miniLand.page, "doodle");
+  const miniDoodle = await miniLand.page.evaluate(() => {
+    const misses = [];
+    const stamp = document.getElementById("doodleStamp");
+    const eraser = [...document.querySelectorAll(".doodle-brush")].find((el) => el.getAttribute("aria-label") === "Eraser");
+    const boxes = [];
+    document.querySelectorAll("#doodleGame .doodle-tool, #doodleGame .doodle-brush, #doodleGame .doodle-size").forEach((el) => {
+      const rect = el.getBoundingClientRect();
+      const name = el.getAttribute("aria-label") || "doodle control";
+      if (Math.round(rect.width) < 60 || Math.round(rect.height) < 60) {
+        misses.push(name + " is " + Math.round(rect.width) + "×" + Math.round(rect.height));
+      }
+      boxes.push({ name, l: rect.left, t: rect.top, r: rect.right, b: rect.bottom });
+    });
+    if (stamp && eraser) {
+      const a = stamp.getBoundingClientRect();
+      const b = eraser.getBoundingClientRect();
+      if (!(a.right <= b.left + 1 || a.left >= b.right - 1 || a.bottom <= b.top + 1 || a.top >= b.bottom - 1)) {
+        misses.push("Eraser overlaps Stamp");
+      }
+    }
+    for (let i = 0; i < boxes.length; i++) {
+      for (let j = i + 1; j < boxes.length; j++) {
+        const a = boxes[i], b = boxes[j];
+        if (!(a.r <= b.l + 1 || a.l >= b.r - 1 || a.b <= b.t + 1 || a.t >= b.b - 1)) {
+          misses.push(a.name + " overlaps " + b.name);
+        }
+      }
+    }
+    return misses.slice(0, 8);
+  });
+  miniDoodle.forEach((miss) => failures.push("ipad-mini-1133 doodle: " + miss));
   miniLand.errors.forEach((err) => failures.push("ipad-mini-1133 error: " + err));
   await miniLand.page.close();
 
   const miniPort = await boot(browser, { name: "ipad-mini-744", width: 744, height: 1133 });
-  for (const id of ["blocks", "scene", "stickers", "farm", "cook", "dollhouse"]) {
+  for (const id of ["blocks", "scene", "stickers", "farm", "cook", "dollhouse", "cupcakes", "icecream", "picnic", "zoo", "garden", "doodle"]) {
     await openGame(miniPort.page, id);
     if (id === "dollhouse") await miniPort.page.locator("#dollhouseStage[data-view='hub']").waitFor();
     const problems = await miniPort.page.evaluate(() => {
