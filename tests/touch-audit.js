@@ -356,6 +356,13 @@ async function main() {
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
       if (overflow > 1) failures.push(viewport.name + " " + id + ": page scrolls sideways by " + overflow + "px");
     }
+    if (viewport.name === "iphone") {
+      await openGame(page, "kites");
+      const kiteTops = await page.evaluate(() => [...document.querySelectorAll("#kitesChoices .kites-btn")].map((el) => Math.round(el.getBoundingClientRect().top)));
+      if (kiteTops.length === 3 && kiteTops.some((top) => Math.abs(top - kiteTops[0]) > 8)) {
+        failures.push("iphone kites: a kite wrapped onto a second row");
+      }
+    }
     errors.forEach((err) => failures.push(viewport.name + " error: " + err));
     await page.close();
   }
@@ -583,11 +590,90 @@ async function main() {
     return misses.slice(0, 8);
   });
   miniDoodle.forEach((miss) => failures.push("ipad-mini-1133 doodle: " + miss));
+  await openGame(miniLand.page, "kites");
+  const miniKites = await miniLand.page.evaluate(() => {
+    const btn = document.querySelector("#kitesChoices .kites-btn");
+    return (!btn || btn.getBoundingClientRect().width < 160) ? ["a kite stayed phone-sized"] : [];
+  });
+  miniKites.forEach((miss) => failures.push("ipad-mini-1133 kites: " + miss));
+  await openGame(miniLand.page, "balloons");
+  const miniBalloons = await miniLand.page.evaluate(() => {
+    const choices = document.getElementById("balloonsChoices");
+    choices.classList.remove("balloons-choices--easy");
+    const btn = choices.querySelector(".balloons-btn");
+    const sample = document.getElementById("balloonsSample");
+    const misses = [];
+    if (!btn || btn.getBoundingClientRect().width < 160) misses.push("a balloon stayed phone-sized");
+    if (!sample || sample.getBoundingClientRect().width < 180) misses.push("the sample stayed phone-sized");
+    return misses;
+  });
+  miniBalloons.forEach((miss) => failures.push("ipad-mini-1133 balloons: " + miss));
+  await openGame(miniLand.page, "boats");
+  const miniBoats = await miniLand.page.evaluate(() => {
+    const choices = document.getElementById("boatsChoices");
+    choices.classList.remove("boats-choices--easy");
+    const btn = choices.querySelector(".boat-btn");
+    const water = document.getElementById("boatsWater");
+    const misses = [];
+    if (!btn || btn.getBoundingClientRect().width < 160) misses.push("a boat stayed phone-sized");
+    if (!water || water.getBoundingClientRect().width < 180) misses.push("the water stayed phone-sized");
+    return misses;
+  });
+  miniBoats.forEach((miss) => failures.push("ipad-mini-1133 boats: " + miss));
+  await openGame(miniLand.page, "color");
+  const miniColor = await miniLand.page.evaluate(() => {
+    const misses = [];
+    document.querySelectorAll("#colorGame .color-tool, #colorGame .color-swatch").forEach((el) => {
+      const rect = el.getBoundingClientRect();
+      const name = el.getAttribute("aria-label") || "color control";
+      if (Math.round(rect.width) < 60 || Math.round(rect.height) < 60) {
+        misses.push(name + " is " + Math.round(rect.width) + "×" + Math.round(rect.height));
+      }
+      const hit = document.elementFromPoint(rect.left + rect.width / 2, rect.top + rect.height / 2);
+      if (!(hit && (el.contains(hit) || hit.closest("button") === el))) misses.push(name + " does not receive a tap");
+    });
+    return misses.slice(0, 8);
+  });
+  miniColor.forEach((miss) => failures.push("ipad-mini-1133 color: " + miss));
+  await openGame(miniLand.page, "music");
+  const miniMusic = await miniLand.page.evaluate(() => {
+    const misses = [];
+    const screen = document.getElementById("musicGame");
+    if (screen.scrollHeight - screen.clientHeight > 2) misses.push("the studio is taller than its screen");
+    document.querySelectorAll("#musicGame .music-drum, #musicGame .music-bell, #musicGame .music-xylo-bar, #musicGame .music-song-btn").forEach((el) => {
+      const rect = el.getBoundingClientRect();
+      const name = el.getAttribute("aria-label") || "instrument";
+      if (Math.round(rect.width) < 60 || Math.round(rect.height) < 60) {
+        misses.push(name + " is " + Math.round(rect.width) + "×" + Math.round(rect.height));
+      }
+      if (rect.bottom > window.innerHeight + 1) misses.push(name + " is cut off");
+      const hit = document.elementFromPoint(rect.left + rect.width / 2, rect.top + rect.height / 2);
+      if (!(hit && (el.contains(hit) || hit.closest("button") === el))) misses.push(name + " does not receive a tap");
+    });
+    return misses.slice(0, 8);
+  });
+  miniMusic.forEach((miss) => failures.push("ipad-mini-1133 music: " + miss));
+  await openGame(miniLand.page, "piano");
+  const miniPiano = await miniLand.page.evaluate(() => {
+    const misses = [];
+    document.querySelectorAll("#pianoGame .piano-white, #pianoGame .piano-song-btn").forEach((el) => {
+      const rect = el.getBoundingClientRect();
+      const name = el.getAttribute("aria-label") || "piano control";
+      if (Math.round(rect.width) < 60 || Math.round(rect.height) < 60) {
+        misses.push(name + " is " + Math.round(rect.width) + "×" + Math.round(rect.height));
+      }
+      if (rect.bottom > window.innerHeight + 1 || rect.right > window.innerWidth + 1) misses.push(name + " is cut off");
+    });
+    const board = document.getElementById("pianoBoard").getBoundingClientRect();
+    if (board.height < 480) misses.push("the board stayed short");
+    return misses.slice(0, 8);
+  });
+  miniPiano.forEach((miss) => failures.push("ipad-mini-1133 piano: " + miss));
   miniLand.errors.forEach((err) => failures.push("ipad-mini-1133 error: " + err));
   await miniLand.page.close();
 
   const miniPort = await boot(browser, { name: "ipad-mini-744", width: 744, height: 1133 });
-  for (const id of ["blocks", "scene", "stickers", "farm", "cook", "dollhouse", "cupcakes", "icecream", "picnic", "zoo", "garden", "doodle"]) {
+  for (const id of ["blocks", "scene", "stickers", "farm", "cook", "dollhouse", "cupcakes", "icecream", "picnic", "zoo", "garden", "doodle", "balloons", "boats", "color", "kites", "music", "piano"]) {
     await openGame(miniPort.page, id);
     if (id === "dollhouse") await miniPort.page.locator("#dollhouseStage[data-view='hub']").waitFor();
     const problems = await miniPort.page.evaluate(() => {
@@ -619,6 +705,13 @@ async function main() {
     });
     problems.forEach((problem) => failures.push("ipad-mini-744 " + id + ": " + problem));
   }
+  await openGame(miniPort.page, "color");
+  const portColor = await miniPort.page.evaluate(() => {
+    const tops = [...document.querySelectorAll("#colorGame .color-swatch")].map((el) => Math.round(el.getBoundingClientRect().top));
+    const first = tops[0];
+    return tops.some((top) => Math.abs(top - first) > 8) ? ["a paint wrapped onto a second row"] : [];
+  });
+  portColor.forEach((miss) => failures.push("ipad-mini-744 color: " + miss));
   miniPort.errors.forEach((err) => failures.push("ipad-mini-744 error: " + err));
   await miniPort.page.close();
 
