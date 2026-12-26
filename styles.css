@@ -17521,3 +17521,396 @@ html.reduce-motion #memoryGame .memory-card:active {
   scale: none;
   transition: none;
 }
+
+/* PokeQuiz, PokeRace, Shadows, Sky, Socks, Story, and Train: the last
+   seven games get the same press, framed trays, selected rings, quieter
+   Home, tabular scores, and iPad mini landscape sizes as the rest of
+   the craft pass. */
+#pokequizGame .pokequiz-btn,
+#pokequizGame .pokequiz-again,
+#pokeraceGame .pokerace-pick,
+#pokeraceGame .pokerace-kart,
+#pokeraceGame .pokerace-steer button,
+#pokeraceGame .pokerace-restart,
+#pokeraceGame .pokerace-done button,
+#shadowsGame .shadow-btn,
+#skyGame .sky-btn,
+#socksGame .sock-btn,
+#storyGame button.story-hint,
+#trainGame .train-ctl {
+  transition: transform 80ms ease, box-shadow 80ms ease, border-color 80ms ease;
+}
+#pokequizGame .pokequiz-btn:active,
+#pokequizGame .pokequiz-again:active,
+#pokeraceGame .pokerace-pick:active,
+#pokeraceGame .pokerace-kart:active,
+#pokeraceGame .pokerace-steer button:active,
+#pokeraceGame .pokerace-restart:active,
+#pokeraceGame .pokerace-done button:active,
+#shadowsGame .shadow-btn:active,
+#skyGame .sky-btn:active,
+#socksGame .sock-btn:active,
+#storyGame button.story-hint:active,
+#trainGame .train-ctl:active {
+  transform: translateY(2px) scale(0.96);
+  border-bottom-width: 3px;
+}
+#storyGame .story-character:active {
+  transform: translate(-50%, -50%) scale(0.96);
+}
+#trainGame .train-station:active {
+  transform: translateX(-50%) scale(0.96);
+}
+#trainGame .train-sun:active,
+#trainGame .train-cloud:active,
+#trainGame .train-engine:active {
+  scale: 0.96;
+}
+#pokequizGame .pokequiz-btn.correct,
+#shadowsGame .shadow-btn.correct,
+#skyGame .sky-btn.correct,
+#socksGame .sock-btn.correct,
+#pokeraceGame .pokerace-pick.next {
+  box-shadow:
+    inset 0 2px 0 #fff,
+    0 0 0 3px #fff8ee,
+    0 0 0 6px #2f9e44,
+    0 4px 0 rgba(47, 158, 68, 0.22);
+}
+#pokequizGame .home-btn,
+#pokeraceGame .home-btn,
+#shadowsGame .home-btn,
+#skyGame .home-btn,
+#socksGame .home-btn,
+#storyGame .home-btn,
+#trainGame .home-btn {
+  box-shadow: 0 0 0 2px rgba(78, 42, 40, 0.45), 0 3px 0 rgba(30, 12, 8, 0.14);
+}
+#pokequizGame .pokequiz-choices,
+#pokeraceGame .pokerace-picks,
+#shadowsGame .shadows-choices,
+#skyGame .sky-choices,
+#socksGame .socks-line,
+#trainGame .train-controls {
+  padding: 10px;
+  border-radius: 28px;
+  background: rgba(255, 250, 243, 0.72);
+  border: 1px solid rgba(92, 58, 40, 0.22);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.82);
+}
+#storyGame .story-bubble {
+  padding: 12px;
+  border-radius: 28px;
+  background: rgba(255, 250, 243, 0.72);
+  border: 1px solid rgba(92, 58, 40, 0.22);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.82);
+}
+#pokequizGame .badge,
+#pokeraceGame .badge,
+#shadowsGame .badge,
+#skyGame .badge,
+#socksGame .badge,
+#trainGame .badge,
+#storyGame .story-counter,
+#pokequizGame .pokequiz-round {
+  font-variant-numeric: tabular-nums;
+  box-shadow: 0 0 0 1px rgba(196, 164, 106, 0.55), 0 3px 0 rgba(60, 32, 16, 0.12);
+}
+#pokequizGame .badge span,
+#pokeraceGame .badge span,
+#shadowsGame .badge span,
+#skyGame .badge span,
+#socksGame .badge span,
+#trainGame .badge span {
+  font-variant-numeric: tabular-nums;
+}
+@media (hover: hover) and (pointer: fine) {
+  #pokequizGame .pokequiz-btn:hover,
+  #pokequizGame .pokequiz-again:hover,
+  #pokeraceGame .pokerace-pick:hover,
+  #pokeraceGame .pokerace-kart:hover,
+  #pokeraceGame .pokerace-steer button:hover,
+  #pokeraceGame .pokerace-restart:hover,
+  #pokeraceGame .pokerace-done button:hover,
+  #shadowsGame .shadow-btn:hover,
+  #skyGame .sky-btn:hover,
+  #socksGame .sock-btn:hover,
+  #storyGame button.story-hint:hover,
+  #trainGame .train-ctl:hover {
+    transform: translateY(-2px) scale(1.015);
+  }
+  #storyGame .story-character:hover {
+    transform: translate(-50%, -50%) scale(1.015);
+  }
+  #trainGame .train-station:hover {
+    transform: translateX(-50%) scale(1.015);
+  }
+  #trainGame .train-sun:hover,
+  #trainGame .train-cloud:hover,
+  #trainGame .train-engine:hover {
+    scale: 1.015;
+  }
+}
+@media (min-width: 700px) {
+  #pokequizGame .badge,
+  #pokeraceGame .badge,
+  #shadowsGame .badge,
+  #skyGame .badge,
+  #socksGame .badge,
+  #trainGame .badge,
+  #pokequizGame .badge--best,
+  #pokeraceGame .badge--best,
+  #shadowsGame .badge--best,
+  #skyGame .badge--best,
+  #socksGame .badge--best,
+  #trainGame .badge--best,
+  #storyGame .story-counter {
+    min-height: 60px;
+    min-width: 60px;
+  }
+  #trainGame .train-cloud {
+    min-height: 60px;
+  }
+}
+/* iPad mini landscape is 1133×744, just past the 1100px iPad rules.
+   The 760px-tall Shadows, Sky, and Socks shrink treated that screen
+   like a phone, and Who's That collapsed the prompt onto the round
+   badge. */
+@media (min-width: 1101px) and (max-width: 1200px) and (max-height: 800px) and (min-height: 700px) {
+  #shadowsGame .shadows-layout { padding: 92px 20px 28px; gap: 16px; }
+  #shadowsGame .shadows-wall {
+    width: 220px;
+    height: 220px;
+  }
+  #shadowsGame .shadow-btn {
+    width: 168px;
+    height: 168px;
+    min-width: 168px;
+    min-height: 168px;
+  }
+  #socksGame .socks-layout { padding: 92px 20px 28px; gap: 16px; }
+  #socksGame .socks-sample {
+    width: 180px;
+    height: 200px;
+  }
+  #socksGame .sock-btn {
+    width: 168px;
+    height: 196px;
+    min-width: 168px;
+    min-height: 196px;
+  }
+  #skyGame .sky-layout { padding: 92px 20px 140px; gap: 16px; }
+  #skyGame .sky-prompt { font-size: 34px; }
+  #skyGame .sky-window { width: 240px; height: 200px; }
+  #skyGame .sky-btn {
+    width: 168px;
+    height: 168px;
+    min-width: 168px;
+    min-height: 168px;
+  }
+  #skyGame .sky-choices--easy .sky-btn {
+    width: 200px;
+    height: 200px;
+    min-width: 200px;
+    min-height: 200px;
+  }
+  #pokequizGame .pokequiz-layout {
+    display: grid;
+    grid-template-columns: minmax(280px, 1fr) minmax(320px, 1fr);
+    grid-template-rows: auto auto 1fr auto;
+    align-items: center;
+    justify-items: center;
+    column-gap: 24px;
+    row-gap: 10px;
+    max-width: 960px;
+    padding: 88px 24px 108px;
+  }
+  #pokequizGame .pokequiz-prompt {
+    grid-column: 1 / -1;
+    min-height: 44px;
+    font-size: 34px;
+  }
+  #pokequizGame .pokequiz-round { grid-column: 1 / -1; }
+  #pokequizGame .pokequiz-stage {
+    grid-column: 1;
+    grid-row: 3;
+    width: min(380px, 100%);
+  }
+  #pokequizGame .pokequiz-silhouette {
+    width: min(240px, 100%);
+    height: 168px;
+    min-height: 168px;
+  }
+  #pokequizGame .pokequiz-choices {
+    grid-column: 2;
+    grid-row: 3;
+    width: 100%;
+    gap: 12px;
+  }
+  #pokequizGame .pokequiz-btn { min-height: 84px; padding: 10px 16px; }
+  #pokequizGame .pokequiz-mini { width: 64px; height: 64px; flex-basis: 64px; }
+  #pokequizGame .pokequiz-again { grid-column: 1 / -1; }
+  #pokequizGame .poke-note { grid-column: 1 / -1; }
+  #pokeraceGame .pokerace-layout {
+    justify-content: center;
+    padding: 84px 16px 12px;
+    max-width: 920px;
+  }
+  #pokeraceGame .pokerace-pick {
+    flex: 1 1 200px;
+    max-width: 220px;
+    min-height: 88px;
+  }
+  #pokeraceGame .pokerace-stage {
+    width: min(720px, 100%);
+    height: min(340px, 44vh);
+  }
+  #pokeraceGame .pokerace-dock,
+  #pokeraceGame .pokerace-meter { width: min(720px, 100%); }
+  #pokeraceGame .pokerace-steer button { min-height: 76px; }
+  #storyGame .story-stage { margin-top: 92px; }
+  #storyGame .story-character { font-size: 168px; }
+  #storyGame .story-stage:has(.story-character:nth-child(3)) .story-character {
+    font-size: 148px;
+  }
+  #storyGame button.story-hint {
+    width: 72px;
+    height: 72px;
+    min-width: 72px;
+    min-height: 72px;
+    font-size: 34px;
+  }
+  #storyGame .story-text { font-size: 28px; }
+}
+@media (max-width: 430px) {
+  #pokequizGame .pokequiz-choices,
+  #pokeraceGame .pokerace-picks,
+  #shadowsGame .shadows-choices,
+  #skyGame .sky-choices,
+  #socksGame .socks-line,
+  #trainGame .train-controls,
+  #storyGame .story-bubble {
+    padding: 4px 2px;
+  }
+}
+@media (max-height: 700px) {
+  #pokeraceGame .pokerace-picks {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+}
+@media (min-width: 700px) and (max-width: 900px) and (min-height: 900px) {
+  #pokequizGame .pokequiz-choices,
+  #pokeraceGame .pokerace-picks,
+  #shadowsGame .shadows-choices,
+  #skyGame .sky-choices,
+  #socksGame .socks-line,
+  #trainGame .train-controls,
+  #storyGame .story-bubble { padding: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #pokequizGame button,
+  #pokeraceGame button,
+  #shadowsGame button,
+  #skyGame button,
+  #socksGame button,
+  #storyGame button,
+  #trainGame button,
+  #pokequizGame button:hover,
+  #pokeraceGame button:hover,
+  #shadowsGame button:hover,
+  #skyGame button:hover,
+  #socksGame button:hover,
+  #storyGame button:hover,
+  #trainGame button:hover,
+  #pokequizGame button:active,
+  #pokeraceGame button:active,
+  #shadowsGame button:active,
+  #skyGame button:active,
+  #socksGame button:active,
+  #storyGame button:active,
+  #trainGame button:active {
+    transform: none;
+    scale: none;
+    transition: none;
+  }
+  #storyGame .story-character,
+  #storyGame .story-character:hover,
+  #storyGame .story-character:active {
+    transform: translate(-50%, -50%);
+    scale: none;
+    transition: none;
+  }
+  #trainGame .train-station,
+  #trainGame .train-station:hover,
+  #trainGame .train-station:active {
+    transform: translateX(-50%);
+    scale: none;
+    transition: none;
+  }
+  #trainGame .train-sun,
+  #trainGame .train-cloud,
+  #trainGame .train-engine,
+  #trainGame .train-sun:hover,
+  #trainGame .train-cloud:hover,
+  #trainGame .train-engine:hover,
+  #trainGame .train-sun:active,
+  #trainGame .train-cloud:active,
+  #trainGame .train-engine:active {
+    scale: none;
+    transition: none;
+  }
+}
+html.reduce-motion #pokequizGame button,
+html.reduce-motion #pokeraceGame button,
+html.reduce-motion #shadowsGame button,
+html.reduce-motion #skyGame button,
+html.reduce-motion #socksGame button,
+html.reduce-motion #storyGame button,
+html.reduce-motion #trainGame button,
+html.reduce-motion #pokequizGame button:hover,
+html.reduce-motion #pokeraceGame button:hover,
+html.reduce-motion #shadowsGame button:hover,
+html.reduce-motion #skyGame button:hover,
+html.reduce-motion #socksGame button:hover,
+html.reduce-motion #storyGame button:hover,
+html.reduce-motion #trainGame button:hover,
+html.reduce-motion #pokequizGame button:active,
+html.reduce-motion #pokeraceGame button:active,
+html.reduce-motion #shadowsGame button:active,
+html.reduce-motion #skyGame button:active,
+html.reduce-motion #socksGame button:active,
+html.reduce-motion #storyGame button:active,
+html.reduce-motion #trainGame button:active {
+  transform: none;
+  scale: none;
+  transition: none;
+}
+html.reduce-motion #storyGame .story-character,
+html.reduce-motion #storyGame .story-character:hover,
+html.reduce-motion #storyGame .story-character:active {
+  transform: translate(-50%, -50%);
+  scale: none;
+  transition: none;
+}
+html.reduce-motion #trainGame .train-station,
+html.reduce-motion #trainGame .train-station:hover,
+html.reduce-motion #trainGame .train-station:active {
+  transform: translateX(-50%);
+  scale: none;
+  transition: none;
+}
+html.reduce-motion #trainGame .train-sun,
+html.reduce-motion #trainGame .train-cloud,
+html.reduce-motion #trainGame .train-engine,
+html.reduce-motion #trainGame .train-sun:hover,
+html.reduce-motion #trainGame .train-cloud:hover,
+html.reduce-motion #trainGame .train-engine:hover,
+html.reduce-motion #trainGame .train-sun:active,
+html.reduce-motion #trainGame .train-cloud:active,
+html.reduce-motion #trainGame .train-engine:active {
+  scale: none;
+  transition: none;
+}

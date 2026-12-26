@@ -198,4 +198,16 @@ L.games.pokequiz.stop();
 assert.equal(timers.size, 0, "stop cancels the celebration timer");
 assert.equal(celebrations, 0, "the celebration must not fire after leaving");
 assert.equal(keys.length, 0);
+
+const css = fs.readFileSync(path.join(__dirname, "../styles.css"), "utf8");
+assert.match(css, /#pokequizGame \.pokequiz-btn:active/);
+assert.match(css, /#pokequizGame \.pokequiz-choices/);
+assert.match(css, /#pokequizGame \.badge/);
+assert.match(css, /font-variant-numeric: tabular-nums/);
+assert.match(css, /scale\(0\.96\)/);
+assert.match(css, /prefers-reduced-motion: reduce/);
+assert.match(css, /#pokequizGame \.pokequiz-prompt \{\n    grid-column: 1 \/ -1;\n    min-height: 44px;/);
+assert.match(css, /min-width: 1101px\) and \(max-width: 1200px\) and \(max-height: 800px\)/);
+assert.match(fs.readFileSync(path.join(__dirname, "../games/pokequiz.js"), "utf8"), /, correct/);
 console.log("PASS: pokequiz — guess, reveal, keyboard, bounded replay, cleanup");
+console.log("PASS: pokequiz — press, framed choices, tabular scores, and iPad mini landscape fit");

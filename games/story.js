@@ -325,7 +325,12 @@
   // Cancels the "next story" that is waiting for the ending (and, the
   // first time, the sticker announcement that follows it) to be heard.
   let cancelNext = null;
+  let sparkleTimers = [];
   function clearNext() { if (cancelNext) cancelNext(); cancelNext = null; }
+  function clearSparkles() {
+    sparkleTimers.forEach(clearTimeout);
+    sparkleTimers = [];
+  }
   function pacing(text) {
     const words = text.split(/\s+/).filter(Boolean).length;
     const minMs = Math.max(3800, words * 380 + POKE_BEAT_MS);
@@ -440,11 +445,12 @@
       const stage = document.getElementById("storyStage");
       const r = stage.getBoundingClientRect();
       if (!(L.prefersReducedMotion && L.prefersReducedMotion())) {
+        clearSparkles();
         for (let k = 0; k < 12; k++) {
-          setTimeout(() => L.sparkleAt(
+          sparkleTimers.push(setTimeout(() => L.sparkleAt(
             r.left + r.width / 2 + (Math.random() - 0.5) * 220,
             r.top  + r.height / 2 + (Math.random() - 0.5) * 220,
-          ), k * 55);
+          ), k * 55));
         }
       }
       atEnd = true;
@@ -523,6 +529,7 @@
     if (storyIdx < 0) storyIdx = 0;
     pageIdx = 0;
     active = true;
+    clearSparkles();
     if (STORIES[storyIdx] && L.noteMode) L.noteMode(STORIES[storyIdx].title);
     const words = document.getElementById("storyText");
     if (words && !words.getAttribute("aria-live")) words.setAttribute("aria-live", "polite");
@@ -561,6 +568,7 @@
   function stop() {
     active = false;
     clearNext();
+    clearSparkles();
     atEnd = false;
     clearTimeout(advanceTimer);
     advanceTimer = null;
