@@ -419,6 +419,108 @@ async function main() {
   land.errors.forEach((err) => failures.push("ipad-landscape error: " + err));
   await land.page.close();
 
+  const miniLand = await boot(browser, { name: "ipad-mini-1133", width: 1133, height: 744 });
+  await openGame(miniLand.page, "farm");
+  const miniFarm = await miniLand.page.evaluate(() => {
+    const misses = [];
+    const check = (el, name) => {
+      if (!el) { misses.push(name + " is missing"); return; }
+      const rect = el.getBoundingClientRect();
+      const hit = document.elementFromPoint(rect.left + rect.width / 2, rect.top + rect.height / 2);
+      if (!(hit && (hit === el || el.contains(hit)))) misses.push(name + " does not receive a tap");
+      if (rect.right > window.innerWidth + 1 || rect.bottom > window.innerHeight + 1) misses.push(name + " is cut off");
+      if (Math.round(rect.width) < 60 || Math.round(rect.height) < 60) {
+        misses.push(name + " is " + Math.round(rect.width) + "×" + Math.round(rect.height));
+      }
+    };
+    document.querySelectorAll(".farm-fish").forEach((el, i) => check(el, "fish " + (i + 1)));
+    document.querySelectorAll(".farm-duck").forEach((el, i) => check(el, "duck " + (i + 1)));
+    document.querySelectorAll(".farm-chicken").forEach((el, i) => check(el, "chicken " + (i + 1)));
+    document.querySelectorAll(".farm-egg").forEach((el, i) => check(el, "egg " + (i + 1)));
+    document.querySelectorAll(".farm-apple").forEach((el, i) => check(el, "apple " + (i + 1)));
+    document.querySelectorAll(".farm-tool").forEach((el) => check(el, el.getAttribute("aria-label") || "tool"));
+    check(document.querySelector(".farm-tractor"), "the tractor");
+    check(document.querySelector(".farm-pig"), "the pig");
+    return misses;
+  });
+  miniFarm.forEach((miss) => failures.push("ipad-mini-1133 farm: " + miss));
+  await openGame(miniLand.page, "blocks");
+  const miniBlocks = await miniLand.page.evaluate(() => {
+    const sample = document.getElementById("blocksSample");
+    const btn = document.querySelector("#blocksChoices .block-btn");
+    const misses = [];
+    if (!sample || sample.getBoundingClientRect().width < 180) misses.push("the sample stayed phone-sized");
+    if (!btn || btn.getBoundingClientRect().width < 160) misses.push("a choice stayed phone-sized");
+    return misses;
+  });
+  miniBlocks.forEach((miss) => failures.push("ipad-mini-1133 blocks: " + miss));
+  await openGame(miniLand.page, "cook");
+  const miniCook = await miniLand.page.evaluate(() => {
+    const tool = document.getElementById("cookBatter");
+    const rect = tool.getBoundingClientRect();
+    return (rect.width < 96 || rect.height < 96) ? ["batter is " + Math.round(rect.width) + "×" + Math.round(rect.height)] : [];
+  });
+  miniCook.forEach((miss) => failures.push("ipad-mini-1133 cook: " + miss));
+  await openGame(miniLand.page, "scene");
+  const miniScene = await miniLand.page.evaluate(() => {
+    const sticker = document.querySelector(".scene-sticker-source");
+    const rect = sticker.getBoundingClientRect();
+    return (rect.width < 80 || rect.height < 80) ? ["tray sticker is " + Math.round(rect.width) + "×" + Math.round(rect.height)] : [];
+  });
+  miniScene.forEach((miss) => failures.push("ipad-mini-1133 scene: " + miss));
+  await openGame(miniLand.page, "stickers");
+  const miniStickers = await miniLand.page.evaluate(() => {
+    const card = document.querySelector(".sticker-card");
+    const count = document.querySelector(".stickers-count");
+    const misses = [];
+    if (!card || card.getBoundingClientRect().height < 120) misses.push("a sticker card stayed short");
+    if (!count || count.getBoundingClientRect().height < 60) misses.push("the count stayed short");
+    return misses;
+  });
+  miniStickers.forEach((miss) => failures.push("ipad-mini-1133 stickers: " + miss));
+  await openGame(miniLand.page, "dollhouse");
+  await miniLand.page.locator("#dollhouseStage[data-view='hub']").waitFor();
+  const miniDoll = await measure(miniLand.page);
+  miniDoll.forEach((problem) => failures.push("ipad-mini-1133 dollhouse: " + problem));
+  miniLand.errors.forEach((err) => failures.push("ipad-mini-1133 error: " + err));
+  await miniLand.page.close();
+
+  const miniPort = await boot(browser, { name: "ipad-mini-744", width: 744, height: 1133 });
+  for (const id of ["blocks", "scene", "stickers", "farm", "cook", "dollhouse"]) {
+    await openGame(miniPort.page, id);
+    if (id === "dollhouse") await miniPort.page.locator("#dollhouseStage[data-view='hub']").waitFor();
+    const problems = await miniPort.page.evaluate(() => {
+      const misses = [];
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+      const scroll = document.documentElement.scrollWidth - document.documentElement.clientWidth;
+      if (scroll > 1) misses.push("page scrolls sideways by " + scroll + "px");
+      const screen = document.querySelector(".screen.active");
+      const roots = [screen, document.querySelector("header")].filter(Boolean);
+      roots.forEach((root) => {
+        root.querySelectorAll("button, [role='button']").forEach((el) => {
+          if (el.closest("[hidden]")) return;
+          const style = getComputedStyle(el);
+          if (style.display === "none" || style.visibility === "hidden") return;
+          const rect = el.getBoundingClientRect();
+          if (rect.width < 2 || rect.height < 2) return;
+          const cx = rect.left + rect.width / 2;
+          const cy = rect.top + rect.height / 2;
+          // Scene's tray and the sticker book scroll; off-screen cards stay reachable.
+          if (cx < 0 || cy < 0 || cx > vw || cy > vh) return;
+          const label = (el.getAttribute("aria-label") || el.id || "control").toString().replace(/\s+/g, " ").trim().slice(0, 40);
+          if (Math.round(rect.width) < 60 || Math.round(rect.height) < 60) {
+            misses.push(label + " is " + Math.round(rect.width) + "×" + Math.round(rect.height));
+          }
+        });
+      });
+      return misses.slice(0, 8);
+    });
+    problems.forEach((problem) => failures.push("ipad-mini-744 " + id + ": " + problem));
+  }
+  miniPort.errors.forEach((err) => failures.push("ipad-mini-744 error: " + err));
+  await miniPort.page.close();
+
   const phoneLand = await boot(browser, { name: "phone-landscape", width: 896, height: 414 });
   await openGame(phoneLand.page, "garden");
   const phoneLandMiss = await phoneLand.page.evaluate(() => {

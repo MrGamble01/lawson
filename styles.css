@@ -15967,3 +15967,377 @@ html.reduce-motion #dinoGame .dino-shower,
 html.reduce-motion #dinoGame .dino-shower:active {
   transform: translateX(-50%);
 }
+
+/* Blocks, Sticker Scene, Stickers, Farm, and Kitchen:
+   tactile press, selected rings, framed trays, tabular scores, and
+   iPad mini fit (including 1133×744 landscape, which sits past the
+   1100px iPad rules). Home stays quieter than the play controls. */
+#blocksGame button,
+#sceneGame button,
+#stickersGame button,
+#farmGame button,
+#farmGame [role="button"],
+#cookGame button,
+#cookGame .cook-pancake {
+  transition: transform 0.12s var(--ease-snap), background 0.12s ease, border-color 0.12s ease, box-shadow 0.12s ease, border-bottom-width 0.1s ease;
+}
+#blocksGame .home-btn:active,
+#sceneGame .home-btn:active,
+#stickersGame .home-btn:active,
+#farmGame .home-btn:active,
+#cookGame .home-btn:active,
+#blocksGame .block-btn:active,
+#sceneGame .scene-switch:active,
+#sceneGame .scene-clear:active,
+#sceneGame .scene-sticker-source:active,
+#stickersGame .sticker-card:active,
+#farmGame .farm-tool:active,
+#farmGame .farm-sun:active,
+#farmGame .farm-cloud:active,
+#farmGame .farm-duck:active,
+#farmGame .farm-chicken:active,
+#farmGame .farm-egg:active,
+#farmGame .farm-fish:active,
+#farmGame .farm-cow:active,
+#farmGame .farm-horse:active,
+#farmGame .farm-sheep:active,
+#farmGame .farm-dog:active,
+#farmGame .farm-tractor:active,
+#farmGame .farm-tree:active,
+#cookGame .cook-tool:active {
+  transform: translateY(2px) scale(0.96);
+  border-bottom-width: 3px;
+}
+#farmGame .farm-pig:active {
+  transform: translateX(-50%) translateY(2px) scale(0.96);
+}
+#farmGame .farm-apple:active {
+  transform: translate(-50%, -50%) translateY(2px) scale(0.96);
+}
+#sceneGame .scene-placed-sticker:active {
+  transform: translate(-50%, -50%) rotate(var(--rot, 0deg)) scale(0.96);
+}
+#cookGame .cook-pancake--cooked:active,
+#cookGame .cook-pancake--raw:active {
+  transform: translate(-50%, -50%) scale(0.96);
+}
+#blocksGame .block-btn.correct {
+  box-shadow:
+    inset 0 2px 0 #fff,
+    0 0 0 3px #fff8ee,
+    0 0 0 6px #2f9e44,
+    0 4px 0 rgba(47, 158, 68, 0.22);
+}
+#farmGame .farm-tool.next,
+#sceneGame .scene-sticker-source.next,
+#cookGame .cook-tool.next,
+#cookGame .cook-tool.ready {
+  box-shadow:
+    inset 0 2px 0 #fff,
+    0 0 0 3px #fff8ee,
+    0 0 0 7px #f08c00,
+    0 4px 0 rgba(90, 45, 20, 0.14);
+}
+#blocksGame .home-btn,
+#sceneGame .home-btn,
+#stickersGame .home-btn,
+#farmGame .home-btn,
+#cookGame .home-btn {
+  box-shadow: 0 0 0 2px rgba(78, 42, 40, 0.45), 0 3px 0 rgba(30, 12, 8, 0.14);
+}
+#blocksGame .blocks-choices {
+  padding: 10px;
+  border-radius: 28px;
+  background: rgba(255, 250, 243, 0.72);
+  border: 1px solid rgba(92, 58, 40, 0.22);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.82);
+}
+#sceneGame .scene-tray {
+  border-top: 1px solid rgba(92, 58, 40, 0.28);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.78);
+}
+#sceneGame .scene-switch,
+#sceneGame .scene-clear {
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.72),
+    0 0 0 1px rgba(92, 58, 40, 0.16),
+    0 4px 0 rgba(90, 45, 20, 0.14);
+}
+#stickersGame .stickers-header,
+#stickersGame .sticker-grid {
+  border: 1px solid rgba(92, 58, 40, 0.18);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.82);
+}
+#stickersGame .stickers-header {
+  padding: 6px 14px;
+  border-radius: 22px;
+  background: rgba(255, 250, 243, 0.72);
+}
+#stickersGame .sticker-grid {
+  padding: 8px 8px 16px;
+  border-radius: 24px;
+  background: rgba(255, 250, 243, 0.42);
+}
+#farmGame .farm-tools,
+#cookGame .cook-tools {
+  border: 1px solid rgba(92, 58, 40, 0.22);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.82);
+}
+#farmGame .farm-tools {
+  padding: 8px 10px;
+  border-radius: 22px;
+  background: rgba(255, 250, 243, 0.78);
+}
+#cookGame .cook-tools {
+  padding: 8px;
+  border-radius: 24px;
+  background: rgba(255, 253, 248, 0.78);
+}
+#blocksGame .badge,
+#farmGame .badge,
+#cookGame .badge,
+#stickersGame .stickers-count {
+  font-variant-numeric: tabular-nums;
+}
+#blocksGame .badge span,
+#farmGame .badge span,
+#cookGame .badge span {
+  font-variant-numeric: tabular-nums;
+}
+#blocksGame .badge,
+#farmGame .badge,
+#cookGame .badge {
+  box-shadow: 0 0 0 1px rgba(196, 164, 106, 0.55), 0 3px 0 rgba(60, 32, 16, 0.12);
+}
+@media (hover: hover) and (pointer: fine) {
+  #blocksGame .block-btn:hover,
+  #sceneGame .scene-switch:hover,
+  #sceneGame .scene-clear:hover,
+  #sceneGame .scene-sticker-source:hover,
+  #stickersGame .sticker-card:hover,
+  #farmGame .farm-tool:hover,
+  #cookGame .cook-tool:hover {
+    transform: translateY(-2px) scale(1.015);
+  }
+}
+@media (min-width: 700px) {
+  #blocksGame .badge,
+  #farmGame .badge,
+  #cookGame .badge,
+  #blocksGame .badge--best,
+  #farmGame .badge--best,
+  #cookGame .badge--best,
+  #stickersGame .stickers-count {
+    min-height: 60px;
+    min-width: 60px;
+  }
+}
+/* iPad mini landscape is 1133×744, just past the 1100px iPad rules.
+   The 760px-tall Blocks shrink also treated that screen like a phone. */
+@media (min-width: 1101px) and (max-width: 1200px) and (max-height: 800px) and (min-height: 700px) {
+  .world-pill,
+  #soundToggle,
+  #navBack,
+  #settingsBtn.world-pill {
+    height: 60px;
+    min-height: 60px;
+    min-width: 60px;
+  }
+  #blocksGame .blocks-layout {
+    justify-content: center;
+    padding: 92px 20px 140px;
+    gap: 16px;
+  }
+  #blocksGame .blocks-prompt { font-size: 34px; }
+  #blocksGame .blocks-sample {
+    width: 200px;
+    height: 200px;
+  }
+  #blocksGame .block-btn {
+    width: 168px;
+    height: 168px;
+    min-width: 168px;
+    min-height: 168px;
+  }
+  #blocksGame .blocks-choices--easy .block-btn {
+    width: 200px;
+    height: 200px;
+    min-width: 200px;
+    min-height: 200px;
+  }
+  #sceneGame .scene-switch,
+  #sceneGame .scene-clear {
+    width: 72px;
+    height: 72px;
+    min-width: 72px;
+    min-height: 72px;
+    font-size: 32px;
+  }
+  #sceneGame .scene-tray { height: 132px; }
+  #sceneGame .scene-placed { inset: 0 0 132px 0; }
+  #sceneGame .scene-sticker-source {
+    width: 88px;
+    height: 88px;
+    font-size: 50px;
+  }
+  #sceneGame .scene-tray-inner { padding: 16px; }
+  .tutorial-overlay[data-tutorial="scene"] { bottom: 148px; }
+  #stickersGame .stickers-header { margin-top: 88px; margin-bottom: 8px; }
+  #stickersGame .stickers-progress { height: 20px; margin-bottom: 10px; }
+  #stickersGame .sticker-empty {
+    padding: 12px 20px;
+    gap: 6px;
+    margin: 4px 4px 10px;
+  }
+  #stickersGame .sticker-empty-icon {
+    width: 88px;
+    height: 120px;
+  }
+  #stickersGame .sticker-grid {
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 12px;
+  }
+  #stickersGame .sticker-card {
+    min-height: 128px;
+  }
+  #stickersGame .sticker-card-emoji { font-size: 72px; }
+  #cookGame .cook-tool {
+    width: 104px;
+    height: 124px;
+  }
+  #cookGame .cook-pancake {
+    width: 62%;
+    height: 52%;
+  }
+  .farm-apple,
+  .farm-egg,
+  .farm-fish,
+  .farm-duck,
+  .farm-chicken {
+    min-width: 60px;
+    min-height: 60px;
+  }
+  .farm-pond,
+  .farm-pond-fish,
+  .farm-ducks {
+    bottom: calc(clamp(48px, 12vw, 78px) + 148px);
+  }
+  .farm-pond-fish { height: 120px; }
+  .farm-ducks {
+    width: 200px;
+    height: 64px;
+    right: 5%;
+  }
+  .farm-duck:nth-child(1) { left: 0; right: auto; top: 0; bottom: auto; }
+  .farm-duck:nth-child(2) { left: auto; right: 0; top: 0; bottom: auto; }
+  .farm-pond-fish .farm-fish:nth-child(1) { top: 2% !important; left: 14% !important; }
+  .farm-pond-fish .farm-fish:nth-child(2) { top: 8% !important; left: 40% !important; }
+  .farm-pond-fish .farm-fish:nth-child(3) { top: 2% !important; left: 70% !important; }
+  .farm-chickens {
+    left: auto;
+    right: 1%;
+    width: 200px;
+    bottom: calc(clamp(48px, 12vw, 78px) + 28px);
+  }
+  .farm-coop { z-index: 8; }
+  .farm-eggs {
+    inset: auto 48% -2px -48%;
+    height: 64px;
+    z-index: 9;
+  }
+  .farm-egg {
+    top: 0 !important;
+    width: 60px !important;
+    height: 60px !important;
+    z-index: 8;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .farm-egg svg { width: 34px; height: auto; }
+  .farm-egg:nth-child(1) { left: 0 !important; }
+  .farm-egg:nth-child(2) { left: 64px !important; }
+  .farm-egg:nth-child(3) { left: 128px !important; }
+}
+@media (min-width: 700px) and (max-width: 900px) and (min-height: 900px) {
+  #blocksGame .blocks-choices { padding: 12px; }
+  #sceneGame .scene-tray { padding-bottom: env(safe-area-inset-bottom, 0px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  #blocksGame button,
+  #sceneGame button,
+  #stickersGame button,
+  #farmGame button,
+  #farmGame [role="button"],
+  #cookGame button,
+  #blocksGame button:hover,
+  #sceneGame button:hover,
+  #stickersGame button:hover,
+  #farmGame button:hover,
+  #cookGame button:hover,
+  #blocksGame button:active,
+  #sceneGame button:active,
+  #stickersGame button:active,
+  #farmGame button:active,
+  #farmGame [role="button"]:active,
+  #cookGame button:active,
+  #cookGame .cook-pancake:active,
+  #sceneGame .scene-placed-sticker:active {
+    transform: none;
+    transition: none;
+  }
+  #farmGame .farm-pig,
+  #farmGame .farm-pig:active {
+    transform: translateX(-50%);
+  }
+  #farmGame .farm-apple,
+  #farmGame .farm-apple:active {
+    transform: translate(-50%, -50%);
+  }
+  #sceneGame .scene-placed-sticker,
+  #sceneGame .scene-placed-sticker:active {
+    transform: translate(-50%, -50%) rotate(var(--rot, 0deg));
+  }
+  #cookGame .cook-pancake,
+  #cookGame .cook-pancake:active {
+    transform: translate(-50%, -50%);
+  }
+}
+html.reduce-motion #blocksGame button,
+html.reduce-motion #sceneGame button,
+html.reduce-motion #stickersGame button,
+html.reduce-motion #farmGame button,
+html.reduce-motion #farmGame [role="button"],
+html.reduce-motion #cookGame button,
+html.reduce-motion #blocksGame button:hover,
+html.reduce-motion #sceneGame button:hover,
+html.reduce-motion #stickersGame button:hover,
+html.reduce-motion #farmGame button:hover,
+html.reduce-motion #cookGame button:hover,
+html.reduce-motion #blocksGame button:active,
+html.reduce-motion #sceneGame button:active,
+html.reduce-motion #stickersGame button:active,
+html.reduce-motion #farmGame button:active,
+html.reduce-motion #farmGame [role="button"]:active,
+html.reduce-motion #cookGame button:active,
+html.reduce-motion #cookGame .cook-pancake:active,
+html.reduce-motion #sceneGame .scene-placed-sticker:active {
+  transform: none;
+  transition: none;
+}
+html.reduce-motion #farmGame .farm-pig,
+html.reduce-motion #farmGame .farm-pig:active {
+  transform: translateX(-50%);
+}
+html.reduce-motion #farmGame .farm-apple,
+html.reduce-motion #farmGame .farm-apple:active {
+  transform: translate(-50%, -50%);
+}
+html.reduce-motion #sceneGame .scene-placed-sticker,
+html.reduce-motion #sceneGame .scene-placed-sticker:active {
+  transform: translate(-50%, -50%) rotate(var(--rot, 0deg));
+}
+html.reduce-motion #cookGame .cook-pancake,
+html.reduce-motion #cookGame .cook-pancake:active {
+  transform: translate(-50%, -50%);
+}

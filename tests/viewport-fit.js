@@ -136,6 +136,24 @@ async function main() {
     errors.forEach((err) => failures.push(viewport.name + " error: " + err));
     await page.close();
   }
+  // True iPad mini CSS pixels: 744×1133 portrait and 1133×744 landscape.
+  // Landscape sits past the 1100px iPad rules, so these five games plus
+  // Dollhouse are checked at the sizes Lawson actually holds.
+  const MINI = [
+    { name: "ipad-mini-744-portrait", width: 744, height: 1133, minTap: 60 },
+    { name: "ipad-mini-1133-landscape", width: 1133, height: 744, minTap: 60 },
+  ];
+  const SCOPED = ["blocks", "scene", "stickers", "farm", "cook", "dollhouse"];
+  for (const viewport of MINI) {
+    const { page, errors } = await boot(browser, viewport);
+    for (const id of SCOPED) {
+      await openGame(page, id);
+      const problems = await measure(page, viewport.minTap, id);
+      problems.forEach((problem) => failures.push(viewport.name + " " + id + ": " + problem));
+    }
+    errors.forEach((err) => failures.push(viewport.name + " error: " + err));
+    await page.close();
+  }
   await browser.close();
   if (failures.length) {
     console.error(failures.join("\n"));
