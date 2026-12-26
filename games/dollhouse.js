@@ -279,12 +279,12 @@
     });
   }
   function skipButton() {
-    const button = tap("Skip to the dollhouse", "dh-skip", skipIntro);
+    const button = tap("Skip to the dollhouse", "dh-skip dh-secondary", skipIntro);
     button.append(emoji("⏭️"), text("span", "dh-word", "Skip"));
     return button;
   }
   function backButton() {
-    const button = tap("Back to Dollhouse", "dh-back", (btn) => {
+    const button = tap("Back to Dollhouse", "dh-back dh-secondary", (btn) => {
       delight(btn, {});
       L.beep(520, 0.08, "triangle");
       openHub();
@@ -419,7 +419,10 @@
       door.dataset.room = room.id;
       if (seen) door.dataset.today = "yes";
       const thumb = el("span", "dh-emoji dh-thumb");
-      thumb.append(picture(ROOM_ART[room.id], "dh-thumb-img"));
+      const thumbImg = picture(ROOM_ART[room.id], "dh-thumb-img");
+      thumbImg.decoding = "sync";
+      thumbImg.loading = "eager";
+      thumb.append(thumbImg);
       door.append(thumb, text("span", "dh-door-name", room.short));
       if (finished) door.append(text("span", "dh-star", "★"));
       if (seen) {
@@ -546,8 +549,11 @@
           });
         }
       }
-      if (picked.base || picked.frost || picked.top) cake.classList.add("is-wiggle");
-      const burst = tap("Sprinkle party", "dh-party", party);
+      if (picked.base || picked.frost || picked.top) {
+        cake.classList.add("is-wiggle");
+        cake.classList.add("is-lift");
+      }
+      const burst = tap("Sprinkle party", "dh-party dh-primary", party);
       burst.append(emoji("🎉"));
       if (!ready()) burst.hidden = true;
       body.append(row(bases, "base"), row(frosts, "frost"), row(tops, "top"), burst);
@@ -604,7 +610,10 @@
       const paper = el("div", "dh-paper");
       paper.setAttribute("aria-hidden", "true");
       paper.dataset.marks = String(stack.length);
-      if (stack.length) paper.classList.add("is-wiggle");
+      if (stack.length) {
+        paper.classList.add("is-wiggle");
+        paper.classList.add("is-lift");
+      }
       stack.forEach((mark, index) => {
         const dot = el("span", "dh-mark" + (mark.color ? " is-paint" : ""));
         dot.setAttribute("aria-hidden", "true");
@@ -628,7 +637,7 @@
         } else button.append(emoji(tool.emoji));
         grid.append(button);
       });
-      const whoops = tap("Whoopsies", "dh-whoops", undo);
+      const whoops = tap("Whoopsies", "dh-whoops dh-secondary", undo);
       whoops.append(emoji("↩️"));
       grid.append(whoops);
       body.append(paper, grid);
@@ -740,8 +749,9 @@
       if (colors.length) {
         tub.style.setProperty("--wash", colors.join(", "));
         tub.classList.add("is-wiggle");
+        tub.classList.add("is-lift");
       }
-      const row = el("div", "dh-choices dh-row-3");
+      const row = el("div", "dh-choices dh-row-4");
       bottles.forEach((item) => {
         const button = choice(item.label, "dh-choice", !!poured[item.id], (btn) => pour(item.id, btn));
         const swatch = el("span", "dh-swatch");
@@ -753,7 +763,7 @@
         button.append(icon, swatch);
         row.append(button);
       });
-      const mixBtn = tap("Mix a fizzy potion", "dh-mix", mix);
+      const mixBtn = tap("Mix a fizzy potion", "dh-mix dh-primary", mix);
       mixBtn.append(emoji("🫧"));
       if (colors.length < 2) mixBtn.hidden = true;
       const squeak = tap("Squeak the ducky", "dh-choice dh-squeak", (btn) => {
@@ -903,6 +913,7 @@
         if (here) {
           const car = emoji("🚙");
           car.classList.add("dh-car");
+          if (moved) car.classList.add("is-lift");
           column.append(car);
         }
         if (!got[item.id]) {
@@ -996,7 +1007,10 @@
       const cat = el("div", "dh-pillow-cat");
       const worn = pjs.find((item) => item.id === pj);
       if (worn) cat.append(emoji(worn.emoji));
-      if (worn || anySticker()) cat.classList.add("is-wiggle");
+      if (worn || anySticker()) {
+        cat.classList.add("is-wiggle");
+        pillow.classList.add("is-lift");
+      }
       pillow.append(cat);
       stickers.forEach((item) => { if (stuck[item.id]) pillow.append(emoji(item.emoji)); });
       const stickerRow = el("div", "dh-choices dh-row-3");
@@ -1011,7 +1025,7 @@
         button.append(emoji(item.emoji));
         pjRow.append(button);
       });
-      const rollBtn = tap("That's how I roll!", "dh-roll", roll);
+      const rollBtn = tap("That's how I roll!", "dh-roll dh-primary", roll);
       rollBtn.append(emoji("😸"));
       body.append(pillow, stickerRow, pjRow, rollBtn);
       view.append(backdrop("bedroom"), roomHead(room), body, backButton());

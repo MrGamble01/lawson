@@ -86,10 +86,12 @@ async function playPhone(page) {
   await clickLabel(page, "Kitchen");
   await clickLabel(page, "Cake");
   const cake = await page.evaluate(() => ({
+    on: document.querySelector("#dollhouseStage button[aria-label='Cake']").classList.contains("is-on"),
     pop: document.querySelector("#dollhouseStage button[aria-label='Cake']").classList.contains("is-pop"),
     glints: document.querySelectorAll(".sparkle.dh-glint").length,
     said: window.__said.filter((line) => line === "Cake").length,
   }));
+  if (!cake.on) throw new Error("cake should stay selected");
   if (!cake.pop) throw new Error("cake should pop");
   if (cake.glints < 1) throw new Error("cake should sparkle, got " + cake.glints);
   if (cake.said < 1) throw new Error("cake should be spoken");
@@ -102,6 +104,18 @@ async function playPhone(page) {
   if (cakeAgain.said !== cake.said) throw new Error("a repeat cake tap should stay quiet");
   await clickLabel(page, "Pink frosting");
   await clickLabel(page, "Strawberry");
+  const cakeClear = await page.evaluate(() => {
+    const cake = document.querySelector("#dollhouseStage .dh-cake");
+    const buttons = [...document.querySelectorAll("#dollhouseStage .dh-choice")];
+    if (!cake) return { ok: false, reason: "missing cake" };
+    const cr = cake.getBoundingClientRect();
+    const hits = buttons.filter((btn) => {
+      const br = btn.getBoundingClientRect();
+      return !(cr.right < br.left || cr.left > br.right || cr.bottom + 4 < br.top || cr.top > br.bottom);
+    }).map((btn) => btn.getAttribute("aria-label"));
+    return { ok: hits.length === 0, hits, cakeBottom: Math.round(cr.bottom) };
+  });
+  if (!cakeClear.ok) throw new Error("cake should sit above the kitchen choices: " + JSON.stringify(cakeClear));
   await fits(page, "phone kitchen");
   await page.screenshot({ path: path.join(SHOTS, "dollhouse-phone-kitchen.png") });
   await clickLabel(page, "Sprinkle party");
@@ -323,13 +337,15 @@ async function main() {
   const { page, errors } = await boot(browser, phone);
   await playPhone(page);
   await tour(page, "ipad", { width: 768, height: 1024 });
+  await tour(page, "ipad-mini-portrait", { width: 744, height: 1133 });
+  await tour(page, "ipad-mini-landscape", { width: 1133, height: 744 });
   await tour(page, "laptop", { width: 1280, height: 800 });
   await tour(page, "desktop", { width: 1440, height: 900 });
   await page.setViewportSize(phone);
   await fits(page, "phone menu again");
   if (errors.length) throw new Error("console errors: " + errors.join(" | "));
   await browser.close();
-  console.log("PASS: dollhouse play — rooms, sticker, play stats, four viewports");
+  console.log("PASS: dollhouse play — rooms, sticker, play stats, six viewports");
 }
 
 main().catch((err) => { console.error(err); process.exit(1); });
