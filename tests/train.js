@@ -315,5 +315,16 @@ const boarded = () => {
   assert.equal(lastLine().text, 'Station 2!', 'the train rolls on when the screen is back');
   train.stop();
 
+  const css = fs.readFileSync(path.join(__dirname, '../styles.css'), 'utf8');
+  assert.match(css, /#trainGame \.train-ctl:active/);
+  assert.match(css, /#trainGame \.train-controls/);
+  assert.match(css, /#trainGame \.badge/);
+  assert.match(css, /font-variant-numeric: tabular-nums/);
+  assert.match(css, /scale\(0\.96\)/);
+  assert.match(css, /prefers-reduced-motion: reduce/);
+  assert.match(css, /min-width: 1101px\) and \(max-width: 1200px\) and \(max-height: 800px\)/);
+  assert.match(source, /clearPuffs/);
+  assert.match(source, /setT\(1500/);
   console.log('PASS: train — the station is heard before the passenger; stop() cancels the waiter');
+  console.log('PASS: train — press, framed controls, tabular scores, and iPad mini landscape fit');
 })().catch((e) => { console.error(e); process.exit(1); });

@@ -46,6 +46,11 @@
     if (cancelBoard) cancelBoard();
     cancelBoard = null;
   }
+  function clearPuffs() {
+    const stage = $("trainConvoy");
+    if (!stage || typeof stage.querySelectorAll !== "function") return;
+    stage.querySelectorAll(".train-puff").forEach((p) => p.remove());
+  }
   function $(id) { return document.getElementById(id); }
 
   // ====================================================================
@@ -294,7 +299,7 @@
     p.style.left = (r.right - sr.left - 32) + "px";
     p.style.top  = (r.top - sr.top - 30) + "px";
     stage.appendChild(p);
-    setTimeout(() => p.remove(), 1500);
+    setT(1500, () => p.remove());
   }
 
   function advanceTrain() {
@@ -469,6 +474,7 @@
     stopTrain();
     clearBoard();
     clearAll();
+    clearPuffs();
     if (dayTimer)  { clearInterval(dayTimer); dayTimer = null; }
   }
 

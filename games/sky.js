@@ -120,12 +120,17 @@
   let answered = false;
   let activeTimer = null;
   let cancelNext = null;
+  let wrongTimer = null;
   let target = null;
   let lastName = "";
   let bestAtStart = 0;
   let celebrated = false;
 
   function clearNext() { if (cancelNext) cancelNext(); cancelNext = null; }
+  function clearWrong() {
+    if (wrongTimer) clearTimeout(wrongTimer);
+    wrongTimer = null;
+  }
 
   function maybeCelebrateRecord(value) {
     if (value > bestAtStart && !celebrated) {
@@ -154,6 +159,7 @@
     answered = false;
     clearTimeout(activeTimer);
     activeTimer = null;
+    clearWrong();
     const round = pickRound();
     target = round.target;
     const question = "What's the weather?";
@@ -190,6 +196,7 @@
           document.getElementById("skyBestVal").textContent = L.getHighScore("skyBest");
           L.say(`${sky.said}! ${L.cheer()}`);
           btn.classList.add("correct");
+          btn.setAttribute("aria-label", `${sky.said}, correct`);
           const p = L.pointOf(e);
           L.sparkleAt(p.x, p.y);
           clearTimeout(activeTimer);
@@ -200,7 +207,11 @@
         } else {
           L.buzzSound();
           btn.classList.add("wrong");
-          setTimeout(() => btn.classList.remove("wrong"), 450);
+          clearWrong();
+          wrongTimer = setTimeout(() => {
+            btn.classList.remove("wrong");
+            wrongTimer = null;
+          }, 450);
           clearTimeout(activeTimer);
           activeTimer = null;
           clearNext();
@@ -232,6 +243,7 @@
     clearTimeout(activeTimer);
     activeTimer = null;
     clearNext();
+    clearWrong();
   }
 
   L.games.sky = { screen: "skyGame", start, stop };

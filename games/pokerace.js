@@ -509,6 +509,7 @@
       btn.appendChild(label);
       L.onTap(btn, () => {
         if (!state) return;
+        if (L.cancelSpeech) L.cancelSpeech();
         beginRace(state.driver, kart.id);
       });
       box.appendChild(btn);
@@ -516,10 +517,12 @@
   }
 
   function chooseDriver(id) {
+    if (L.cancelSpeech) L.cancelSpeech();
     state = createRace(id, "burger");
     showOnly("kart");
     document.getElementById("pokeracePrompt").textContent = driverName(id) + " picks a kart";
     fillKarts();
+    L.say(driverName(id) + "!");
   }
 
   function focusedControl(e) {
@@ -634,6 +637,7 @@
     cancelAnimationFrame(raf);
     raf = 0;
     releaseHeld();
+    if (L.cancelSpeech) L.cancelSpeech();
     document.removeEventListener("keydown", onKeyDown);
     document.removeEventListener("keyup", onKeyUp);
     window.removeEventListener("blur", onBlur);

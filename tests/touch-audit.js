@@ -807,11 +807,83 @@ async function main() {
     return (!btn || btn.getBoundingClientRect().width < 160) ? ["a blanket stayed phone-sized"] : [];
   });
   miniPeek.forEach((miss) => failures.push("ipad-mini-1133 peekaboo: " + miss));
+  await openGame(miniLand.page, "shadows");
+  const miniShadows = await miniLand.page.evaluate(() => {
+    const btn = document.querySelector("#shadowsChoices .shadow-btn");
+    const wall = document.getElementById("shadowsWall");
+    const misses = [];
+    if (!btn || btn.getBoundingClientRect().width < 160) misses.push("a picture stayed phone-sized");
+    if (!wall || wall.getBoundingClientRect().width < 180) misses.push("the wall stayed phone-sized");
+    return misses;
+  });
+  miniShadows.forEach((miss) => failures.push("ipad-mini-1133 shadows: " + miss));
+  await openGame(miniLand.page, "sky");
+  const miniSky = await miniLand.page.evaluate(() => {
+    const btn = document.querySelector("#skyChoices .sky-btn");
+    const win = document.getElementById("skyWindow");
+    const misses = [];
+    if (!btn || btn.getBoundingClientRect().width < 160) misses.push("a weather card stayed phone-sized");
+    if (!win || win.getBoundingClientRect().width < 200) misses.push("the window stayed phone-sized");
+    return misses;
+  });
+  miniSky.forEach((miss) => failures.push("ipad-mini-1133 sky: " + miss));
+  await openGame(miniLand.page, "socks");
+  const miniSocks = await miniLand.page.evaluate(() => {
+    const btn = document.querySelector("#socksLine .sock-btn");
+    const sample = document.getElementById("socksSample");
+    const misses = [];
+    if (!btn || btn.getBoundingClientRect().width < 160) misses.push("a sock stayed phone-sized");
+    if (!sample || sample.getBoundingClientRect().width < 160) misses.push("the sample sock stayed phone-sized");
+    return misses;
+  });
+  miniSocks.forEach((miss) => failures.push("ipad-mini-1133 socks: " + miss));
+  await openGame(miniLand.page, "pokequiz");
+  const miniQuiz = await miniLand.page.evaluate(() => {
+    const btn = document.querySelector("#pokequizChoices .pokequiz-btn");
+    const prompt = document.getElementById("pokequizPrompt");
+    const misses = [];
+    if (!btn || btn.getBoundingClientRect().height < 80) misses.push("a name stayed phone-sized");
+    if (!prompt || prompt.getBoundingClientRect().height < 28) misses.push("Who is this? collapsed");
+    const badge = document.getElementById("pokequizScore");
+    if (prompt && badge) {
+      const a = prompt.getBoundingClientRect();
+      const b = badge.getBoundingClientRect();
+      const overlap = !(a.right < b.left || a.left > b.right || a.bottom < b.top || a.top > b.bottom);
+      if (overlap) misses.push("Who is this? sits under the score");
+    }
+    return misses;
+  });
+  miniQuiz.forEach((miss) => failures.push("ipad-mini-1133 pokequiz: " + miss));
+  await openGame(miniLand.page, "pokerace");
+  const miniRace = await miniLand.page.evaluate(() => {
+    const btn = document.querySelector("#pokeraceDrivers .pokerace-pick");
+    return (!btn || btn.getBoundingClientRect().height < 80) ? ["a driver stayed phone-sized"] : [];
+  });
+  miniRace.forEach((miss) => failures.push("ipad-mini-1133 pokerace: " + miss));
+  await openGame(miniLand.page, "story");
+  const miniStory = await miniLand.page.evaluate(() => {
+    const hint = document.querySelector("#storyGame button.story-hint");
+    return (!hint || hint.getBoundingClientRect().width < 60) ? ["a hint stayed phone-sized"] : [];
+  });
+  miniStory.forEach((miss) => failures.push("ipad-mini-1133 story: " + miss));
+  await openGame(miniLand.page, "train");
+  const miniTrain = await miniLand.page.evaluate(() => {
+    const misses = [];
+    document.querySelectorAll("#trainGame .train-cloud, #trainGame .train-ctl, #trainGame .train-station").forEach((el) => {
+      const rect = el.getBoundingClientRect();
+      const name = el.getAttribute("aria-label") || "train control";
+      if (Math.round(rect.width) < 60 || Math.round(rect.height) < 60) {
+        misses.push(name + " is " + Math.round(rect.width) + "×" + Math.round(rect.height));
+      }
+    });
+    return misses;
+  });
+  miniTrain.forEach((miss) => failures.push("ipad-mini-1133 train: " + miss));
   miniLand.errors.forEach((err) => failures.push("ipad-mini-1133 error: " + err));
   await miniLand.page.close();
 
   const miniPort = await boot(browser, { name: "ipad-mini-744", width: 744, height: 1133 });
-  for (const id of ["blocks", "scene", "stickers", "farm", "cook", "dollhouse", "cupcakes", "icecream", "picnic", "zoo", "garden", "doodle", "balloons", "boats", "color", "kites", "music", "piano", "count", "dots", "find", "hats", "howmany", "listen", "mail", "match", "memory", "mix", "pattern", "peekaboo"]) {
+  for (const id of ["blocks", "scene", "stickers", "farm", "cook", "dollhouse", "cupcakes", "icecream", "picnic", "zoo", "garden", "doodle", "balloons", "boats", "color", "kites", "music", "piano", "count", "dots", "find", "hats", "howmany", "listen", "mail", "match", "memory", "mix", "pattern", "peekaboo", "pokequiz", "pokerace", "shadows", "sky", "socks", "story", "train"]) {
     await openGame(miniPort.page, id);
     if (id === "dollhouse") await miniPort.page.locator("#dollhouseStage[data-view='hub']").waitFor();
     const problems = await miniPort.page.evaluate(() => {

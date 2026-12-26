@@ -124,7 +124,10 @@
         if (!correct) {
           const buttons = choices.querySelectorAll(".pokequiz-btn");
           for (let i = 0; i < buttons.length; i++) {
-            if (buttons[i].dataset.id === target.id) buttons[i].classList.add("correct");
+            if (buttons[i].dataset.id === target.id) {
+              buttons[i].classList.add("correct");
+              buttons[i].setAttribute("aria-label", target.name + ", correct");
+            }
           }
         }
         if (correct) {
@@ -134,6 +137,7 @@
           if (score > 0 && score % 5 === 0 && L.boboCheer) L.boboCheer();
           maybeCelebrateRecord(score);
           document.getElementById("pokequizBestVal").textContent = L.getHighScore("pokequizBest");
+          btn.setAttribute("aria-label", mon.name + ", correct");
           L.say(mon.name + "! " + L.cheer());
         } else {
           L.buzzSound();
