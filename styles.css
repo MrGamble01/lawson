@@ -15489,3 +15489,209 @@ body:has(#dollhouseGame.active) .sticker-toasts {
     padding: 100px 20px 28px;
   }
 }
+
+/* Dollhouse tactile polish: press, selection, tray, and iPad mini fit. */
+#dollhouseGame button {
+  transition: transform 0.12s var(--ease-snap), background 0.12s ease, border-color 0.12s ease, box-shadow 0.12s ease, border-bottom-width 0.1s ease;
+}
+#dollhouseGame button:active,
+#dollhouseGame .dh-room .dh-back:active,
+#dollhouseGame .dh-room .dh-choice:active,
+#dollhouseGame .dh-room .dh-key:active,
+#dollhouseGame .dh-room .dh-party:active,
+#dollhouseGame .dh-room .dh-mix:active,
+#dollhouseGame .dh-room .dh-roll:active,
+#dollhouseGame .dh-room .dh-whoops:active,
+#dollhouseGame .dh-door:active,
+#dollhouseGame .dh-skip:active,
+#dollhouseGame .dh-catrat:active,
+#dollhouseGame .dh-replay:active,
+#dollhouseGame .dh-ear:active,
+#dollhouseGame .dh-hero:active,
+#dollhouseGame .dh-bubble:active {
+  transform: translateY(2px) scale(0.96);
+  border-bottom-width: 3px;
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.55), 0 1px 0 rgba(90, 50, 30, 0.1);
+}
+#dollhouseGame button:focus-visible {
+  outline: 3px solid #8a4e32;
+  outline-offset: 3px;
+}
+#dollhouseGame .dh-choice.is-on,
+#dollhouseGame .dh-ear.is-on,
+#dollhouseGame .dh-flower.is-on,
+#dollhouseStage[data-view="garden"] .dh-flower.is-on {
+  background: linear-gradient(180deg, #fff8fc, #ffc4de);
+  border-color: #c2255c;
+  color: #3a2418;
+  transform: translateY(-2px) scale(1.02);
+  box-shadow:
+    inset 0 2px 0 #fff,
+    0 0 0 3px #f783ac,
+    0 5px 0 rgba(194, 37, 92, 0.22);
+}
+#dollhouseGame .dh-choice.is-on:active,
+#dollhouseGame .dh-ear.is-on:active,
+#dollhouseGame .dh-flower.is-on:active {
+  transform: translateY(1px) scale(0.97);
+}
+#dollhouseGame .dh-primary,
+#dollhouseGame .dh-party.dh-primary,
+#dollhouseGame .dh-mix.dh-primary,
+#dollhouseGame .dh-roll.dh-primary {
+  background: linear-gradient(180deg, #ffe58a, #f0b429);
+  border-color: #8a4e12;
+  color: #3a2418;
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.72), 0 4px 0 rgba(138, 78, 18, 0.28);
+}
+#dollhouseGame .dh-secondary,
+#dollhouseGame .dh-back.dh-secondary,
+#dollhouseGame .dh-skip.dh-secondary,
+#dollhouseGame .dh-whoops.dh-secondary {
+  background: linear-gradient(180deg, #fffdf8, #efe0cc);
+  border-color: #7a5640;
+  color: #3a2418;
+}
+#dollhouseGame .dh-room .dh-choices {
+  padding: 3px;
+  border-radius: 18px;
+  background: rgba(255, 250, 243, 0.88);
+  border: 1px solid rgba(92, 58, 40, 0.2);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+#dollhouseStage[data-view="garden"] .dh-body > .dh-choices.dh-row-2 {
+  background: rgba(255, 250, 243, 0.9);
+}
+#dollhouseGame .dh-door .dh-thumb {
+  box-shadow: inset 0 0 0 1px rgba(92, 58, 40, 0.12);
+}
+#dollhouseGame .dh-door[data-room="kitchen"] .dh-thumb-img { object-position: 38% 42%; }
+#dollhouseGame .dh-door[data-room="craft"] .dh-thumb-img { object-position: 52% 48%; }
+#dollhouseGame .dh-door[data-room="music"] .dh-thumb-img { object-position: 50% 38%; }
+#dollhouseGame .dh-door[data-room="bathroom"] .dh-thumb-img { object-position: 58% 46%; }
+#dollhouseGame .dh-door[data-room="garden"] .dh-thumb-img { object-position: 28% 42%; }
+#dollhouseGame .dh-door[data-room="playroom"] .dh-thumb-img { object-position: 50% 58%; }
+#dollhouseGame .dh-door[data-room="bedroom"] .dh-thumb-img { object-position: 42% 48%; }
+#dollhouseGame .dh-doors {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7), 0 6px 14px rgba(80, 40, 20, 0.08);
+}
+#dollhouseGame .dh-room .dh-head {
+  box-shadow: inset 0 2px 0 #fff, 0 0 0 2px rgba(92, 58, 40, 0.12), 0 4px 0 rgba(90, 40, 20, 0.16);
+}
+#dollhouseGame .dh-pip.is-on {
+  box-shadow: 0 0 0 3px rgba(151, 117, 250, 0.4);
+}
+#dollhouseGame .dh-cake.is-lift,
+#dollhouseGame .dh-paper.is-lift,
+#dollhouseGame .dh-tub.is-lift,
+#dollhouseGame .dh-pillow.is-lift,
+#dollhouseGame .dh-car.is-lift {
+  transform: translateY(-3px) scale(1.02);
+  filter: drop-shadow(0 8px 10px rgba(80, 40, 20, 0.18));
+}
+@media (hover: hover) and (pointer: fine) {
+  #dollhouseGame button:hover {
+    transform: translateY(-2px) scale(1.015);
+  }
+  #dollhouseGame .dh-choice.is-on:hover,
+  #dollhouseGame .dh-ear.is-on:hover,
+  #dollhouseGame .dh-flower.is-on:hover {
+    transform: translateY(-3px) scale(1.03);
+  }
+}
+@media (min-width: 700px) {
+  #dollhouseStage[data-view="craft"] .dh-choices.dh-row-4 {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+@media (max-height: 520px) {
+  #dollhouseGame .dh-room .dh-choice,
+  #dollhouseGame .dh-room .dh-key,
+  #dollhouseGame .dh-room .dh-back,
+  #dollhouseGame .dh-room .dh-party,
+  #dollhouseGame .dh-room .dh-mix,
+  #dollhouseGame .dh-room .dh-roll,
+  #dollhouseGame .dh-room .dh-whoops {
+    min-height: 44px;
+    min-width: 44px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #dollhouseGame button,
+  #dollhouseGame button:hover,
+  #dollhouseGame button:active,
+  #dollhouseGame .dh-choice.is-on,
+  #dollhouseGame .dh-ear.is-on,
+  #dollhouseGame .dh-flower.is-on,
+  #dollhouseGame .dh-choice.is-on:hover,
+  #dollhouseGame .dh-door.is-pop,
+  #dollhouseGame .dh-cake.is-lift,
+  #dollhouseGame .dh-paper.is-lift,
+  #dollhouseGame .dh-tub.is-lift,
+  #dollhouseGame .dh-pillow.is-lift,
+  #dollhouseGame .dh-car.is-lift {
+    transform: none;
+    transition: none;
+    filter: none;
+  }
+}
+html.reduce-motion #dollhouseGame button,
+html.reduce-motion #dollhouseGame button:hover,
+html.reduce-motion #dollhouseGame button:active,
+html.reduce-motion #dollhouseGame .dh-choice.is-on,
+html.reduce-motion #dollhouseGame .dh-ear.is-on,
+html.reduce-motion #dollhouseGame .dh-flower.is-on,
+html.reduce-motion #dollhouseGame .dh-choice.is-on:hover,
+html.reduce-motion #dollhouseGame .dh-door.is-pop,
+html.reduce-motion #dollhouseGame .dh-cake.is-lift,
+html.reduce-motion #dollhouseGame .dh-paper.is-lift,
+html.reduce-motion #dollhouseGame .dh-tub.is-lift,
+html.reduce-motion #dollhouseGame .dh-pillow.is-lift,
+html.reduce-motion #dollhouseGame .dh-car.is-lift {
+  transform: none;
+  transition: none;
+  filter: none;
+}
+/* Keep the finished cake on the painted plate and off the choice tray. */
+@media (max-height: 820px) and (min-width: 700px) {
+  #dollhouseStage[data-view="kitchen"] .dh-plate {
+    bottom: 62%;
+  }
+}
+@media (max-width: 520px) {
+  #dollhouseStage[data-view="kitchen"] .dh-plate {
+    bottom: 55%;
+  }
+  .tutorial-overlay[data-tutorial="dollhouse"] {
+    top: 15%;
+  }
+}
+/* Short wide screens: keep DJ Catnip's paws above the music keys. */
+@media (max-height: 820px) and (min-width: 700px) {
+  #dollhouseStage[data-view="music"] .dh-paint {
+    bottom: 52%;
+  }
+  #dollhouseStage[data-view="music"] .dh-body {
+    gap: 3px;
+  }
+  #dollhouseStage[data-view="music"] .dh-choices {
+    padding: 2px;
+    gap: 5px;
+  }
+  #dollhouseStage[data-view="music"] .dh-pips {
+    margin: 0 0 2px;
+  }
+  #dollhouseStage[data-view="music"] .dh-room .dh-key,
+  #dollhouseStage[data-view="music"] .dh-room .dh-back {
+    min-height: 52px;
+    height: 52px;
+    min-width: 44px;
+    padding-top: 1px;
+    padding-bottom: 1px;
+  }
+  #dollhouseStage[data-view="music"] .dh-room .dh-key .dh-emoji,
+  #dollhouseStage[data-view="music"] .dh-room .dh-key .dh-emoji svg {
+    width: 32px;
+    height: 32px;
+  }
+}
