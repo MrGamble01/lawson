@@ -16983,3 +16983,275 @@ html.reduce-motion #pianoGame .piano-song-btn.playing {
   transform: none;
   transition: none;
 }
+
+/* Count, Dots, Find, Hats, How Many, and Listen:
+   tactile press, selected rings, framed trays, tabular scores, and
+   iPad mini fit (including 1133×744 landscape, which sits past the
+   1100px iPad rules). Home stays quieter than the play controls. */
+#countGame button,
+#dotsGame button,
+#findGame button,
+#hatsGame button,
+#howmanyGame button,
+#listenGame button {
+  transition: transform 0.12s var(--ease-snap), background 0.12s ease, border-color 0.12s ease, box-shadow 0.12s ease, border-bottom-width 0.1s ease;
+}
+#dotsGame .dots-svg .dot {
+  transition: scale 0.12s var(--ease-snap);
+}
+#countGame .home-btn:active,
+#dotsGame .home-btn:active,
+#findGame .home-btn:active,
+#hatsGame .home-btn:active,
+#howmanyGame .home-btn:active,
+#listenGame .home-btn:active,
+#countGame .count-item:active,
+#hatsGame .hat-btn:active,
+#howmanyGame .howmany-choice:active,
+#listenGame .listen-choice:active,
+#listenGame .listen-prompt:active,
+#findGame .mode-tab:active {
+  transform: translateY(2px) scale(0.96);
+  border-bottom-width: 3px;
+}
+#findGame .find-item:active {
+  scale: 0.96;
+}
+#dotsGame .dots-svg .dot:active {
+  scale: 0.96;
+}
+#listenGame .listen-prompt:active {
+  animation: none;
+}
+#countGame .count-item.counted,
+#hatsGame .hat-btn.correct,
+#howmanyGame .howmany-choice.correct,
+#listenGame .listen-choice.correct {
+  box-shadow:
+    inset 0 2px 0 #fff,
+    0 0 0 3px #fff8ee,
+    0 0 0 6px #2f9e44,
+    0 4px 0 rgba(47, 158, 68, 0.22);
+}
+#findGame .mode-tab.active {
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.7),
+    0 0 0 3px #fff8ee,
+    0 0 0 6px #6b3a28,
+    0 4px 0 rgba(90, 45, 20, 0.16);
+}
+#dotsGame .dots-svg .dot.is-next circle:not([fill="transparent"]) {
+  stroke-width: 7;
+  filter: drop-shadow(0 0 0 #fff8ee) drop-shadow(0 0 6px rgba(240, 140, 0, 0.55));
+}
+#countGame .home-btn,
+#dotsGame .home-btn,
+#findGame .home-btn,
+#hatsGame .home-btn,
+#howmanyGame .home-btn,
+#listenGame .home-btn {
+  box-shadow: 0 0 0 2px rgba(78, 42, 40, 0.45), 0 3px 0 rgba(30, 12, 8, 0.14);
+}
+#countGame .count-stage,
+#hatsGame .hats-choices,
+#howmanyGame .howmany-choices,
+#listenGame .listen-choices,
+#findGame .mode-tabs {
+  padding: 10px;
+  border-radius: 28px;
+  background: rgba(255, 250, 243, 0.72);
+  border: 1px solid rgba(92, 58, 40, 0.22);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.82);
+}
+#findGame .mode-tabs {
+  padding: 6px;
+  border-radius: 22px;
+  background: rgba(255, 250, 243, 0.9);
+}
+#dotsGame .dots-stage {
+  padding: 4px;
+  border-radius: 32px;
+  background: rgba(255, 250, 243, 0.55);
+  border: 1px solid rgba(92, 58, 40, 0.18);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.82);
+}
+#countGame .badge,
+#dotsGame .badge,
+#findGame .badge,
+#hatsGame .badge,
+#howmanyGame .badge,
+#listenGame .badge {
+  font-variant-numeric: tabular-nums;
+  box-shadow: 0 0 0 1px rgba(196, 164, 106, 0.55), 0 3px 0 rgba(60, 32, 16, 0.12);
+}
+#countGame .badge span,
+#dotsGame .badge span,
+#findGame .badge span,
+#hatsGame .badge span,
+#howmanyGame .badge span,
+#listenGame .badge span {
+  font-variant-numeric: tabular-nums;
+}
+@media (hover: hover) and (pointer: fine) {
+  #countGame .count-item:hover,
+  #hatsGame .hat-btn:hover,
+  #howmanyGame .howmany-choice:hover,
+  #listenGame .listen-choice:hover,
+  #listenGame .listen-prompt:hover,
+  #findGame .mode-tab:hover {
+    transform: translateY(-2px) scale(1.015);
+  }
+  #findGame .find-item:hover {
+    scale: 1.04;
+  }
+}
+@media (min-width: 700px) {
+  #countGame .badge,
+  #dotsGame .badge,
+  #findGame .badge,
+  #hatsGame .badge,
+  #howmanyGame .badge,
+  #listenGame .badge,
+  #countGame .badge--best,
+  #dotsGame .badge--best,
+  #findGame .badge--best,
+  #hatsGame .badge--best,
+  #howmanyGame .badge--best,
+  #listenGame .badge--best {
+    min-height: 60px;
+    min-width: 60px;
+  }
+}
+/* iPad mini landscape is 1133×744, just past the 1100px iPad rules.
+   The 760px-tall hats shrink treated that screen like a phone, How
+   Many choices stayed a step smaller than the 1024 landscape cards,
+   and Find letters stacked on the short hunt stage. */
+@media (min-width: 1101px) and (max-width: 1200px) and (max-height: 800px) and (min-height: 700px) {
+  #countGame .count-prompt { margin-top: 84px; }
+  #countGame .count-item {
+    width: 168px;
+    height: 168px;
+    font-size: 96px;
+  }
+  #countGame .count-stage:has(.count-item:only-child) .count-item {
+    width: 240px;
+    height: 240px;
+    font-size: 148px;
+  }
+  #dotsGame .dots-stage { margin-top: 88px; }
+  #dotsGame .dots-svg {
+    width: min(560px, calc(100vh - 208px));
+    max-height: calc(100vh - 208px);
+  }
+  #hatsGame .hats-layout { padding: 92px 20px 140px; gap: 16px; }
+  #hatsGame .hats-prompt { font-size: 34px; }
+  #hatsGame .hats-clue {
+    width: 200px;
+    height: 200px;
+    font-size: 120px;
+  }
+  #hatsGame .hat-btn {
+    width: 168px;
+    height: 168px;
+    min-width: 168px;
+    min-height: 168px;
+  }
+  #hatsGame .hats-choices--easy .hat-btn {
+    width: 200px;
+    height: 200px;
+  }
+  #howmanyGame .howmany-layout { padding: 92px 20px 24px; gap: 32px; }
+  #howmanyGame .howmany-prompt { font-size: 36px; }
+  #howmanyGame .howmany-item { font-size: 112px; }
+  #howmanyGame .howmany-stage:has(.howmany-item:only-child) .howmany-item {
+    font-size: 188px;
+  }
+  #howmanyGame .howmany-stage:has(.howmany-item:nth-child(5)) .howmany-item {
+    font-size: 100px;
+  }
+  #howmanyGame .howmany-choice {
+    width: 168px;
+    height: 176px;
+    font-size: 72px;
+  }
+  #findGame .find-item {
+    min-width: 72px;
+    min-height: 72px;
+  }
+}
+@media (max-width: 430px) {
+  #hatsGame .hats-choices,
+  #howmanyGame .howmany-choices,
+  #listenGame .listen-choices,
+  #countGame .count-stage {
+    padding: 4px 2px;
+  }
+}
+@media (min-width: 700px) and (max-width: 900px) and (min-height: 900px) {
+  #hatsGame .hats-choices,
+  #howmanyGame .howmany-choices,
+  #listenGame .listen-choices,
+  #countGame .count-stage { padding: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #countGame button,
+  #dotsGame button,
+  #findGame button,
+  #hatsGame button,
+  #howmanyGame button,
+  #listenGame button,
+  #countGame button:hover,
+  #dotsGame button:hover,
+  #findGame button:hover,
+  #hatsGame button:hover,
+  #howmanyGame button:hover,
+  #listenGame button:hover,
+  #countGame button:active,
+  #dotsGame button:active,
+  #findGame button:active,
+  #hatsGame button:active,
+  #howmanyGame button:active,
+  #listenGame button:active,
+  #findGame .find-item:hover,
+  #findGame .find-item:active,
+  #listenGame .listen-prompt:active {
+    transform: none;
+    scale: none;
+    transition: none;
+  }
+  #dotsGame .dots-svg .dot,
+  #dotsGame .dots-svg .dot:active {
+    scale: none;
+    transition: none;
+  }
+}
+html.reduce-motion #countGame button,
+html.reduce-motion #dotsGame button,
+html.reduce-motion #findGame button,
+html.reduce-motion #hatsGame button,
+html.reduce-motion #howmanyGame button,
+html.reduce-motion #listenGame button,
+html.reduce-motion #countGame button:hover,
+html.reduce-motion #dotsGame button:hover,
+html.reduce-motion #findGame button:hover,
+html.reduce-motion #hatsGame button:hover,
+html.reduce-motion #howmanyGame button:hover,
+html.reduce-motion #listenGame button:hover,
+html.reduce-motion #countGame button:active,
+html.reduce-motion #dotsGame button:active,
+html.reduce-motion #findGame button:active,
+html.reduce-motion #hatsGame button:active,
+html.reduce-motion #howmanyGame button:active,
+html.reduce-motion #listenGame button:active,
+html.reduce-motion #findGame .find-item:hover,
+html.reduce-motion #findGame .find-item:active,
+html.reduce-motion #listenGame .listen-prompt:active {
+  transform: none;
+  scale: none;
+  transition: none;
+}
+html.reduce-motion #dotsGame .dots-svg .dot,
+html.reduce-motion #dotsGame .dots-svg .dot:active {
+  scale: none;
+  transition: none;
+}

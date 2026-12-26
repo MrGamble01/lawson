@@ -230,5 +230,15 @@ function assertPromptNamesItems() {
   assert.equal(lastLine().text, ids.howmanyPrompt.textContent, 'next round speech matches the visible prompt');
   howmany.stop();
 
+  const css = fs.readFileSync(path.join(__dirname, '../styles.css'), 'utf8');
+  assert.match(css, /#howmanyGame \.howmany-choice:active/);
+  assert.match(css, /#howmanyGame \.howmany-choices/);
+  assert.match(css, /#howmanyGame \.badge/);
+  assert.match(css, /font-variant-numeric: tabular-nums/);
+  assert.match(css, /scale\(0\.96\)/);
+  assert.match(css, /prefers-reduced-motion: reduce/);
+  assert.match(css, /#howmanyGame \.howmany-choice \{\n    width: 168px;/);
+  assert.match(css, /min-width: 1101px\) and \(max-width: 1200px\) and \(max-height: 800px\)/);
+
   console.log('PASS: howmany pacing — Count them again! held past the old 450 ms prompt; question one beat after it ends; stop() cancels');
 })().catch((e) => { console.error(e); process.exit(1); });

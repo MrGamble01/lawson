@@ -198,6 +198,16 @@ function reset() {
   assert.equal(lastLine().done, false, 'cheer is still in flight');
   assert.equal(winner.getAttribute('aria-label'), 'dog, correct', 'winning choice names its correct state');
 
+  const css = fs.readFileSync(path.join(__dirname, '../styles.css'), 'utf8');
+  assert.match(css, /#listenGame \.listen-choice:active/);
+  assert.match(css, /#listenGame \.listen-prompt:active/);
+  assert.match(css, /#listenGame \.listen-choices/);
+  assert.match(css, /#listenGame \.badge/);
+  assert.match(css, /font-variant-numeric: tabular-nums/);
+  assert.match(css, /scale\(0\.96\)/);
+  assert.match(css, /prefers-reduced-motion: reduce/);
+  assert.match(css, /min-width: 1101px\) and \(max-width: 1200px\) and \(max-height: 800px\)/);
+
   console.log('PASS: listen — leftover opening clue cancelled by wrong tap / replay; re-ask waits for a clue in flight; stop() cancels; correct choice is named');
 })().catch((err) => {
   console.error('FAIL: listen\n' + (err && err.stack || err));
