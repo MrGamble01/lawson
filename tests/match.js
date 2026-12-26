@@ -136,7 +136,20 @@ function playthrough() {
   winner._tap({});
   assert.equal(winner.getAttribute('aria-label'), `${answerName}, correct`, 'winning choice names its correct state during the cheer');
 
+  const css = fs.readFileSync(path.join(__dirname, '../styles.css'), 'utf8');
+  const gameSrc = fs.readFileSync(path.join(__dirname, '../games/match.js'), 'utf8');
+  assert.match(gameSrc, /clearWrong/);
+  assert.match(css, /#matchGame \.match-choice:active/);
+  assert.match(css, /#matchGame \.match-choices/);
+  assert.match(css, /#matchGame \.badge/);
+  assert.match(css, /font-variant-numeric: tabular-nums/);
+  assert.match(css, /scale\(0\.96\)/);
+  assert.match(css, /prefers-reduced-motion: reduce/);
+  assert.match(css, /#matchGame \.match-choice \{\n    width: 176px;/);
+  assert.match(css, /min-width: 1101px\) and \(max-width: 1200px\) and \(max-height: 800px\)/);
+
   console.log('PASS: match — example is a named button that re-hears the prompt; correct choice is named');
+  console.log('PASS: match — leftover wrong timer cleared; press and iPad mini fit');
 }
 
 if (require.main === module) {

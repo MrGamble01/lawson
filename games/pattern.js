@@ -35,7 +35,12 @@
   let answered = false;   // the round is won; late taps wait for the next one
   let activeTimer = null;
   let cancelNext = null;
+  let wrongTimer = null;
   function clearNext() { if (cancelNext) cancelNext(); cancelNext = null; }
+  function clearWrong() {
+    if (wrongTimer) clearTimeout(wrongTimer);
+    wrongTimer = null;
+  }
   let bestAtStart = 0;
   let celebrated = false;
 
@@ -49,6 +54,7 @@
 
   function newRound() {
     answered = false;
+    clearWrong();
     const set = ITEM_SETS[Math.floor(Math.random() * ITEM_SETS.length)];
     const order = L.shuffled(set.map((_, i) => i));
     const tmpl = templateFor(score);
@@ -112,6 +118,8 @@
           q.classList.remove("pattern-cell--q");
           q.classList.add("pattern-cell--found");
           L.say(`${L.cheer()} ${answer.n}!`);
+          btn.classList.add("correct");
+          btn.setAttribute("aria-label", `${it.n}, correct`);
           const p = L.pointOf(e);
           L.sparkleAt(p.x, p.y);
           clearTimeout(activeTimer);
@@ -121,7 +129,11 @@
         } else {
           L.buzzSound();
           btn.classList.add("wrong");
-          setTimeout(() => btn.classList.remove("wrong"), 500);
+          clearWrong();
+          wrongTimer = setTimeout(() => {
+            btn.classList.remove("wrong");
+            wrongTimer = null;
+          }, 500);
           // Drop the opening "What comes next?" if it hasn't spoken
           // yet — that 380 ms timer used to land on this nag whenever
           // a toddler tapped before it fired (an enhanced iPad voice
@@ -163,7 +175,7 @@
     document.getElementById("patternBestVal").textContent = bestAtStart;
     newRound();
   }
-  function stop() { clearTimeout(activeTimer); activeTimer = null; clearNext(); }
+  function stop() { clearTimeout(activeTimer); activeTimer = null; clearNext(); clearWrong(); }
 
   L.games.pattern = { screen: "patternGame", start, stop };
 })();
