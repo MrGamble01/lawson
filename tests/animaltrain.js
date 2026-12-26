@@ -29,6 +29,9 @@ assert.match(game, /L\.afterSpeech/);
 assert.match(game, /Free Ride/);
 assert.match(game, /Color Ride/);
 assert.match(css, /stage-animal-train\.webp/);
+assert.match(css, /#animalTrainGame \.at-animal:active/);
+assert.match(css, /#animalTrainGame \.at-mode\.active/);
+assert.match(css, /font-variant-numeric: tabular-nums/);
 assert.match(app, /miles\.trainRide/);
 assert.match(app, /1 ride/);
 for (const name of ["Bear", "Puppy", "Bunny", "Kitty", "Duck", "Frog"]) {
