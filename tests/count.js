@@ -69,4 +69,16 @@ advance(); // the total, once the number has been heard
 advance(); // the next picture
 assert.ok(items().length >= 1 && items().length <= 2, `the next picture is one or two, got ${items().length}`);
 
-console.log('PASS: count — one picture to tap, then one or two');
+const game = fs.readFileSync(path.join(__dirname, '../games/count.js'), 'utf8');
+const css = fs.readFileSync(path.join(__dirname, '../styles.css'), 'utf8');
+assert.match(game, /clearTimeout\(activeTimer\)/);
+assert.match(css, /#countGame \.count-item:active/);
+assert.match(css, /#countGame \.count-stage/);
+assert.match(css, /#countGame \.badge/);
+assert.match(css, /font-variant-numeric: tabular-nums/);
+assert.match(css, /scale\(0\.96\)/);
+assert.match(css, /prefers-reduced-motion: reduce/);
+assert.match(css, /#countGame \.count-item \{\n    width: 168px;/);
+assert.match(css, /min-width: 1101px\) and \(max-width: 1200px\) and \(max-height: 800px\)/);
+
+console.log('PASS: count — one picture to tap, leftover prompt cancelled, press and iPad mini fit');

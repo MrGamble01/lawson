@@ -103,9 +103,19 @@
   // The reveal line waits for the last number; the next puzzle waits for
   // the reveal. Both are cancelled on stop().
   let cancelNext = null;
+  let hintTimer = null;
+  let sparkleTimers = [];
   function clearNext() {
     if (cancelNext) cancelNext();
     cancelNext = null;
+  }
+  function clearHint() {
+    if (hintTimer) clearTimeout(hintTimer);
+    hintTimer = null;
+  }
+  function clearSparkles() {
+    sparkleTimers.forEach((id) => clearTimeout(id));
+    sparkleTimers = [];
   }
   let bestAtStart = 0;
   let celebrated = false;
@@ -127,6 +137,8 @@
   function setupPuzzle() {
     const p = PUZZLES[(puzzleIndex = (puzzleIndex + 1) % PUZZLES.length)];
     nextDot = 1;
+    clearHint();
+    clearSparkles();
     stage.innerHTML = "";
 
     const svg = svgEl("svg", { viewBox: "0 0 400 400", xmlns: SVG_NS });
@@ -200,7 +212,11 @@
           const target = svg.querySelector(`g.dot:nth-of-type(${nextDot})`);
           if (target) {
             target.classList.add("hint");
-            setTimeout(() => target.classList.remove("hint"), 700);
+            clearHint();
+            hintTimer = setTimeout(() => {
+              target.classList.remove("hint");
+              hintTimer = null;
+            }, 700);
           }
           return;
         }
@@ -261,10 +277,10 @@
 
     const rect = svg.getBoundingClientRect();
     for (let k = 0; k < 10; k++) {
-      setTimeout(() => L.sparkleAt(
+      sparkleTimers.push(setTimeout(() => L.sparkleAt(
         rect.left + rect.width / 2 + (Math.random() - 0.5) * 220,
         rect.top  + rect.height / 2 + (Math.random() - 0.5) * 220,
-      ), k * 55);
+      ), k * 55));
     }
   }
 
@@ -282,6 +298,8 @@
 
   function stop() {
     clearNext();
+    clearHint();
+    clearSparkles();
     if (stage) stage.innerHTML = "";
   }
 

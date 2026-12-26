@@ -33,7 +33,12 @@
   let activeTimer = null;
   // Cancels a pending "next round" that is waiting for the cheer to finish.
   let cancelNext = null;
+  let wrongTimer = null;
   function clearNext() { if (cancelNext) cancelNext(); cancelNext = null; }
+  function clearWrong() {
+    if (wrongTimer) clearTimeout(wrongTimer);
+    wrongTimer = null;
+  }
   let bestAtStart = 0;
   let celebrated = false;
 
@@ -61,6 +66,7 @@
 
   function newRound() {
     answered = false;
+    clearWrong();
     const stage = document.getElementById("listenChoices");
     if (!stage) return;
     stage.innerHTML = "";
@@ -104,7 +110,11 @@
           // guess feel like the whole game was lost.
           L.buzzSound();
           btn.classList.add("wrong");
-          setTimeout(() => btn.classList.remove("wrong"), 500);
+          clearWrong();
+          wrongTimer = setTimeout(() => {
+            btn.classList.remove("wrong");
+            wrongTimer = null;
+          }, 500);
           // Cancel a leftover opening clue (it would land on this tap)
           // and wait for one already in flight before asking again.
           // Same 350 ms floor when the voice is muted, plus a beat
@@ -145,6 +155,7 @@
     clearTimeout(activeTimer);
     activeTimer = null;
     clearNext();
+    clearWrong();
     const stage = document.getElementById("listenChoices");
     if (stage) stage.innerHTML = "";
   }

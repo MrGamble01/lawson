@@ -669,11 +669,91 @@ async function main() {
     return misses.slice(0, 8);
   });
   miniPiano.forEach((miss) => failures.push("ipad-mini-1133 piano: " + miss));
+  await openGame(miniLand.page, "hats");
+  const miniHats = await miniLand.page.evaluate(() => {
+    const choices = document.getElementById("hatsChoices");
+    choices.classList.remove("hats-choices--easy");
+    const btn = choices.querySelector(".hat-btn");
+    const clue = document.getElementById("hatsClue");
+    const misses = [];
+    if (!btn || btn.getBoundingClientRect().width < 160) misses.push("a hat stayed phone-sized");
+    if (!clue || clue.getBoundingClientRect().width < 180) misses.push("the clue stayed phone-sized");
+    return misses;
+  });
+  miniHats.forEach((miss) => failures.push("ipad-mini-1133 hats: " + miss));
+  await openGame(miniLand.page, "howmany");
+  const miniHowmany = await miniLand.page.evaluate(() => {
+    const btn = document.querySelector("#howmanyChoices .howmany-choice");
+    return (!btn || btn.getBoundingClientRect().width < 160) ? ["a number stayed phone-sized"] : [];
+  });
+  miniHowmany.forEach((miss) => failures.push("ipad-mini-1133 howmany: " + miss));
+  await openGame(miniLand.page, "count");
+  const miniCount = await miniLand.page.evaluate(() => {
+    const item = document.querySelector("#countStage .count-item");
+    return (!item || item.getBoundingClientRect().width < 160) ? ["a picture stayed phone-sized"] : [];
+  });
+  miniCount.forEach((miss) => failures.push("ipad-mini-1133 count: " + miss));
+  await openGame(miniLand.page, "listen");
+  const miniListen = await miniLand.page.evaluate(() => {
+    const misses = [];
+    document.querySelectorAll("#listenChoices .listen-choice, #listenReplay").forEach((el) => {
+      const rect = el.getBoundingClientRect();
+      const name = el.getAttribute("aria-label") || "listen control";
+      if (Math.round(rect.width) < 60 || Math.round(rect.height) < 60) {
+        misses.push(name + " is " + Math.round(rect.width) + "×" + Math.round(rect.height));
+      }
+      if (rect.bottom > window.innerHeight + 1) misses.push(name + " is cut off");
+    });
+    return misses;
+  });
+  miniListen.forEach((miss) => failures.push("ipad-mini-1133 listen: " + miss));
+  await openGame(miniLand.page, "dots");
+  const miniDots = await miniLand.page.evaluate(() => {
+    const svg = document.querySelector("#dotsStage .dots-svg");
+    const misses = [];
+    if (!svg || svg.getBoundingClientRect().width < 500) misses.push("the board stayed short");
+    document.querySelectorAll("#dotsStage .dot").forEach((el) => {
+      const rect = el.getBoundingClientRect();
+      const name = el.getAttribute("aria-label") || "dot";
+      if (Math.round(rect.width) < 60 || Math.round(rect.height) < 60) {
+        misses.push(name + " is " + Math.round(rect.width) + "×" + Math.round(rect.height));
+      }
+    });
+    return misses;
+  });
+  miniDots.forEach((miss) => failures.push("ipad-mini-1133 dots: " + miss));
+  await openGame(miniLand.page, "find");
+  await miniLand.page.evaluate(() => document.querySelector('#findGame .mode-tab[data-mode="letters"]').click());
+  await new Promise((resolve) => setTimeout(resolve, 80));
+  const miniFind = await miniLand.page.evaluate(() => {
+    const items = [...document.querySelectorAll("#findStage .find-item")];
+    const misses = [];
+    items.forEach((el) => {
+      const rect = el.getBoundingClientRect();
+      const name = el.getAttribute("aria-label") || "letter";
+      if (Math.round(rect.width) < 60 || Math.round(rect.height) < 60) {
+        misses.push(name + " is " + Math.round(rect.width) + "×" + Math.round(rect.height));
+      }
+      const hit = document.elementFromPoint(rect.left + rect.width / 2, rect.top + rect.height / 2);
+      if (!(hit && (el.contains(hit) || hit.closest("button") === el))) misses.push(name + " does not receive a tap");
+    });
+    for (let i = 0; i < items.length; i++) {
+      for (let j = i + 1; j < items.length; j++) {
+        const a = items[i].getBoundingClientRect();
+        const b = items[j].getBoundingClientRect();
+        if (!(a.right < b.left + 2 || a.left > b.right - 2 || a.bottom < b.top + 2 || a.top > b.bottom - 2)) {
+          misses.push((items[i].getAttribute("aria-label") || "letter") + " overlaps " + (items[j].getAttribute("aria-label") || "letter"));
+        }
+      }
+    }
+    return misses.slice(0, 8);
+  });
+  miniFind.forEach((miss) => failures.push("ipad-mini-1133 find: " + miss));
   miniLand.errors.forEach((err) => failures.push("ipad-mini-1133 error: " + err));
   await miniLand.page.close();
 
   const miniPort = await boot(browser, { name: "ipad-mini-744", width: 744, height: 1133 });
-  for (const id of ["blocks", "scene", "stickers", "farm", "cook", "dollhouse", "cupcakes", "icecream", "picnic", "zoo", "garden", "doodle", "balloons", "boats", "color", "kites", "music", "piano"]) {
+  for (const id of ["blocks", "scene", "stickers", "farm", "cook", "dollhouse", "cupcakes", "icecream", "picnic", "zoo", "garden", "doodle", "balloons", "boats", "color", "kites", "music", "piano", "count", "dots", "find", "hats", "howmany", "listen"]) {
     await openGame(miniPort.page, id);
     if (id === "dollhouse") await miniPort.page.locator("#dollhouseStage[data-view='hub']").waitFor();
     const problems = await miniPort.page.evaluate(() => {

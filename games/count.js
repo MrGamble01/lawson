@@ -27,7 +27,12 @@
   let total = 0;
   let activeTimer = null;
   let cancelNext = null;
+  let sparkleTimers = [];
   function clearNext() { if (cancelNext) cancelNext(); cancelNext = null; }
+  function clearSparkles() {
+    sparkleTimers.forEach((id) => clearTimeout(id));
+    sparkleTimers = [];
+  }
   let bestAtStart = 0;
   let celebrated = false;
 
@@ -60,6 +65,7 @@
     prompt.textContent = n === 1 ? `Tap the ${word}!` : `Count the ${word}!`;
 
     stage.innerHTML = "";
+    clearSparkles();
     let tappedSoFar = 0;
     const tiles = [];
 
@@ -74,6 +80,11 @@
       L.onTap(tile, (e) => {
         if (e.stopPropagation) e.stopPropagation();
         if (tile.classList.contains("counted")) return;
+
+        // A fast tap used to leave the 350 ms opening prompt running, so
+        // "Count the apples!" landed on top of "one".
+        clearTimeout(activeTimer);
+        activeTimer = null;
 
         tappedSoFar += 1;
         total += 1;
@@ -99,10 +110,10 @@
             // Confetti from the center of the stage.
             const r = stage.getBoundingClientRect();
             for (let k = 0; k < 6; k++) {
-              setTimeout(() => L.sparkleAt(
+              sparkleTimers.push(setTimeout(() => L.sparkleAt(
                 r.left + r.width / 2 + (Math.random() - 0.5) * 80,
                 r.top  + r.height / 2 + (Math.random() - 0.5) * 80,
-              ), k * 50);
+              ), k * 50));
             }
             // Next round, once the total and the cheer have been heard.
             clearNext();
@@ -132,6 +143,7 @@
     clearTimeout(activeTimer);
     activeTimer = null;
     clearNext();
+    clearSparkles();
     const stage = document.getElementById("countStage");
     if (stage) stage.innerHTML = "";
   }

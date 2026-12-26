@@ -33,7 +33,12 @@
   let answered = false;   // the round is won; late taps wait for the next one
   let activeTimer = null;
   let cancelNext = null;
+  let wrongTimer = null;
   function clearNext() { if (cancelNext) cancelNext(); cancelNext = null; }
+  function clearWrong() {
+    if (wrongTimer) clearTimeout(wrongTimer);
+    wrongTimer = null;
+  }
   let answer = 0;
   let lastItem = null;
   let lastN = 0;
@@ -75,6 +80,7 @@
 
   function newRound() {
     answered = false;
+    clearWrong();
     const { item, n } = pickRound();
     const prompt = document.getElementById("howmanyPrompt");
     // "How many cookies?" stays plural even when one cookie is showing.
@@ -126,7 +132,11 @@
         } else {
           L.buzzSound();
           btn.classList.add("wrong");
-          setTimeout(() => btn.classList.remove("wrong"), 500);
+          clearWrong();
+          wrongTimer = setTimeout(() => {
+            btn.classList.remove("wrong");
+            wrongTimer = null;
+          }, 500);
           // Drop the opening "How many …?" if it hasn't spoken yet —
           // that 450 ms timer used to land on this nag whenever a
           // toddler tapped before it fired (an enhanced iPad voice
@@ -162,7 +172,7 @@
     document.getElementById("howmanyBestVal").textContent = bestAtStart;
     newRound();
   }
-  function stop() { clearTimeout(activeTimer); activeTimer = null; clearNext(); }
+  function stop() { clearTimeout(activeTimer); activeTimer = null; clearNext(); clearWrong(); }
 
   L.games.howmany = { screen: "howmanyGame", start, stop };
 })();

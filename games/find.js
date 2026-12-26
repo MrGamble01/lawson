@@ -64,7 +64,12 @@
   // Cancels a pending "next target / next scene" that is waiting for
   // the cheer to finish.
   let cancelNext = null;
+  let wrongTimer = null;
   function clearNext() { if (cancelNext) cancelNext(); cancelNext = null; }
+  function clearWrong() {
+    if (wrongTimer) clearTimeout(wrongTimer);
+    wrongTimer = null;
+  }
   let busy = false;
   let bestKey = "findBest";
   let bestAtStart = 0;
@@ -131,8 +136,13 @@
   // keeps the scene from looking grid-aligned.
   function placeOnGrid(els) {
     const n = els.length;
-    const cols = n <= 9 ? 3 : 4;
-    const rows = Math.max(4, Math.ceil(n / cols));
+    // iPad mini landscape is 1133×744. Four rows on that short stage
+    // left ~99px cells for ~100px letters, so C sat on S and R on P.
+    const shortWide = window.innerHeight <= 820 && window.innerWidth > 520;
+    const cols = shortWide ? (n <= 8 ? 4 : 6) : (n <= 9 ? 3 : 4);
+    const rows = shortWide
+      ? Math.max(2, Math.ceil(n / cols))
+      : Math.max(4, Math.ceil(n / cols));
     const cells = [];
     for (let r = 0; r < rows; r++) {
       for (let c = 0; c < cols; c++) cells.push({ r, c });
@@ -140,12 +150,13 @@
     const order = L.shuffled(cells);
     const cellW = 100 / cols;
     const cellH = 100 / rows;
+    const jitter = shortWide ? 0.16 : 0.3;
     els.forEach((el, i) => {
       const cell = order[i];
-      // Stay well inside the cell (±15% of cell size) so neighboring
-      // items don't bleed into each other after rotation.
-      const jitterX = (Math.random() - 0.5) * cellW * 0.3;
-      const jitterY = (Math.random() - 0.5) * cellH * 0.3;
+      // Stay well inside the cell so neighboring items don't bleed
+      // into each other after rotation.
+      const jitterX = (Math.random() - 0.5) * cellW * jitter;
+      const jitterY = (Math.random() - 0.5) * cellH * jitter;
       const cx = (cell.c + 0.5) * cellW + jitterX;
       const cy = (cell.r + 0.5) * cellH + jitterY;
       el.style.left = Math.max(6, Math.min(94, cx)) + "%";
@@ -161,6 +172,7 @@
     if (!stage) return;
     stage.innerHTML = "";
     busy = false;
+    clearWrong();
 
     let sceneItems;
     const els = [];
@@ -245,7 +257,11 @@
     } else {
       L.buzzSound();
       el.classList.add("wrong");
-      setTimeout(() => el.classList.remove("wrong"), 400);
+      clearWrong();
+      wrongTimer = setTimeout(() => {
+        el.classList.remove("wrong");
+        wrongTimer = null;
+      }, 400);
       // Name what they tapped (reinforces learning), then repeat the goal
       // once that short name has been heard — a 700 ms timer used to cut
       // "cow" off when the engine started late.
@@ -294,6 +310,7 @@
     clearTimeout(activeTimer);
     activeTimer = null;
     clearNext();
+    clearWrong();
     const s = document.getElementById("findStage");
     if (s) s.innerHTML = "";
     currentTarget = null;

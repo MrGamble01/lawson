@@ -103,3 +103,16 @@ for (const mode of ['free', 'letters', 'numbers']) {
   L.games.find.stop();
 }
 console.log('PASS: find — free, ABC and 123 name the next target and preserve found names');
+
+const css = fs.readFileSync(path.join(__dirname, '../styles.css'), 'utf8');
+assert.match(source, /shortWide \? \(n <= 8 \? 4 : 6\)/);
+assert.match(css, /#findGame \.find-item:active/);
+assert.match(css, /#findGame \.mode-tab:active/);
+assert.match(css, /#findGame \.mode-tabs/);
+assert.match(css, /#findGame \.badge/);
+assert.match(css, /font-variant-numeric: tabular-nums/);
+assert.match(css, /scale\(0\.96\)/);
+assert.match(css, /prefers-reduced-motion: reduce/);
+assert.match(css, /#findGame \.find-item \{\n    min-width: 72px;/);
+assert.match(css, /min-width: 1101px\) and \(max-width: 1200px\) and \(max-height: 800px\)/);
+console.log('PASS: find — press, framed modes, tabular scores, and iPad mini landscape fit');

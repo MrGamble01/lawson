@@ -143,7 +143,7 @@ async function main() {
     { name: "ipad-mini-744-portrait", width: 744, height: 1133, minTap: 60 },
     { name: "ipad-mini-1133-landscape", width: 1133, height: 744, minTap: 60 },
   ];
-  const SCOPED = ["blocks", "scene", "stickers", "farm", "cook", "dollhouse", "cupcakes", "icecream", "picnic", "zoo", "garden", "doodle", "balloons", "boats", "color", "kites", "music", "piano"];
+  const SCOPED = ["blocks", "scene", "stickers", "farm", "cook", "dollhouse", "cupcakes", "icecream", "picnic", "zoo", "garden", "doodle", "balloons", "boats", "color", "kites", "music", "piano", "count", "dots", "find", "hats", "howmany", "listen"];
   for (const viewport of MINI) {
     const { page, errors } = await boot(browser, viewport);
     for (const id of SCOPED) {
