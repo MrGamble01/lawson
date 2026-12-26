@@ -30,6 +30,9 @@ assert.match(game, /L\.sayPrompt/);
 assert.match(game, /Free Swim/);
 assert.match(game, /Find Friends/);
 assert.match(css, /stage-ocean-friends\.webp/);
+assert.match(css, /#oceanFriendsGame \.of-friend:active/);
+assert.match(css, /#oceanFriendsGame \.of-mode\.active/);
+assert.match(css, /#oceanFriendsGame \.of-stars/);
 assert.match(app, /miles\.oceanStar/);
 assert.match(app, /1 star/);
 for (const name of ["Whale", "Sea Turtle", "Octopus", "Starfish", "Clownfish", "Dolphin"]) {

@@ -15695,3 +15695,275 @@ html.reduce-motion #dollhouseGame .dh-car.is-lift {
     height: 32px;
   }
 }
+
+/* Animal Train, Ocean Friends, Baby Dino, Pop, and Whack:
+   tactile press, selected rings, framed trays, tabular scores, and
+   iPad mini fit (including 1133×744 landscape, which sits past the
+   1100px iPad rules). Home stays quieter than the play controls. */
+#animalTrainGame button,
+#oceanFriendsGame button,
+#dinoGame button,
+#popGame button,
+#whackGame button,
+#popGame .balloon,
+#whackGame .whack-hole,
+#dinoGame .dino-shower {
+  transition: transform 0.12s var(--ease-snap), background 0.12s ease, border-color 0.12s ease, box-shadow 0.12s ease, border-bottom-width 0.1s ease;
+}
+#animalTrainGame .home-btn:active,
+#oceanFriendsGame .home-btn:active,
+#dinoGame .home-btn:active,
+#popGame .home-btn:active,
+#whackGame .home-btn:active,
+#animalTrainGame .at-mode:active,
+#oceanFriendsGame .of-mode:active,
+#popGame .mode-tab:active,
+#animalTrainGame .at-animal:active,
+#oceanFriendsGame .of-friend:active,
+#animalTrainGame .at-whistle:active,
+#animalTrainGame .at-again:active,
+#oceanFriendsGame .of-again:active,
+#dinoGame .dino-bath-tool:active,
+#whackGame .whack-hole:active {
+  transform: translateY(2px) scale(0.96);
+  border-bottom-width: 3px;
+}
+#popGame .balloon:active svg {
+  transform: scale(0.96);
+}
+#dinoGame .dino-shower:active {
+  transform: translateX(-50%) scale(0.96);
+}
+#animalTrainGame .at-mode.active,
+#oceanFriendsGame .of-mode.active,
+#popGame .mode-tab.active {
+  transform: translateY(-1px);
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.7),
+    0 0 0 3px #fff8ee,
+    0 0 0 6px #6b3a28,
+    0 4px 0 rgba(90, 45, 20, 0.16);
+}
+#animalTrainGame .at-mode.active:active,
+#oceanFriendsGame .of-mode.active:active,
+#popGame .mode-tab.active:active {
+  transform: translateY(1px) scale(0.97);
+}
+#animalTrainGame .at-animal.next,
+#oceanFriendsGame .of-friend.next,
+#animalTrainGame .at-car.is-goal {
+  box-shadow:
+    inset 0 2px 0 #fff,
+    0 0 0 3px #fff8ee,
+    0 0 0 7px #f08c00,
+    0 4px 0 rgba(90, 45, 20, 0.14);
+}
+#animalTrainGame .at-whistle.is-ready,
+#oceanFriendsGame .of-again,
+#dinoGame .dino-bath-tool:not([aria-disabled="true"]) {
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.72),
+    0 0 0 1px rgba(138, 78, 18, 0.18),
+    0 4px 0 rgba(138, 78, 18, 0.28);
+}
+#animalTrainGame .home-btn,
+#oceanFriendsGame .home-btn,
+#dinoGame .home-btn,
+#popGame .home-btn,
+#whackGame .home-btn {
+  box-shadow: 0 0 0 2px rgba(78, 42, 40, 0.45), 0 3px 0 rgba(30, 12, 8, 0.14);
+}
+#animalTrainGame .at-dock,
+#oceanFriendsGame .of-dock {
+  border-top: 1px solid rgba(92, 58, 40, 0.28);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.78);
+  padding-left: max(10px, env(safe-area-inset-left, 0px));
+  padding-right: max(10px, env(safe-area-inset-right, 0px));
+}
+#animalTrainGame .at-animals,
+#oceanFriendsGame .of-friends,
+#dinoGame .dino-bath-rack,
+#popGame .mode-tabs,
+#whackGame .whack-grid {
+  border: 1px solid rgba(92, 58, 40, 0.22);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.82);
+}
+#animalTrainGame .at-animals,
+#oceanFriendsGame .of-friends {
+  padding: 6px;
+  border-radius: 22px;
+  background: rgba(255, 250, 243, 0.72);
+}
+#dinoGame .dino-bath-rack {
+  padding: 8px 10px;
+  border-radius: 24px;
+  background: rgba(255, 253, 248, 0.78);
+}
+#popGame .mode-tabs {
+  padding: 6px;
+  border-radius: 22px;
+  background: rgba(255, 250, 243, 0.9);
+}
+#whackGame .whack-grid {
+  border-radius: 28px;
+  background: rgba(255, 250, 243, 0.18);
+}
+#popGame .badge,
+#whackGame .badge,
+#dinoGame .badge,
+#animalTrainGame .at-goal,
+#oceanFriendsGame .of-prompt,
+#oceanFriendsGame .of-stars {
+  font-variant-numeric: tabular-nums;
+}
+#popGame .badge,
+#whackGame .badge,
+#dinoGame .badge {
+  box-shadow: 0 0 0 1px rgba(196, 164, 106, 0.55), 0 3px 0 rgba(60, 32, 16, 0.12);
+}
+#popGame .badge span,
+#whackGame .badge span,
+#dinoGame .badge span {
+  font-variant-numeric: tabular-nums;
+}
+@media (hover: hover) and (pointer: fine) {
+  #animalTrainGame .at-animal:hover,
+  #oceanFriendsGame .of-friend:hover,
+  #animalTrainGame .at-whistle:hover,
+  #animalTrainGame .at-again:hover,
+  #oceanFriendsGame .of-again:hover,
+  #dinoGame .dino-bath-tool:hover,
+  #popGame .mode-tab:hover,
+  #animalTrainGame .at-mode:hover,
+  #oceanFriendsGame .of-mode:hover,
+  #whackGame .whack-hole:hover {
+    transform: translateY(-2px) scale(1.015);
+  }
+}
+@media (min-width: 700px) {
+  #popGame .badge,
+  #whackGame .badge,
+  #dinoGame .badge,
+  #popGame .badge--best,
+  #whackGame .badge--best,
+  #dinoGame .badge--best {
+    min-height: 60px;
+    min-width: 60px;
+  }
+}
+/* iPad mini landscape is 1133×744, just past the 1100px iPad rules. */
+@media (min-width: 1101px) and (max-width: 1200px) and (max-height: 800px) and (min-height: 700px) {
+  #popGame .mode-tab {
+    width: 72px;
+    height: 72px;
+    min-width: 72px;
+    min-height: 72px;
+    font-size: 36px;
+  }
+  #popGame .pop-area {
+    top: 176px;
+    bottom: 96px;
+  }
+  #popGame:has(#popPrompt:not([hidden])) .pop-area { top: 284px; }
+  #popGame .balloon {
+    width: clamp(112px, 14vw, 156px);
+    height: clamp(156px, 20vw, 218px);
+  }
+  #dinoGame .dino-stage {
+    width: min(54vh, 440px);
+    margin-top: 56px;
+    gap: 12px;
+  }
+  #dinoGame .dino-bath-tool {
+    width: 96px;
+    height: 96px;
+    font-size: 52px;
+  }
+  #dinoGame .dino-shower { width: 104px; }
+  #dinoGame .dino-shower-head { font-size: 72px; }
+  #animalTrainGame .at-animal { height: 100px; }
+  #animalTrainGame .at-animal svg { width: 76px; height: 76px; }
+  #oceanFriendsGame .of-friend { height: 112px; }
+  #oceanFriendsGame .of-face,
+  #oceanFriendsGame .of-face svg { width: 72px; height: 72px; }
+  #whackGame .whack-grid {
+    margin-top: 92px;
+    max-width: 980px;
+    gap: 22px;
+  }
+}
+@media (min-width: 700px) and (max-width: 900px) and (min-height: 900px) {
+  #whackGame .whack-grid {
+    margin-top: 84px;
+    max-width: 720px;
+    gap: 20px;
+    padding: 10px;
+  }
+  #popGame .pop-area { bottom: 96px; }
+  #popGame:has(#popPrompt:not([hidden])) .pop-area { top: 312px; }
+}
+@media (min-width: 1101px) {
+  #popGame .pop-area { bottom: 96px; }
+}
+@media (max-width: 520px) {
+  #popGame .pop-area { bottom: 84px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #animalTrainGame button,
+  #oceanFriendsGame button,
+  #dinoGame button,
+  #popGame button,
+  #whackGame button,
+  #animalTrainGame button:hover,
+  #oceanFriendsGame button:hover,
+  #dinoGame button:hover,
+  #popGame button:hover,
+  #whackGame button:hover,
+  #animalTrainGame button:active,
+  #oceanFriendsGame button:active,
+  #dinoGame button:active,
+  #popGame button:active,
+  #whackGame button:active,
+  #animalTrainGame .at-mode.active,
+  #oceanFriendsGame .of-mode.active,
+  #popGame .mode-tab.active,
+  #popGame .balloon:active svg,
+  #whackGame .whack-hole:hover,
+  #whackGame .whack-hole:active,
+  #dinoGame .dino-shower:active {
+    transform: none;
+    transition: none;
+  }
+  #dinoGame .dino-shower,
+  #dinoGame .dino-shower:active {
+    transform: translateX(-50%);
+  }
+}
+html.reduce-motion #animalTrainGame button,
+html.reduce-motion #oceanFriendsGame button,
+html.reduce-motion #dinoGame button,
+html.reduce-motion #popGame button,
+html.reduce-motion #whackGame button,
+html.reduce-motion #animalTrainGame button:hover,
+html.reduce-motion #oceanFriendsGame button:hover,
+html.reduce-motion #dinoGame button:hover,
+html.reduce-motion #popGame button:hover,
+html.reduce-motion #whackGame button:hover,
+html.reduce-motion #animalTrainGame button:active,
+html.reduce-motion #oceanFriendsGame button:active,
+html.reduce-motion #dinoGame button:active,
+html.reduce-motion #popGame button:active,
+html.reduce-motion #whackGame button:active,
+html.reduce-motion #animalTrainGame .at-mode.active,
+html.reduce-motion #oceanFriendsGame .of-mode.active,
+html.reduce-motion #popGame .mode-tab.active,
+html.reduce-motion #popGame .balloon:active svg,
+html.reduce-motion #whackGame .whack-hole:hover,
+html.reduce-motion #whackGame .whack-hole:active {
+  transform: none;
+  transition: none;
+}
+html.reduce-motion #dinoGame .dino-shower,
+html.reduce-motion #dinoGame .dino-shower:active {
+  transform: translateX(-50%);
+}
