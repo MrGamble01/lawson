@@ -54,6 +54,11 @@
   let bestAtStart = 0;
   let celebrated = false;
   let answered = false;
+  let wrongTimer = null;
+  function clearWrong() {
+    if (wrongTimer) clearTimeout(wrongTimer);
+    wrongTimer = null;
+  }
 
   function maybeCelebrateRecord(value) {
     if (value > bestAtStart && !celebrated) {
@@ -68,6 +73,7 @@
 
   function newRound(speakPrompt) {
     answered = false;
+    clearWrong();
     const target = document.getElementById("matchTarget");
     const choices = document.getElementById("matchChoices");
     target.innerHTML = "";
@@ -126,7 +132,11 @@
           L.buzzSound();
           L.sayPrompt(question);
           btn.classList.add("wrong");
-          setTimeout(() => btn.classList.remove("wrong"), 500);
+          clearWrong();
+          wrongTimer = setTimeout(() => {
+            btn.classList.remove("wrong");
+            wrongTimer = null;
+          }, 500);
         }
       });
       choices.appendChild(btn);
@@ -142,7 +152,7 @@
     newRound(true);
   }
 
-  function stop() { clearNext(); }
+  function stop() { clearNext(); clearWrong(); }
 
   L.games.match = { screen: "matchGame", start, stop };
 })();

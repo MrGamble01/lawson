@@ -749,11 +749,69 @@ async function main() {
     return misses.slice(0, 8);
   });
   miniFind.forEach((miss) => failures.push("ipad-mini-1133 find: " + miss));
+  await openGame(miniLand.page, "mail");
+  await miniLand.page.evaluate(() => {
+    const choices = document.getElementById("mailChoices");
+    choices.classList.remove("mail-choices--easy");
+    if (choices.children.length < 3 && choices.children[0]) {
+      const clone = choices.children[0].cloneNode(true);
+      clone.setAttribute("aria-label", "Third mailbox");
+      choices.appendChild(clone);
+    }
+  });
+  const miniMail = await miniLand.page.evaluate(() => {
+    const btn = document.querySelector("#mailChoices .mail-btn");
+    const letter = document.getElementById("mailLetter");
+    const misses = [];
+    if (!btn || btn.getBoundingClientRect().width < 160) misses.push("a mailbox stayed phone-sized");
+    if (!letter || letter.getBoundingClientRect().width < 180) misses.push("the letter stayed phone-sized");
+    return misses;
+  });
+  miniMail.forEach((miss) => failures.push("ipad-mini-1133 mail: " + miss));
+  await openGame(miniLand.page, "match");
+  const miniMatch = await miniLand.page.evaluate(() => {
+    const btn = document.querySelector("#matchChoices .match-choice");
+    return (!btn || btn.getBoundingClientRect().width < 160) ? ["a choice stayed phone-sized"] : [];
+  });
+  miniMatch.forEach((miss) => failures.push("ipad-mini-1133 match: " + miss));
+  await openGame(miniLand.page, "memory");
+  const miniMemory = await miniLand.page.evaluate(() => {
+    const card = document.querySelector("#memoryBoard .memory-card");
+    return (!card || card.getBoundingClientRect().width < 160) ? ["a card stayed phone-sized"] : [];
+  });
+  miniMemory.forEach((miss) => failures.push("ipad-mini-1133 memory: " + miss));
+  await openGame(miniLand.page, "mix");
+  const miniMix = await miniLand.page.evaluate(() => {
+    const misses = [];
+    document.querySelectorAll("#mixPalette .mix-drop").forEach((el) => {
+      const rect = el.getBoundingClientRect();
+      const name = el.getAttribute("aria-label") || "drop";
+      if (Math.round(rect.width) < 60 || Math.round(rect.height) < 60) {
+        misses.push(name + " is " + Math.round(rect.width) + "×" + Math.round(rect.height));
+      }
+      const hit = document.elementFromPoint(rect.left + rect.width / 2, rect.top + rect.height / 2);
+      if (!(hit && (el.contains(hit) || hit.closest("button") === el))) misses.push(name + " does not receive a tap");
+    });
+    return misses;
+  });
+  miniMix.forEach((miss) => failures.push("ipad-mini-1133 mix: " + miss));
+  await openGame(miniLand.page, "pattern");
+  const miniPattern = await miniLand.page.evaluate(() => {
+    const btn = document.querySelector("#patternChoices .pattern-choice");
+    return (!btn || btn.getBoundingClientRect().width < 160) ? ["a choice stayed phone-sized"] : [];
+  });
+  miniPattern.forEach((miss) => failures.push("ipad-mini-1133 pattern: " + miss));
+  await openGame(miniLand.page, "peekaboo");
+  const miniPeek = await miniLand.page.evaluate(() => {
+    const btn = document.querySelector("#peekabooBlankets .peek-blanket");
+    return (!btn || btn.getBoundingClientRect().width < 160) ? ["a blanket stayed phone-sized"] : [];
+  });
+  miniPeek.forEach((miss) => failures.push("ipad-mini-1133 peekaboo: " + miss));
   miniLand.errors.forEach((err) => failures.push("ipad-mini-1133 error: " + err));
   await miniLand.page.close();
 
   const miniPort = await boot(browser, { name: "ipad-mini-744", width: 744, height: 1133 });
-  for (const id of ["blocks", "scene", "stickers", "farm", "cook", "dollhouse", "cupcakes", "icecream", "picnic", "zoo", "garden", "doodle", "balloons", "boats", "color", "kites", "music", "piano", "count", "dots", "find", "hats", "howmany", "listen"]) {
+  for (const id of ["blocks", "scene", "stickers", "farm", "cook", "dollhouse", "cupcakes", "icecream", "picnic", "zoo", "garden", "doodle", "balloons", "boats", "color", "kites", "music", "piano", "count", "dots", "find", "hats", "howmany", "listen", "mail", "match", "memory", "mix", "pattern", "peekaboo"]) {
     await openGame(miniPort.page, id);
     if (id === "dollhouse") await miniPort.page.locator("#dollhouseStage[data-view='hub']").waitFor();
     const problems = await miniPort.page.evaluate(() => {

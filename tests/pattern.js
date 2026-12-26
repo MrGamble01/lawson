@@ -204,10 +204,21 @@ function tapWrong() {
   correct.handlers.forEach((fn) => fn({ stopPropagation() {} }));
   assert.equal(q.textContent, answer, 'the answer emoji fills the mystery cell');
   assert.ok(q.classList.contains('pattern-cell--found'));
-  assert.equal(q.attrs['aria-label'], correct.attrs['aria-label'], 'the filled cell names the answer');
+  assert.equal(correct.attrs['aria-label'], `${q.attrs['aria-label']}, correct`, 'winning choice names its correct state during the cheer');
   assert.equal(lastLine().text, `Yay! ${q.attrs['aria-label']}!`, 'the filled cell matches the spoken answer');
   pattern.stop();
 
+  const css = fs.readFileSync(path.join(__dirname, '../styles.css'), 'utf8');
+  assert.match(css, /#patternGame \.pattern-choice:active/);
+  assert.match(css, /#patternGame \.pattern-choices/);
+  assert.match(css, /#patternGame \.badge/);
+  assert.match(css, /font-variant-numeric: tabular-nums/);
+  assert.match(css, /scale\(0\.96\)/);
+  assert.match(css, /prefers-reduced-motion: reduce/);
+  assert.match(css, /#patternGame \.pattern-choice \{\n    width: 168px;/);
+  assert.match(css, /min-width: 1101px\) and \(max-width: 1200px\) and \(max-height: 800px\)/);
+
   console.log('PASS: pattern sequence names match choices; mystery asks the prompt and names the revealed answer');
   console.log('PASS: pattern pacing — Try again! held past the old 380 ms prompt; question one beat after it ends; stop() cancels');
+  console.log('PASS: pattern — press, framed choices, tabular scores, and iPad mini landscape fit');
 })().catch((e) => { console.error(e); process.exit(1); });

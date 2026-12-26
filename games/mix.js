@@ -27,7 +27,12 @@
   let score = 0;
   let activeTimer = null;
   let cancelNext = null;
+  let sparkleTimers = [];
   function clearNext() { if (cancelNext) cancelNext(); cancelNext = null; }
+  function clearSparkles() {
+    sparkleTimers.forEach((id) => clearTimeout(id));
+    sparkleTimers = [];
+  }
   let target = null;
   let selected = [];
   let busy = false;
@@ -54,6 +59,9 @@
     target = pickMix();
     selected = [];
     busy = false;
+    clearTimeout(activeTimer);
+    activeTimer = null;
+    clearSparkles();
 
     const bowl = document.getElementById("mixBowl");
     bowl.style.background = "#fff";
@@ -92,6 +100,11 @@
 
   function onDrop(color, btn) {
     if (busy || selected.length >= 2 || btn.classList.contains("used")) return;
+    // Drop the opening "Make …!" if it hasn't spoken yet — that 350 ms
+    // timer used to land on the first colour name whenever a toddler
+    // tapped before it fired.
+    clearTimeout(activeTimer);
+    activeTimer = null;
     selected.push(color);
     btn.classList.add("used");
     // The name carries the state: a second tap on a used drop is ignored,
@@ -144,10 +157,10 @@
       L.say(`${target.result}! ${L.cheer()}`);
       const r = bowl.getBoundingClientRect();
       for (let k = 0; k < 8; k++) {
-        setTimeout(() => L.sparkleAt(
+        sparkleTimers.push(setTimeout(() => L.sparkleAt(
           r.left + r.width / 2 + (Math.random() - 0.5) * 120,
           r.top + r.height / 2 + (Math.random() - 0.5) * 120,
-        ), k * 50);
+        ), k * 50));
       }
       // Next round once the result and the cheer have been heard.
       clearNext();
@@ -177,6 +190,7 @@
     clearTimeout(activeTimer);
     activeTimer = null;
     clearNext();
+    clearSparkles();
   }
 
   L.games.mix = { screen: "mixGame", start, stop };

@@ -17255,3 +17255,269 @@ html.reduce-motion #dotsGame .dots-svg .dot:active {
   scale: none;
   transition: none;
 }
+
+/* Mail, Match, Memory, Mix, Pattern, and Peekaboo:
+   tactile press, selected rings, framed trays, tabular scores, and
+   iPad mini fit (including 1133×744 landscape, which sits past the
+   1100px iPad rules). Home stays quieter than the play controls. */
+#mailGame button,
+#matchGame button,
+#memoryGame button,
+#mixGame button,
+#patternGame button,
+#peekabooGame button {
+  transition: transform 0.12s var(--ease-snap), background 0.12s ease, border-color 0.12s ease, box-shadow 0.12s ease, border-bottom-width 0.1s ease;
+}
+#memoryGame .memory-card {
+  transition: scale 0.12s var(--ease-snap);
+}
+#mailGame .home-btn:active,
+#matchGame .home-btn:active,
+#memoryGame .home-btn:active,
+#mixGame .home-btn:active,
+#patternGame .home-btn:active,
+#peekabooGame .home-btn:active,
+#mailGame .mail-btn:active,
+#matchGame .match-choice:active,
+#matchGame .match-target-item:active,
+#mixGame .mix-drop:active,
+#patternGame .pattern-choice:active,
+#peekabooGame .peek-blanket:active {
+  transform: translateY(2px) scale(0.96);
+  border-bottom-width: 3px;
+}
+#memoryGame .memory-card:active {
+  scale: 0.96;
+}
+#memoryGame .memory-card:active .memory-card-inner {
+  transform: none;
+}
+#memoryGame .memory-card.flipped:active .memory-card-inner,
+#memoryGame .memory-card.peek:active .memory-card-inner {
+  transform: rotateY(180deg);
+}
+#mailGame .mail-btn.correct,
+#matchGame .match-choice.correct,
+#patternGame .pattern-choice.correct,
+#mixGame .mix-drop.used,
+#mixGame .mix-bowl.correct,
+#memoryGame .memory-card.matched .memory-face--front,
+#peekabooGame .peek-blanket.found .peek-cover {
+  box-shadow:
+    inset 0 2px 0 #fff,
+    0 0 0 3px #fff8ee,
+    0 0 0 6px #2f9e44,
+    0 4px 0 rgba(47, 158, 68, 0.22);
+}
+#mailGame .home-btn,
+#matchGame .home-btn,
+#memoryGame .home-btn,
+#mixGame .home-btn,
+#patternGame .home-btn,
+#peekabooGame .home-btn {
+  box-shadow: 0 0 0 2px rgba(78, 42, 40, 0.45), 0 3px 0 rgba(30, 12, 8, 0.14);
+}
+#mailGame .mail-choices,
+#matchGame .match-choices,
+#mixGame .mix-palette,
+#patternGame .pattern-choices,
+#peekabooGame .peek-blankets {
+  padding: 10px;
+  border-radius: 28px;
+  background: rgba(255, 250, 243, 0.72);
+  border: 1px solid rgba(92, 58, 40, 0.22);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.82);
+}
+#memoryGame .memory-board,
+#matchGame .match-target {
+  padding: 10px;
+  border-radius: 28px;
+  background: rgba(255, 250, 243, 0.55);
+  border: 1px solid rgba(92, 58, 40, 0.18);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.82);
+}
+#mailGame .badge,
+#matchGame .badge,
+#memoryGame .badge,
+#mixGame .badge,
+#patternGame .badge,
+#peekabooGame .badge {
+  font-variant-numeric: tabular-nums;
+  box-shadow: 0 0 0 1px rgba(196, 164, 106, 0.55), 0 3px 0 rgba(60, 32, 16, 0.12);
+}
+#mailGame .badge span,
+#matchGame .badge span,
+#memoryGame .badge span,
+#mixGame .badge span,
+#patternGame .badge span,
+#peekabooGame .badge span {
+  font-variant-numeric: tabular-nums;
+}
+@media (hover: hover) and (pointer: fine) {
+  #mailGame .mail-btn:hover,
+  #matchGame .match-choice:hover,
+  #matchGame .match-target-item:hover,
+  #mixGame .mix-drop:hover,
+  #patternGame .pattern-choice:hover,
+  #peekabooGame .peek-blanket:hover {
+    transform: translateY(-2px) scale(1.015);
+  }
+  #memoryGame .memory-card:hover {
+    scale: 1.015;
+  }
+}
+@media (min-width: 700px) {
+  #mailGame .badge,
+  #matchGame .badge,
+  #memoryGame .badge,
+  #mixGame .badge,
+  #patternGame .badge,
+  #peekabooGame .badge,
+  #mailGame .badge--best,
+  #matchGame .badge--best,
+  #memoryGame .badge--best,
+  #mixGame .badge--best,
+  #patternGame .badge--best,
+  #peekabooGame .badge--best {
+    min-height: 60px;
+    min-width: 60px;
+  }
+}
+/* iPad mini landscape is 1133×744, just past the 1100px iPad rules.
+   The 760px-tall mail shrink treated later three-mailbox rounds like a
+   phone, and Peekaboo blankets stayed a step smaller than the 1024
+   landscape cards. */
+@media (min-width: 1101px) and (max-width: 1200px) and (max-height: 800px) and (min-height: 700px) {
+  #mailGame .mail-layout { padding: 92px 20px 140px; gap: 16px; }
+  #mailGame .mail-prompt { font-size: 34px; }
+  #mailGame .mail-letter {
+    width: 200px;
+    height: 176px;
+  }
+  #mailGame .mail-btn,
+  #mailGame .mail-choices--easy .mail-btn {
+    width: 168px;
+    height: 168px;
+    min-width: 168px;
+    min-height: 168px;
+  }
+  #mailGame .mail-choices--easy .mail-btn {
+    width: 200px;
+    height: 200px;
+    min-width: 200px;
+    min-height: 200px;
+  }
+  #matchGame .match-layout {
+    justify-content: center;
+    gap: 16px;
+    padding: 88px 16px 16px;
+  }
+  #matchGame .match-choice {
+    width: 176px;
+    height: 176px;
+    font-size: 104px;
+  }
+  #patternGame .pattern-choice {
+    width: 168px;
+    height: 168px;
+    font-size: 96px;
+  }
+  #mixGame .mix-drop {
+    width: 88px;
+    height: 88px;
+  }
+  #peekabooGame .peek-layout { padding: 92px 20px 140px; gap: 18px; }
+  #peekabooGame .peek-prompt {
+    min-height: 112px;
+    min-width: 112px;
+  }
+  #peekabooGame .peek-who { font-size: 96px; }
+  #peekabooGame .peek-blanket {
+    width: 200px;
+    height: 220px;
+    min-width: 200px;
+    min-height: 220px;
+  }
+  #peekabooGame .peek-blankets:has(.peek-blanket:nth-child(2):last-child) .peek-blanket {
+    width: 230px;
+    min-width: 230px;
+  }
+  #peekabooGame .peek-friend { font-size: 92px; }
+}
+@media (max-width: 430px) {
+  #mailGame .mail-choices,
+  #matchGame .match-choices,
+  #mixGame .mix-palette,
+  #patternGame .pattern-choices,
+  #peekabooGame .peek-blankets,
+  #memoryGame .memory-board,
+  #matchGame .match-target {
+    padding: 4px 2px;
+  }
+}
+@media (min-width: 700px) and (max-width: 900px) and (min-height: 900px) {
+  #mailGame .mail-choices,
+  #matchGame .match-choices,
+  #mixGame .mix-palette,
+  #patternGame .pattern-choices,
+  #peekabooGame .peek-blankets,
+  #memoryGame .memory-board { padding: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #mailGame button,
+  #matchGame button,
+  #memoryGame button,
+  #mixGame button,
+  #patternGame button,
+  #peekabooGame button,
+  #mailGame button:hover,
+  #matchGame button:hover,
+  #memoryGame button:hover,
+  #mixGame button:hover,
+  #patternGame button:hover,
+  #peekabooGame button:hover,
+  #mailGame button:active,
+  #matchGame button:active,
+  #memoryGame button:active,
+  #mixGame button:active,
+  #patternGame button:active,
+  #peekabooGame button:active {
+    transform: none;
+    scale: none;
+    transition: none;
+  }
+  #memoryGame .memory-card,
+  #memoryGame .memory-card:hover,
+  #memoryGame .memory-card:active {
+    scale: none;
+    transition: none;
+  }
+}
+html.reduce-motion #mailGame button,
+html.reduce-motion #matchGame button,
+html.reduce-motion #memoryGame button,
+html.reduce-motion #mixGame button,
+html.reduce-motion #patternGame button,
+html.reduce-motion #peekabooGame button,
+html.reduce-motion #mailGame button:hover,
+html.reduce-motion #matchGame button:hover,
+html.reduce-motion #memoryGame button:hover,
+html.reduce-motion #mixGame button:hover,
+html.reduce-motion #patternGame button:hover,
+html.reduce-motion #peekabooGame button:hover,
+html.reduce-motion #mailGame button:active,
+html.reduce-motion #matchGame button:active,
+html.reduce-motion #memoryGame button:active,
+html.reduce-motion #mixGame button:active,
+html.reduce-motion #patternGame button:active,
+html.reduce-motion #peekabooGame button:active {
+  transform: none;
+  scale: none;
+  transition: none;
+}
+html.reduce-motion #memoryGame .memory-card,
+html.reduce-motion #memoryGame .memory-card:hover,
+html.reduce-motion #memoryGame .memory-card:active {
+  scale: none;
+  transition: none;
+}
