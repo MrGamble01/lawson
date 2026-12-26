@@ -336,6 +336,14 @@ if (require.main === module) {
     console.error('FAIL: doodle lint:\n' + problems.join('\n'));
     process.exit(1);
   }
+  const css = fs.readFileSync(path.join(__dirname, '../styles.css'), 'utf8');
+  assert.match(css, /#doodleGame \.doodle-tool:active/);
+  assert.match(css, /#doodleGame \.doodle-brush:active/);
+  assert.match(css, /#doodleGame \.doodle-tools/);
+  assert.match(css, /#doodleGame \.doodle-brushes/);
+  assert.match(css, /scale\(0\.96\)/);
+  assert.match(css, /#doodleGame \.doodle-brushes \{\n    top: 92px;/);
+  assert.match(css, /min-width: 1101px\) and \(max-width: 1200px\) and \(max-height: 800px\)/);
   playthrough().catch((err) => {
     console.error(err);
     process.exit(1);

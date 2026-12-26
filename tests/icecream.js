@@ -109,4 +109,14 @@ liveTub.fire('pointerdown', { clientX: 4, clientY: 4, pointerId: 3, preventDefau
 assert.equal(body.children.length, 1, 'leaving mid-drag still has the scoop on the page');
 L.games.icecream.stop();
 assert.equal(body.children.length, 0, 'stop() takes a mid-drag scoop off the page');
+const css = fs.readFileSync(path.join(__dirname, '../styles.css'), 'utf8');
+assert.match(css, /#icecreamGame \.icecream-tub:active/);
+assert.match(css, /#icecreamGame \.icecream-tubs/);
+assert.match(css, /#icecreamGame \.icecream-toppings-tray/);
+assert.match(css, /#icecreamGame \.badge/);
+assert.match(css, /font-variant-numeric: tabular-nums/);
+assert.match(css, /scale\(0\.96\)/);
+assert.match(css, /\.icecream-stand \{ width: 128px; bottom: 22%; \}/);
+assert.match(css, /\.icecream-stack \{ height: 160px; bottom: 54%; \}/);
+assert.match(css, /min-width: 1101px\) and \(max-width: 1200px\) and \(max-height: 800px\)/);
 console.log('PASS: icecream — held drag names and Eat names scoops and unique toppings in placement order');

@@ -16341,3 +16341,348 @@ html.reduce-motion #cookGame .cook-pancake,
 html.reduce-motion #cookGame .cook-pancake:active {
   transform: translate(-50%, -50%);
 }
+
+/* Cupcakes, Ice Cream, Picnic, Zoo, Garden, and Doodle:
+   tactile press, selected rings, framed trays, tabular scores, and
+   iPad mini fit (including 1133×744 landscape, which sits past the
+   1100px iPad rules). Home stays quieter than the play controls. */
+#cupcakesGame button,
+#icecreamGame button,
+#picnicGame button,
+#zooGame button,
+#gardenGame button,
+#doodleGame button {
+  transition: transform 0.12s var(--ease-snap), background 0.12s ease, border-color 0.12s ease, box-shadow 0.12s ease, border-bottom-width 0.1s ease;
+}
+#cupcakesGame .home-btn:active,
+#icecreamGame .home-btn:active,
+#picnicGame .home-btn:active,
+#zooGame .home-btn:active,
+#gardenGame .home-btn:active,
+#doodleGame .home-btn:active,
+#cupcakesGame .cupcakes-btn:active,
+#picnicGame .picnic-btn:active,
+#zooGame .zoo-btn:active,
+#icecreamGame .icecream-tub:active,
+#icecreamGame .icecream-topping-source:active,
+#gardenGame .garden-tool:active,
+#gardenGame .garden-pot-wrap:active,
+#gardenGame .garden-sun:active,
+#gardenGame .garden-cloud:active,
+#gardenGame .garden-insect:active,
+#doodleGame .doodle-tool:active,
+#doodleGame .doodle-brush:active,
+#doodleGame .doodle-size:active {
+  transform: translateY(2px) scale(0.96);
+  border-bottom-width: 3px;
+}
+#icecreamGame .icecream-eat:active {
+  transform: translateX(-50%) translateY(2px) scale(0.96);
+}
+#cupcakesGame .cupcakes-btn.correct,
+#picnicGame .picnic-btn.correct,
+#zooGame .zoo-btn.correct {
+  box-shadow:
+    inset 0 2px 0 #fff,
+    0 0 0 3px #fff8ee,
+    0 0 0 6px #2f9e44,
+    0 4px 0 rgba(47, 158, 68, 0.22);
+}
+#icecreamGame .icecream-tub.next,
+#gardenGame .garden-pot-wrap.next .garden-pot {
+  box-shadow:
+    inset 0 2px 0 #fff,
+    0 0 0 3px #fff8ee,
+    0 0 0 7px #f08c00,
+    0 4px 0 rgba(90, 45, 20, 0.14);
+}
+#doodleGame .doodle-brush.active,
+#doodleGame .doodle-size.active,
+#doodleGame .doodle-tool.active {
+  transform: none;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.7),
+    0 0 0 3px #fff8ee,
+    0 0 0 6px #6b3a28,
+    0 4px 0 rgba(90, 45, 20, 0.16);
+}
+#doodleGame .doodle-brush.active:active,
+#doodleGame .doodle-size.active:active,
+#doodleGame .doodle-tool.active:active {
+  transform: translateY(1px) scale(0.97);
+}
+#cupcakesGame .home-btn,
+#icecreamGame .home-btn,
+#picnicGame .home-btn,
+#zooGame .home-btn,
+#gardenGame .home-btn,
+#doodleGame .home-btn {
+  box-shadow: 0 0 0 2px rgba(78, 42, 40, 0.45), 0 3px 0 rgba(30, 12, 8, 0.14);
+}
+#cupcakesGame .cupcakes-choices,
+#picnicGame .picnic-choices,
+#zooGame .zoo-choices {
+  padding: 10px;
+  border-radius: 28px;
+  background: rgba(255, 250, 243, 0.72);
+  border: 1px solid rgba(92, 58, 40, 0.22);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.82);
+}
+#icecreamGame .icecream-tubs,
+#icecreamGame .icecream-toppings-tray,
+#gardenGame .garden-tools,
+#doodleGame .doodle-tools,
+#doodleGame .doodle-brushes,
+#doodleGame .doodle-sizes {
+  border: 1px solid rgba(92, 58, 40, 0.22);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.82);
+}
+#icecreamGame .icecream-tubs {
+  border-radius: 22px;
+  background: rgba(255, 250, 243, 0.28);
+}
+@media (min-width: 700px) {
+  #icecreamGame .icecream-tubs { padding: 6px 8px 4px; }
+}
+#icecreamGame .icecream-toppings-tray {
+  border-top: 1px solid rgba(92, 58, 40, 0.28);
+  background: rgba(255, 250, 243, 0.42);
+}
+#gardenGame .garden-tools {
+  padding: 8px;
+  border-radius: 22px;
+  background: rgba(255, 250, 243, 0.78);
+}
+#doodleGame .doodle-tools,
+#doodleGame .doodle-sizes {
+  padding: 6px;
+  border-radius: 22px;
+  background: rgba(255, 250, 243, 0.88);
+}
+#doodleGame .doodle-brushes {
+  padding: 6px 6px 6px 132px;
+  border-radius: 22px;
+  background: rgba(255, 250, 243, 0.72);
+}
+@media (max-width: 1100px) {
+  #doodleGame .doodle-brushes { padding: 6px; }
+}
+@media (max-height: 520px) {
+  #icecreamGame .icecream-eat:active {
+    transform: translateY(2px) scale(0.96);
+  }
+}
+#cupcakesGame .badge,
+#icecreamGame .badge,
+#picnicGame .badge,
+#zooGame .badge,
+#gardenGame .badge {
+  font-variant-numeric: tabular-nums;
+  box-shadow: 0 0 0 1px rgba(196, 164, 106, 0.55), 0 3px 0 rgba(60, 32, 16, 0.12);
+}
+#cupcakesGame .badge span,
+#icecreamGame .badge span,
+#picnicGame .badge span,
+#zooGame .badge span,
+#gardenGame .badge span {
+  font-variant-numeric: tabular-nums;
+}
+@media (hover: hover) and (pointer: fine) {
+  #cupcakesGame .cupcakes-btn:hover,
+  #picnicGame .picnic-btn:hover,
+  #zooGame .zoo-btn:hover,
+  #icecreamGame .icecream-tub:hover,
+  #icecreamGame .icecream-topping-source:hover,
+  #gardenGame .garden-tool:hover,
+  #doodleGame .doodle-tool:hover,
+  #doodleGame .doodle-brush:hover,
+  #doodleGame .doodle-size:hover {
+    transform: translateY(-2px) scale(1.015);
+  }
+}
+@media (min-width: 700px) {
+  #cupcakesGame .badge,
+  #icecreamGame .badge,
+  #picnicGame .badge,
+  #zooGame .badge,
+  #gardenGame .badge,
+  #cupcakesGame .badge--best,
+  #icecreamGame .badge--best,
+  #picnicGame .badge--best,
+  #zooGame .badge--best,
+  #gardenGame .badge--best {
+    min-height: 60px;
+    min-width: 60px;
+  }
+}
+/* iPad mini landscape is 1133×744, just past the 1100px iPad rules.
+   The 760px-tall picnic/zoo/cupcakes shrink also treated that screen
+   like a phone, doodle's brush row ran into Stamp, garden clouds sat
+   on the pots, and a third scoop covered strawberry and mint. */
+@media (min-width: 1101px) and (max-width: 1200px) and (max-height: 800px) and (min-height: 700px) {
+  #cupcakesGame .cupcakes-layout,
+  #picnicGame .picnic-layout,
+  #zooGame .zoo-layout { padding: 92px 20px 140px; gap: 16px; }
+  #cupcakesGame .cupcakes-prompt,
+  #picnicGame .picnic-prompt,
+  #zooGame .zoo-prompt { font-size: 34px; }
+  #cupcakesGame .cupcakes-sample {
+    width: 200px;
+    height: 176px;
+  }
+  #picnicGame .picnic-guest,
+  #zooGame .zoo-home {
+    width: 200px;
+    height: 200px;
+    font-size: 120px;
+  }
+  #cupcakesGame .cupcakes-btn,
+  #picnicGame .picnic-btn,
+  #zooGame .zoo-btn {
+    width: 168px;
+    height: 168px;
+    min-width: 168px;
+    min-height: 168px;
+  }
+  #picnicGame .picnic-btn,
+  #zooGame .zoo-btn { font-size: 80px; }
+  #cupcakesGame .cupcakes-choices--easy .cupcakes-btn,
+  #picnicGame .picnic-choices--easy .picnic-btn,
+  #zooGame .zoo-choices--easy .zoo-btn {
+    width: 200px;
+    height: 200px;
+  }
+  #picnicGame .picnic-choices--easy .picnic-btn,
+  #zooGame .zoo-choices--easy .zoo-btn { font-size: 100px; }
+  .icecream-stand { width: 128px; bottom: 22%; }
+  .icecream-stack { height: 160px; bottom: 54%; }
+  #icecreamGame .icecream-eat { bottom: 12%; }
+  #icecreamGame .icecream-toppings-tray { height: 88px; }
+  #icecreamGame .icecream-tub {
+    width: 92px;
+    min-width: 72px;
+    min-height: 72px;
+  }
+  .garden-pot-wrap { min-height: 168px; }
+  .garden-bee,
+  .garden-butterfly,
+  .garden-snail,
+  .garden-bird,
+  .garden-cloud {
+    min-width: 60px;
+    min-height: 60px;
+  }
+  .garden-bee { width: 60px; }
+  .garden-butterfly { width: 64px; }
+  /* The score badge owns the top-right corner. Park the sun just left
+     of it, still in the sky above the pots. */
+  #gardenGame .garden-sun {
+    top: 88px;
+    right: 168px;
+  }
+  #doodleGame .doodle-tools {
+    left: 96px;
+    right: 16px;
+    flex-wrap: nowrap;
+    justify-content: flex-end;
+  }
+  #doodleGame .doodle-brushes {
+    top: 92px;
+    left: 14px;
+    right: 88px;
+    padding: 6px;
+    max-width: none;
+  }
+  #doodleGame .doodle-sizes { top: 92px; }
+}
+@media (min-width: 700px) and (max-width: 900px) and (min-height: 900px) {
+  #cupcakesGame .cupcakes-choices,
+  #picnicGame .picnic-choices,
+  #zooGame .zoo-choices { padding: 12px; }
+  #gardenGame .garden-sun {
+    top: 88px;
+    right: 16px;
+  }
+  /* The parked right-edge butterfly sat on the sun, so a tap on
+     Sunshine startled the butterfly instead. Keep it in the sky below. */
+  .garden-butterfly { top: 32%; }
+  #doodleGame .doodle-sizes { top: 92px; }
+}
+@media (min-width: 700px) and (max-width: 900px) and (min-height: 900px) and (prefers-reduced-motion: reduce) {
+  .garden-butterfly:nth-child(3) { top: 32%; right: 4%; }
+  .garden-butterfly:nth-child(4) { top: 32%; right: 22%; }
+}
+@media (min-width: 700px) and (max-width: 900px) and (min-height: 900px) {
+  html.reduce-motion .garden-butterfly:nth-child(3) { top: 32%; right: 4%; }
+  html.reduce-motion .garden-butterfly:nth-child(4) { top: 32%; right: 22%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #cupcakesGame button,
+  #icecreamGame button,
+  #picnicGame button,
+  #zooGame button,
+  #gardenGame button,
+  #doodleGame button,
+  #cupcakesGame button:hover,
+  #icecreamGame button:hover,
+  #picnicGame button:hover,
+  #zooGame button:hover,
+  #gardenGame button:hover,
+  #doodleGame button:hover,
+  #cupcakesGame button:active,
+  #icecreamGame button:active,
+  #picnicGame button:active,
+  #zooGame button:active,
+  #gardenGame button:active,
+  #doodleGame button:active,
+  #doodleGame .doodle-brush.active,
+  #doodleGame .doodle-size.active,
+  #doodleGame .doodle-tool.active {
+    transform: none;
+    transition: none;
+  }
+  #icecreamGame .icecream-eat,
+  #icecreamGame .icecream-eat:active {
+    transform: translateX(-50%);
+  }
+}
+@media (max-height: 520px) and (prefers-reduced-motion: reduce) {
+  #icecreamGame .icecream-eat,
+  #icecreamGame .icecream-eat:active {
+    transform: none;
+  }
+}
+html.reduce-motion #cupcakesGame button,
+html.reduce-motion #icecreamGame button,
+html.reduce-motion #picnicGame button,
+html.reduce-motion #zooGame button,
+html.reduce-motion #gardenGame button,
+html.reduce-motion #doodleGame button,
+html.reduce-motion #cupcakesGame button:hover,
+html.reduce-motion #icecreamGame button:hover,
+html.reduce-motion #picnicGame button:hover,
+html.reduce-motion #zooGame button:hover,
+html.reduce-motion #gardenGame button:hover,
+html.reduce-motion #doodleGame button:hover,
+html.reduce-motion #cupcakesGame button:active,
+html.reduce-motion #icecreamGame button:active,
+html.reduce-motion #picnicGame button:active,
+html.reduce-motion #zooGame button:active,
+html.reduce-motion #gardenGame button:active,
+html.reduce-motion #doodleGame button:active,
+html.reduce-motion #doodleGame .doodle-brush.active,
+html.reduce-motion #doodleGame .doodle-size.active,
+html.reduce-motion #doodleGame .doodle-tool.active {
+  transform: none;
+  transition: none;
+}
+html.reduce-motion #icecreamGame .icecream-eat,
+html.reduce-motion #icecreamGame .icecream-eat:active {
+  transform: translateX(-50%);
+}
+@media (max-height: 520px) {
+  html.reduce-motion #icecreamGame .icecream-eat,
+  html.reduce-motion #icecreamGame .icecream-eat:active {
+    transform: none;
+  }
+}
