@@ -106,4 +106,9 @@ const stillGabby = taps.find((tap) => (tap.node.getAttribute('aria-label') || ''
 stillGabby.fn();
 assert.equal(stillGabby.node.classList.contains('is-admire'), false, 'less motion skips the pop');
 assert.equal(chimes.at(-1), 'happy', 'the chime still plays when motion is reduced');
+const css = fs.readFileSync(path.join(__dirname, '../styles.css'), 'utf8');
+assert.match(css, /#stickersGame \.sticker-card:active/);
+assert.match(css, /#stickersGame \.stickers-count/);
+assert.match(css, /font-variant-numeric: tabular-nums/);
+assert.match(css, /#stickersGame \.sticker-card \{\n    min-height: 128px;/);
 console.log('PASS: sticker book — count names stickers and empty status appears only with zero earned');

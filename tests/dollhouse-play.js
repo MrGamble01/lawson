@@ -73,6 +73,24 @@ async function playPhone(page) {
   await sleep(900);
   await clickLabel(page, "Skip to the dollhouse");
   await page.locator("#dollhouseStage[data-view='hub']").waitFor();
+  const saved = await page.evaluate(() => {
+    try { return JSON.parse(localStorage.getItem("lawson:dollhouse") || "{}"); }
+    catch (_) { return {}; }
+  });
+  if (!saved.seen) throw new Error("skipping hello should save lawson:dollhouse");
+  await page.reload();
+  await page.evaluate(() => {
+    document.getElementById("splash")?.remove();
+    document.querySelector(".welcome-toast")?.remove();
+    window.Lawson.setVoiceMuted(true);
+    window.Lawson.setSoundMuted(true);
+    window.__said = [];
+    window.addEventListener("lawson:say", (e) => window.__said.push(e.detail.text));
+  });
+  await page.locator("[data-go='dollhouse']").click();
+  await page.locator("#dollhouseStage[data-view='hub']").waitFor();
+  const restored = await page.locator("#dollhouseStage .dh-door").count();
+  if (restored !== 7) throw new Error("a saved visit should restore the hub, got " + restored + " rooms");
   const doors = await page.locator("#dollhouseStage .dh-door").count();
   if (doors !== 7) throw new Error("expected 7 rooms, got " + doors);
   await sleep(900);

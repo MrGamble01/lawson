@@ -255,6 +255,13 @@ async function reset() {
   assert.deepEqual(texts(), ["Here's your picture!"],
     'restored visit does not queue the how-to over the greeting');
 
+  const css = fs.readFileSync(path.join(__dirname, '../styles.css'), 'utf8');
+  assert.match(css, /#sceneGame \.scene-sticker-source:active/);
+  assert.match(css, /#sceneGame \.scene-switch:active/);
+  assert.match(css, /#sceneGame \.scene-tray/);
+  assert.match(css, /scale\(0\.96\)/);
+  assert.match(css, /#sceneGame \.scene-sticker-source \{\n    width: 88px;/);
+
   console.log('PASS: scene pacing — name then welcome, floor + beat, stop cancels, switch cancels + chimes first, restore skips the default name');
 })().catch((err) => {
   console.error('FAIL: scene pacing:', err);
