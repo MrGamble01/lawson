@@ -103,3 +103,14 @@ assert.equal(pad.attrs['aria-label'], 'stem, Red');
 assert.ok(taps.has(apple), 'a large part stays its own button');
 assert.equal(apple.getAttribute('aria-hidden'), null);
 console.log('PASS: coloring — a thin part has a finger-sized hit pad');
+
+const css = fs.readFileSync(path.join(__dirname, '../styles.css'), 'utf8');
+assert.match(css, /#colorGame \.color-tool:active/);
+assert.match(css, /#colorGame \.color-swatch:active/);
+assert.match(css, /#colorGame \.color-palette/);
+assert.match(css, /#colorGame \.color-swatch\.active/);
+assert.match(css, /scale\(0\.96\)/);
+assert.match(css, /prefers-reduced-motion: reduce/);
+assert.match(css, /#colorGame \.color-palette \{\n    flex-wrap: nowrap;/);
+assert.match(css, /min-width: 1101px\) and \(max-width: 1200px\) and \(max-height: 800px\)/);
+console.log('PASS: coloring — press, framed palette, selected ring, and iPad mini fit');

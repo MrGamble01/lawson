@@ -16686,3 +16686,300 @@ html.reduce-motion #icecreamGame .icecream-eat:active {
     transform: none;
   }
 }
+
+/* Balloons, Boats, Color, Kites, Music, and Piano:
+   tactile press, selected rings, framed trays, tabular scores, and
+   iPad mini fit (including 1133×744 landscape, which sits past the
+   1100px iPad rules). Home stays quieter than the play controls. */
+#balloonsGame button,
+#boatsGame button,
+#colorGame button,
+#kitesGame button,
+#musicGame button,
+#pianoGame button {
+  transition: transform 0.12s var(--ease-snap), background 0.12s ease, border-color 0.12s ease, box-shadow 0.12s ease, border-bottom-width 0.1s ease;
+}
+#balloonsGame .home-btn:active,
+#boatsGame .home-btn:active,
+#colorGame .home-btn:active,
+#kitesGame .home-btn:active,
+#musicGame .home-btn:active,
+#pianoGame .home-btn:active,
+#balloonsGame .balloons-btn:active,
+#boatsGame .boat-btn:active,
+#kitesGame .kites-btn:active,
+#colorGame .color-tool:active,
+#colorGame .color-swatch:active,
+#musicGame .music-drum:active,
+#musicGame .music-xylo-bar:active,
+#musicGame .music-bell:active,
+#musicGame .music-song-btn:active,
+#pianoGame .piano-song-btn:active,
+#pianoGame .piano-white:active,
+#pianoGame .piano-black:active {
+  transform: translateY(2px) scale(0.96);
+  border-bottom-width: 3px;
+}
+#balloonsGame .balloons-btn.correct,
+#boatsGame .boat-btn.correct,
+#kitesGame .kites-btn.correct {
+  box-shadow:
+    inset 0 2px 0 #fff,
+    0 0 0 3px #fff8ee,
+    0 0 0 6px #2f9e44,
+    0 4px 0 rgba(47, 158, 68, 0.22);
+}
+#colorGame .color-swatch.active {
+  transform: none;
+  outline: 4px solid var(--c-brand-deep);
+  box-shadow:
+    0 0 0 3px #fff8ee,
+    0 0 0 6px #6b3a28,
+    0 3px 0 rgba(0, 0, 0, 0.2);
+}
+#colorGame .color-swatch.active:active {
+  transform: translateY(1px) scale(0.97);
+}
+#musicGame .music-drum.next,
+#pianoGame .piano-white.next {
+  box-shadow:
+    inset 0 2px 0 #fff,
+    0 0 0 3px #fff8ee,
+    0 0 0 6px #f08c00,
+    0 4px 0 rgba(90, 45, 20, 0.14);
+}
+#musicGame .music-song-btn.playing,
+#pianoGame .piano-song-btn.playing {
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.7),
+    0 0 0 3px #fff8ee,
+    0 0 0 6px #6b3a28,
+    0 4px 0 rgba(90, 45, 20, 0.16);
+}
+#balloonsGame .home-btn,
+#boatsGame .home-btn,
+#colorGame .home-btn,
+#kitesGame .home-btn,
+#musicGame .home-btn,
+#pianoGame .home-btn {
+  box-shadow: 0 0 0 2px rgba(78, 42, 40, 0.45), 0 3px 0 rgba(30, 12, 8, 0.14);
+}
+#balloonsGame .balloons-choices,
+#boatsGame .boats-choices,
+#kitesGame .kites-choices {
+  padding: 10px;
+  border-radius: 28px;
+  background: rgba(255, 250, 243, 0.72);
+  border: 1px solid rgba(92, 58, 40, 0.22);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.82);
+}
+#colorGame .color-tools,
+#colorGame .color-palette,
+#musicGame .music-row,
+#pianoGame .piano-board {
+  border: 1px solid rgba(92, 58, 40, 0.22);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.82);
+}
+#colorGame .color-tools {
+  padding: 6px;
+  border-radius: 22px;
+  background: rgba(255, 250, 243, 0.88);
+}
+#colorGame .color-palette {
+  background: rgba(255, 250, 243, 0.92);
+  border-radius: 22px;
+}
+#musicGame .music-row {
+  background: rgba(255, 250, 243, 0.72);
+}
+#pianoGame .piano-board {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 10px 0 rgba(0, 0, 0, 0.4);
+}
+#balloonsGame .badge,
+#boatsGame .badge,
+#kitesGame .badge,
+#musicGame .badge {
+  font-variant-numeric: tabular-nums;
+  box-shadow: 0 0 0 1px rgba(196, 164, 106, 0.55), 0 3px 0 rgba(60, 32, 16, 0.12);
+}
+#balloonsGame .badge span,
+#boatsGame .badge span,
+#kitesGame .badge span,
+#musicGame .badge span {
+  font-variant-numeric: tabular-nums;
+}
+@media (hover: hover) and (pointer: fine) {
+  #balloonsGame .balloons-btn:hover,
+  #boatsGame .boat-btn:hover,
+  #kitesGame .kites-btn:hover,
+  #colorGame .color-tool:hover,
+  #colorGame .color-swatch:hover,
+  #musicGame .music-drum:hover,
+  #musicGame .music-xylo-bar:hover,
+  #musicGame .music-bell:hover,
+  #musicGame .music-song-btn:hover,
+  #pianoGame .piano-song-btn:hover {
+    transform: translateY(-2px) scale(1.015);
+  }
+  #colorGame .color-swatch.active:hover {
+    transform: translateY(-1px);
+  }
+}
+@media (min-width: 700px) {
+  #balloonsGame .badge,
+  #boatsGame .badge,
+  #kitesGame .badge,
+  #musicGame .badge,
+  #balloonsGame .badge--best,
+  #boatsGame .badge--best,
+  #kitesGame .badge--best,
+  #musicGame .badge--best {
+    min-height: 60px;
+    min-width: 60px;
+  }
+}
+/* iPad mini landscape is 1133×744, just past the 1100px iPad rules.
+   The 760px-tall balloons/boats/kites shrink treated that screen like
+   a phone, Color's selected swatch wrapped White onto a second row,
+   and Music Studio sat 5px past the short landscape screen. */
+@media (min-width: 1101px) and (max-width: 1200px) and (max-height: 800px) and (min-height: 700px) {
+  #balloonsGame .balloons-layout,
+  #boatsGame .boats-layout,
+  #kitesGame .kites-layout { padding: 92px 20px 140px; gap: 16px; }
+  #balloonsGame .balloons-prompt,
+  #boatsGame .boats-prompt,
+  #kitesGame .kites-prompt { font-size: 34px; }
+  #balloonsGame .balloons-sample,
+  #kitesGame .kites-sample {
+    width: 200px;
+    height: 176px;
+  }
+  #boatsGame .boats-water {
+    width: 200px;
+    height: 200px;
+    font-size: 120px;
+  }
+  #balloonsGame .balloons-btn,
+  #boatsGame .boat-btn,
+  #kitesGame .kites-btn {
+    width: 168px;
+    height: 168px;
+    min-width: 168px;
+    min-height: 168px;
+  }
+  #boatsGame .boat-btn { font-size: 80px; }
+  #balloonsGame .balloons-choices--easy .balloons-btn,
+  #boatsGame .boats-choices--easy .boat-btn {
+    width: 200px;
+    height: 200px;
+  }
+  #boatsGame .boats-choices--easy .boat-btn { font-size: 100px; }
+  #colorGame .color-tool {
+    width: 72px;
+    height: 72px;
+    min-width: 72px;
+    min-height: 72px;
+    font-size: 32px;
+  }
+  #colorGame .color-swatch,
+  #colorGame .color-swatch.active {
+    width: 60px;
+    height: 60px;
+  }
+  #musicGame {
+    padding: 88px 12px 8px;
+    gap: 8px;
+  }
+  #musicGame .music-xylo { height: 128px; }
+  #musicGame .music-drum,
+  #musicGame .music-bell {
+    width: 88px;
+    height: 88px;
+  }
+  #pianoGame .piano-board {
+    width: min(100%, 960px);
+    height: min(68vh, 620px);
+    max-height: none;
+    margin-top: 88px;
+    margin-bottom: 12px;
+  }
+}
+@media (max-width: 430px) {
+  #balloonsGame .balloons-choices,
+  #boatsGame .boats-choices,
+  #kitesGame .kites-choices {
+    padding: 4px 2px;
+  }
+}
+@media (min-width: 700px) and (max-width: 900px) and (min-height: 900px) {
+  #balloonsGame .balloons-choices,
+  #boatsGame .boats-choices,
+  #kitesGame .kites-choices { padding: 12px; }
+  #colorGame .color-palette {
+    flex-wrap: nowrap;
+    gap: 8px;
+    padding: 10px 8px;
+  }
+  #colorGame .color-swatch,
+  #colorGame .color-swatch.active {
+    width: 60px;
+    height: 60px;
+    flex: 0 0 60px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #balloonsGame button,
+  #boatsGame button,
+  #colorGame button,
+  #kitesGame button,
+  #musicGame button,
+  #pianoGame button,
+  #balloonsGame button:hover,
+  #boatsGame button:hover,
+  #colorGame button:hover,
+  #kitesGame button:hover,
+  #musicGame button:hover,
+  #pianoGame button:hover,
+  #balloonsGame button:active,
+  #boatsGame button:active,
+  #colorGame button:active,
+  #kitesGame button:active,
+  #musicGame button:active,
+  #pianoGame button:active,
+  #colorGame .color-swatch.active,
+  #colorGame .color-swatch.active:hover,
+  #colorGame .color-swatch.active:active,
+  #musicGame .music-song-btn.playing,
+  #pianoGame .piano-song-btn.playing {
+    transform: none;
+    transition: none;
+  }
+}
+html.reduce-motion #balloonsGame button,
+html.reduce-motion #boatsGame button,
+html.reduce-motion #colorGame button,
+html.reduce-motion #kitesGame button,
+html.reduce-motion #musicGame button,
+html.reduce-motion #pianoGame button,
+html.reduce-motion #balloonsGame button:hover,
+html.reduce-motion #boatsGame button:hover,
+html.reduce-motion #colorGame button:hover,
+html.reduce-motion #kitesGame button:hover,
+html.reduce-motion #musicGame button:hover,
+html.reduce-motion #pianoGame button:hover,
+html.reduce-motion #balloonsGame button:active,
+html.reduce-motion #boatsGame button:active,
+html.reduce-motion #colorGame button:active,
+html.reduce-motion #kitesGame button:active,
+html.reduce-motion #musicGame button:active,
+html.reduce-motion #pianoGame button:active,
+html.reduce-motion #colorGame .color-swatch.active,
+html.reduce-motion #colorGame .color-swatch.active:hover,
+html.reduce-motion #colorGame .color-swatch.active:active,
+html.reduce-motion #musicGame .music-song-btn.playing,
+html.reduce-motion #pianoGame .piano-song-btn.playing {
+  transform: none;
+  transition: none;
+}

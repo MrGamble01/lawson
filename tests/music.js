@@ -261,6 +261,17 @@ const tapSong = () => ids.musicSong.handlers.at(-1)();
   await runUntil(clock.now + 4000);
   assert.equal(beepsAt.length, 0, 'second Song tap cancelled the waiter');
 
+  const css = fs.readFileSync(path.join(__dirname, '../styles.css'), 'utf8');
+  assert.match(css, /#musicGame \.music-drum:active/);
+  assert.match(css, /#musicGame \.music-xylo-bar:active/);
+  assert.match(css, /#musicGame \.music-row/);
+  assert.match(css, /#musicGame \.badge/);
+  assert.match(css, /font-variant-numeric: tabular-nums/);
+  assert.match(css, /scale\(0\.96\)/);
+  assert.match(css, /prefers-reduced-motion: reduce/);
+  assert.match(css, /#musicGame \.music-xylo \{ height: 128px; \}/);
+  assert.match(css, /min-width: 1101px\) and \(max-width: 1200px\) and \(max-height: 800px\)/);
+
   console.log('PASS: music — clear instrument names; song name held past 400 ms; first note one beat after it ends; stop / second tap cancel');
 })().catch((err) => {
   console.error(err);
